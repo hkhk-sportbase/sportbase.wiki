@@ -1,25 +1,60 @@
 # Git töövoog — SportBase projekt
 
-## Päeva alustamine
+## Mis on Git ja GitHub?
 
-Iga päev alustad uue branchi. Branch nimi = päeva number.
+**Git** on versioonihalduse tööriist — see jälgib kõiki muudatusi mida sa oma failides teed. Kui midagi läheb katki, saad alati tagasi minna eelmise versiooni juurde.
+
+**GitHub** on veebikeskkond kus sinu Git repod elavad. Seal näevad õpetajad sinu tööd ja saavad tagasisidet anda.
+
+**GitHub Classroom** on GitHubi tööriist koolidele — õpetaja loob ülesande ja iga õpilane saab oma privaatse repo. Ainult sina ja õpetajad näevad sinu repot.
+
+### Põhimõisted
+
+- **Repo (repository)** — kaust kus sinu projekti failid on. GitHubis on igal õpilasel oma repo.
+- **Branch** — eraldi "haru" kus sa töötad. Iga päev lood uue branchi (paev1, paev2...). See hoiab sinu päevase töö eraldi kuni oled valmis selle main'i lisama.
+- **Commit** — ühe muudatuse salvestamine. Nagu "Save" aga koos kirjeldusega mida tegid.
+- **Push** — commitide saatmine oma arvutist GitHubi. Enne push'i on töö ainult sinu arvutis.
+- **Pull Request (PR)** — palve oma branchi muudatused main'i lisada. Õpetaja näeb PR-is kõiki sinu päeva commite.
+- **Merge** — PR kinnitamine, sinu branchi muudatused lähevad main'i.
+- **Main** — peamine branch. Siin on sinu lõplik, kinnitatud töö.
+
+---
+
+## Igapäevane rutiin
+
+**See on OLULINE — ära jäta vahele!**
+
+| Millal | Mida teed |
+|---|---|
+| **Hommikul** | main → pull → loo uus branch (paevX) |
+| **Töö ajal** | Commiti IGA taski järel + push |
+| **Päeva lõpus** | Push → PR (paevX → main) → merge → refleksioon Discussions'isse |
+
+---
+
+## 1. Päeva alustamine — uus branch
+
+### Terminalis
 
 ```bash
-# Tõmba viimased muudatused
 git checkout main
 git pull
-
-# Loo uus branch
 git checkout -b paev1
 ```
+
+### GitHub Desktop / VSCode GUI-s
+
+1. Vasakul ülanurgas: vali **main** branch
+2. Vajuta **Fetch origin** (tõmbab uusimad failid)
+3. Branch → **New branch** → nimi: `paev1`
 
 Järgmistel päevadel: `paev2`, `paev3`, `paev4`, `paev5`.
 
 ---
 
-## Commitimine töö käigus
+## 2. Commitimine töö käigus
 
-Sa commitid IGA SAMMU JÄRGI, mitte päeva lõpus korraga. See tähendab vähemalt 3-5 committi päeva jooksul.
+Commiti IGA TASKI JÄREL, mitte päeva lõpus korraga. Vähemalt 3–5 committi päevas.
 
 ### Commit sõnumi formaat
 
@@ -27,80 +62,79 @@ Sa commitid IGA SAMMU JÄRGI, mitte päeva lõpus korraga. See tähendab vähema
 paevX-taskY: mida tegid
 ```
 
-### Näide — esmaspäeva commitid
+### Terminalis
 
 ```bash
-# Task 1
 git add paev1/task1_spordibaasi_analyys.md
 git commit -m "paev1-task1: spordibaasi analüüs"
 git push origin paev1
-
-# Task 2
-git add docs/erd.md paev1/task2_andmemudel.md
-git commit -m "paev1-task2: ERD andmemudel"
-git push origin paev1
-
-git add docs/erd.md paev1/task2_andmemudel.md
-git commit -m "paev1-task2: parandused pärast AI kontrolli"
-git push origin paev1
-
-# Task 3
-git add paev1/task3_kasutajalood_wireframe.md docs/wireframe*
-git commit -m "paev1-task3: kasutajalood ja wireframe"
-git push origin paev1
-
-git add paev1/task3_kasutajalood_wireframe.md
-git commit -m "paev1-task3: mõtlemise osa"
-git push origin paev1
 ```
 
-### Hea commit sõnum
+### GitHub Desktop GUI-s
 
-Hea commit sõnum vastab küsimustele: MIS sa tegid ja KUI PALJU.
+1. Vasakul näed muudetud faile — tee linnukesed failidele mida commitid
+2. All vasakul: kirjuta commit sõnum, nt `paev1-task1: spordibaasi analüüs`
+3. Vajuta **Commit to paev1**
+4. Ülaosas vajuta **Push origin**
+
+### VSCode GUI-s
+
+1. Vasakul Source Control ikoon (haru kujuline)
+2. Muudetud failide kõrval vajuta **+** (stage)
+3. Ülaosas kirjuta commit sõnum
+4. Vajuta **✓ Commit**
+5. Vajuta **Sync Changes** (= push)
+
+### Hea vs halb commit sõnum
 
 ```
 HEA:
 paev1-task1: spordibaasi analüüs, 6 spordiala kirjeldatud
 paev1-task2: ERD diagramm, 6 tabelit, kõik seosed määratud
 paev2-task1: linux server seadistatud, tulemüür aktiivne
-paev2-task2: mysql andmebaas loodud, 25 kirjet sisestatud
 
 HALB:
 update
 fix
 task 1
 valmis
-asdf
 ```
 
-Halb commit sõnum = Maria küsib "mida sa tegid?" ja sa ei oska vastata.
+Halb commit sõnum = õpetaja küsib "mida sa tegid?" ja sa ei oska vastata.
 
 ---
 
-## Päeva lõpetamine — Pull Request
+## 3. Päeva lõpetamine — Pull Request ja merge
 
-Päeva lõpus teed Pull Requesti oma branchi pealt main'i.
+### Push (kui pole veel)
 
+**Terminalis:**
 ```bash
-# Kontrolli et kõik on push'itud
 git status
 git push origin paev1
 ```
 
-Siis GitHubis:
-1. Mine oma repo lehele
-2. Nuppu "Compare & pull request" (ilmub automaatselt pärast push'i)
+**GitHub Desktop:** vajuta **Push origin**
+
+### PR tegemine GitHubis (brauseris)
+
+1. Mine oma repo lehele GitHubis
+2. Näed kollast riba: **"paev1 had recent pushes"** → vajuta **"Compare & pull request"**
 3. Pealkiri: `Päev 1 — Analüüs ja planeerimine`
 4. Kirjeldus: kopeeri oma refleksiooni kokkuvõte siia
-5. "Create pull request"
+5. Vajuta **"Create pull request"**
 
-Maria vaatab PR üle ja:
-- Kui kõik OK: merge'ib main'i, saad järgmise päevaga jätkata
-- Kui vaja täiendada: kirjutab kommentaari MIS on puudu, sa parandad samas branchis ja push'id uuesti
+### PR merge'imine
+
+1. PR lehel vajuta **"Merge pull request"**
+2. Vajuta **"Confirm merge"**
+3. Valmis — päeva töö on nüüd main branchis
 
 ---
 
-## Järgmise päeva alustamine
+## 4. Järgmise päeva alustamine
+
+### Terminalis
 
 ```bash
 git checkout main
@@ -108,24 +142,30 @@ git pull
 git checkout -b paev2
 ```
 
-NB: Sa saad paev2 branchi luua AINULT kui paev1 PR on merge'itud. Kui pole — paranda enne paev1.
+### GitHub Desktop GUI-s
+
+1. Vali **main** branch
+2. Vajuta **Fetch origin** → **Pull origin**
+3. Branch → **New branch** → `paev2`
+
+**NB:** Uue päeva branchi saab luua AINULT kui eelmise päeva PR on merge'itud main'i. Kui pole — tee kõigepealt merge.
 
 ---
 
 ## Kokkuvõte
 
-| Millal | Mida teed | Käsk |
-|---|---|---|
-| Hommikul | Loo päeva branch | `git checkout -b paevX` |
-| Iga sammu järgi | Commiti ja push'i | `git add` + `git commit -m "..."` + `git push origin paevX` |
-| Päeva lõpus | Tee PR | GitHubis "Compare & pull request" |
-| Järgmine hommik | Oota kuni PR merge'itud, siis uus branch | `git checkout main` + `git pull` + `git checkout -b paevX` |
+| Millal | Mida teed | Terminal | GUI |
+|---|---|---|---|
+| Hommikul | Loo päeva branch | `git checkout main && git pull && git checkout -b paevX` | Main → Fetch → New branch |
+| Iga taski järel | Commiti ja push'i | `git add . && git commit -m "..." && git push origin paevX` | Stage → Commit → Push |
+| Päeva lõpus | PR + merge | Push → GitHubis PR | Push → Create PR → Merge |
+| Päeva lõpus | Refleksioon | — | Discussions → New → Reflektsioonid |
 
 Miinimum commitid päeva kohta: 5 (3 taski + vaheetapid + refleksioon).
 
 ---
 
-## Kui lähed sassi
+## Kui midagi läheb valesti
 
 ```bash
 # Vaata mis seis on
@@ -141,17 +181,17 @@ git checkout oige-branch
 git stash pop
 
 # Kui midagi läks totaalselt katki
-# ÄRA KUSTUTA MIDAGI — küsi Marialt abi
+# ÄRA KUSTUTA MIDAGI — küsi õpetajalt abi
 ```
 
 ---
 
-## Mida Maria näeb
+## Kuidas õpetajad sinu tööd jälgivad
 
-Maria vaatab Classroom dashboardist:
+Õpetajad näevad GitHub Classroom kaudu (see on GitHubi tööriist mis näitab kõigi õpilaste reposi ühes kohas):
 - Mitu committi päeva kohta (miinimum 5)
-- Commit ajatemplid (kas tööd kogu päeva või ainult õhtul)
-- Commit sõnumid (kas on informatiivsed)
-- PR kommentaarid (kas reageerisid tagasisidele)
+- Commit ajatemplid — kas töö on tehtud päeva jooksul või kõik korraga viimasel hetkel
+- Commit sõnumid — kas on selge mida tegid
+- PR-d — kas iga päev on merge'itud
 
-Kui kõik commitid on ühel päeval (nt reede õhtul): maksimaalne tulemus on "Täienda", olenemata kvaliteedist.
+**Kui kõik commitid on ühel päeval (nt reede õhtul): maksimaalne tulemus on "Täienda", olenemata kvaliteedist.**

@@ -8,6 +8,38 @@ Sina ehitad selle projekti raames kahte asja:
 1. **Päriselt:** Linux server + MySQL andmebaas + backup süsteem
 2. **Dokumendina:** kogu broneerimiskeskuse süsteemidisain — nagu päris pakkumine tellijale
 
+## Mida sa sellest projektist õpid?
+
+See projekt on nagu päris IT-firma töö. Nelja päeva jooksul sa:
+- uurid välja mida tellija vajab (analüüs)
+- kavandad andmebaasi ja kasutajaliidese (disain)
+- ehitad töötava serveri ja andmebaasi (tehniline)
+- dokumenteerid kõik eesti ja inglise keeles (dokumentatsioon)
+- esitled tulemust (esitlus)
+
+9 aineõpetajat hindavad sinu tööd — igaüks oma aine osa.
+
+## Kuidas nädal välja näeb?
+
+4 päeva (E-N), 32 akadeemilist tundi. Tähtaeg: 30.04.2026 23:59.
+
+| Päev | Teema | Mida teed |
+|---|---|---|
+| **Päev 0** (eelnädal) | Git harjutus | Kloonid repo, harjutad branch'e, commite, PR-e |
+| **Esmaspäev** | Analüüs ja planeerimine | Uurid HKHK spordibaasi, joonistad andmemudeli (ERD), kavandad wireframe'i |
+| **Teisipäev** | Server ja andmebaas | Paigaldad Ubuntu serveri, lood MySQL andmebaasi, dokumenteerid riistvara |
+| **Kolmapäev** | Süsteemidisain | Kavandad arhitektuuri, võrgu, SLA, backup |
+| **Neljapäev** | Dok, testimine, esitlus | Dokumentatsioon EE+EN, testid kõik läbi, esitled |
+
+Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge → refleksioon Discussions'isse.
+
+## Kust alustada?
+
+1. Loe [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, tähtajad
+2. Loe [Git töövoog](Git_toovoog) — kuidas branch'e, commite ja PR-e teha
+3. Tee **Päev 0 test task** — harjuta git töövoogu enne projekti algust
+4. Esmaspäeva hommikul avanevad päev 1 taskid — alusta!
+
 ---
 
 ## Wiki sisukord

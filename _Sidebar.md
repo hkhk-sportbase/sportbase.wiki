@@ -7,6 +7,9 @@
 - [Õpilase juhend](Opilase_juhend)
 - [AI juhend](AI_juhend)
 
+**Õppematerjalid**
+- [Päev 1: Analüüs](Materjal_paev1)
+
 **Vormid ja näited**
 - [Spordibaasi analüüs](Vorm_spordibaasi_analuus)
 - [Kasutajalood](Vorm_kasutajalood)

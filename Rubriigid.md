@@ -10,7 +10,7 @@ Parandamine: järgmine päev = 80%, ülejärgmine = 50%, 3+ päeva = 0%.
 
 ---
 
-## Andmebaasid (Mario, 8h)
+## Andmebaasid (Mario, 4 ak.t)
 
 A saamiseks pead:
 - ERD olemas Mermaid formaadis, renderib GitHubis
@@ -22,18 +22,18 @@ A saamiseks pead:
 
 ---
 
-## Linux (Rain, 6h)
+## Linux (Rain, 4 ak.t)
 
 A saamiseks pead:
 - Server töötab (MySQL jookseb)
 - Kasutaja loodud, root keelatud
-- Systemd autostart seadistatud
+- Tulemüür seadistatud
 - mysqldump + cron backup töötab
 - Taastamine testitud ja dokumenteeritud
 
 ---
 
-## Riistvara (Rain, 2h — osa Linux tundidest)
+## Riistvara (Rain, 2 ak.t)
 
 A saamiseks pead:
 - VM specs dokumenteeritud koos käskudega (lscpu, free, df)
@@ -42,19 +42,21 @@ A saamiseks pead:
 
 ---
 
-## Arvutivõrgud (Anti + Maria, 6h)
+## Arvutivõrgud (Anti + Maria, 8 ak.t)
 
 A saamiseks pead:
-- Võrgudiagramm olemas
+- Arhitektuuriskeem olemas (docs/arhitektuur.png)
+- Võrgudiagramm olemas (docs/vorgudiagramm.png)
 - IP plaan + subnet + pordid dokumenteeritud
 - Tulemüürireeglid põhjendatud
 - SLA % ja downtime arvutatud
 - RTO/RPO määratud
 - Riskianalüüs (vähemalt 3 riski)
+- Koormuse arvutused (kasutajad, andmemaht, päringud/s)
 
 ---
 
-## Sport (Kaspar, 2h)
+## Sport (Kaspar, 2 ak.t)
 
 A saamiseks pead:
 - Vähemalt 5 spordiala kõigi väljadega
@@ -64,17 +66,17 @@ A saamiseks pead:
 
 ---
 
-## Kunsti alused (Liisi, 4h)
+## Kunsti alused (Liisi, 2 ak.t)
 
 A saamiseks pead:
 - Wireframe docs/ kaustas
-- Vähemalt 6 vaadet
+- Vähemalt 3 vaadet (avaleht, ajakava, broneerimine)
 - Disainiotsused põhjendatud
 - Kooskõlas kasutajalugudega
 
 ---
 
-## Matemaatika (Andre-Hannes, 2h)
+## Matemaatika (Andre-Hannes, 2 ak.t)
 
 A saamiseks pead:
 - Kasutajate arv arvutatud (tipptund + keskmine)
@@ -84,7 +86,7 @@ A saamiseks pead:
 
 ---
 
-## Eesti keel (Merle Z, 4h)
+## Eesti keel (Merle Z, 4 ak.t)
 
 A saamiseks pead:
 - Kasutajajuhend sammhaaval
@@ -93,7 +95,7 @@ A saamiseks pead:
 
 ---
 
-## Inglise keel (Liis, 2h)
+## Inglise keel (Liis, 2 ak.t)
 
 A saamiseks pead:
 - README inglise keeles (overview, architecture, setup)
