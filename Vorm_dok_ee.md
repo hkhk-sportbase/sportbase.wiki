@@ -54,7 +54,7 @@ Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 
 ---
 
-## Eesti keel — tehniline kirjeldus
+## Eesti keel — tehniline kirjeldus (~300 sõna)
 
 ### Tühi vorm
 
@@ -85,7 +85,7 @@ Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 
 ---
 
-## Inglise keel — README
+## Inglise keel — README (~300 sõna)
 
 ### Tühi vorm
 

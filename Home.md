@@ -2,7 +2,7 @@
 
 ## Mis see projekt on?
 
-HKHK tahab ehitada spordibaasi broneerimiskeskuse — süsteemi kus kogu kool saab broneerida treeningruume, registreeruda spordialadele ja jälgida ajakava.
+HKHK tahab ehitada spordibaasi broneerimiskeskust — süsteemi kus kogu kool saab broneerida treeningruume, registreeruda spordialadele ja jälgida ajakava.
 
 Sina ehitad selle projekti raames kahte asja:
 1. **Päriselt:** Linux server + MySQL andmebaas + backup süsteem
@@ -25,7 +25,7 @@ See projekt on nagu päris IT-firma töö. Nelja päeva jooksul sa:
 
 | Päev | Teema | Mida teed |
 |---|---|---|
-| **Päev 0** (eelnädal) | Git harjutus | Kloonid repo, harjutad branch'e, commite, PR-e |
+| **Päev 0** (eelnädal) | Git harjutus | Kloonid hoidla (repo), harjutad harusid, commite, PR-e |
 | **Esmaspäev** | Analüüs ja planeerimine | Uurid HKHK spordibaasi, joonistad andmemudeli (ERD), kavandad wireframe'i |
 | **Teisipäev** | Server ja andmebaas | Paigaldad Ubuntu serveri, lood MySQL andmebaasi, dokumenteerid riistvara |
 | **Kolmapäev** | Süsteemidisain | Kavandad arhitektuuri, võrgu, SLA, backup |
@@ -36,7 +36,7 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge �
 ## Kust alustada?
 
 1. Loe [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, tähtajad
-2. Loe [Git töövoog](Git_toovoog) — kuidas branch'e, commite ja PR-e teha
+2. Loe [Git töövoog](Git_toovoog) — kuidas harusid (branch), commite ja PR-e teha
 3. Tee **Päev 0 test task** — harjuta git töövoogu enne projekti algust
 4. Esmaspäeva hommikul avanevad päev 1 taskid — alusta!
 
@@ -45,7 +45,7 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge �
 ## Wiki sisukord
 
 ### Töövoog
-- [Git töövoog](Git_toovoog) — branch'id, commitimine, PR-id, commit sõnumid
+- [Git töövoog](Git_toovoog) — harud (branch), commitimine, PR-id, commit sõnumid
 - [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, parandamine
 - [AI kasutamise juhend](AI_juhend) — millal ja kuidas AI-d kasutada
 
@@ -71,3 +71,4 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge �
 
 ### Allikad
 - [Allikad ja materjalid](Allikad) — kõik lingid ühes kohas
+- [Sõnastik](Sonastik) — kõik tehnilised terminid eesti + inglise keeles

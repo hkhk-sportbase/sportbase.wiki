@@ -1,12 +1,14 @@
-# ERD juhend
+# ERD — andmemudeli vorm
 
 ## Mis see on
 ERD (Entity-Relationship Diagram) on sinu andmebaasi arhitektuurijoonis. Näitab tabelid, väljad ja seosed.
 
 ## Kuidas teha
-1. Ava [diagrams.net](https://app.diagrams.net/) → New → vali "Entity Relationship" template
-2. Joonista oma Task 02 analüüsi põhjal
-3. Salvesta `docs/erd.png`
+1. Loo fail `docs/erd.md`
+2. Kirjuta Mermaid süntaksiga ERD kood (vt [Juhend_ERD](Juhend_ERD))
+3. Push GitHubi — GitHub renderib Mermaid koodi automaatselt jooniseks
+
+**NB!** Rubriik nõuab ERD-d **Mermaid formaadis** mis renderib GitHubis. Diagrams.net asemel kasuta Mermaid süntaksit.
 
 ## Minimaalsed tabelid
 - **spordialad** (id, nimi, kirjeldus)
@@ -22,38 +24,64 @@ ERD (Entity-Relationship Diagram) on sinu andmebaasi arhitektuurijoonis. Näitab
 - treener 1:N treeningud
 - treening M:N kasutaja (läbi broneeringud tabeli)
 
-## Näide
+## Näide — Mermaid ERD
 
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│ spordialad   │     │ treeningud   │     │ ruumid       │
-├──────────────┤     ├──────────────┤     ├──────────────┤
-│ PK id        │──┐  │ PK id        │  ┌──│ PK id        │
-│ nimi         │  └─>│ FK spordiala_id│  │  │ nimi         │
-│ kirjeldus    │     │ FK ruum_id   │<─┘  │ mahutavus    │
-└──────────────┘     │ FK treener_id│     │ varustus     │
-                     │ algus        │     └──────────────┘
-┌──────────────┐     │ lõpp         │
-│ treenerid    │     │ max_osalejad │     ┌──────────────┐
-├──────────────┤     └──────────────┘     │ broneeringud │
-│ PK id        │──┐       │              ├──────────────┤
-│ nimi         │  └──────>│              │ PK id        │
-│ telefon      │          │              │ FK treening_id│
-│ email        │          └─────────────>│ FK kasutaja_id│
-└──────────────┘                         │ aeg          │
-                     ┌──────────────┐    │ staatus      │
-                     │ kasutajad    │    └──────────────┘
-                     ├──────────────┤         │
-                     │ PK id        │<────────┘
-                     │ nimi         │
-                     │ roll         │
-                     │ email        │
-                     └──────────────┘
-```
+```mermaid
+erDiagram
+    spordialad {
+        int id PK
+        varchar nimi
+        text kirjeldus
+    }
 
-*(Päris ERD joonista diagrams.net-is, see on lihtsustatud tekst)*
+    ruumid {
+        int id PK
+        varchar nimi
+        int mahutavus
+        text varustus
+    }
+
+    treenerid {
+        int id PK
+        varchar nimi
+        varchar telefon
+        varchar email
+    }
+
+    treeningud {
+        int id PK
+        int spordiala_id FK
+        int ruum_id FK
+        int treener_id FK
+        time algus
+        time lopp
+        int max_osalejad
+        varchar nadalapaev
+    }
+
+    kasutajad {
+        int id PK
+        varchar nimi
+        varchar email
+        varchar roll
+    }
+
+    broneeringud {
+        int id PK
+        int treening_id FK
+        int kasutaja_id FK
+        datetime broneeringu_aeg
+        varchar staatus
+    }
+
+    spordialad ||--o{ treeningud : "ühel spordialal mitu treeningut"
+    ruumid ||--o{ treeningud : "ühes ruumis mitu treeningut"
+    treenerid ||--o{ treeningud : "ühel treeneril mitu treeningut"
+    treeningud ||--o{ broneeringud : "ühele treeningule mitu broneeringut"
+    kasutajad ||--o{ broneeringud : "üks kasutaja mitu broneeringut"
+```
 
 ## Allikad
-- [diagrams.net](https://app.diagrams.net/)
-- [ERD tutorial](https://www.lucidchart.com/pages/er-diagrams)
+- [Mermaid ER diagram docs](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
+- [Juhend_ERD](Juhend_ERD) — põhjalik ERD õpetus
 - AI prompt: "Selgita mis vahe on 1:N ja M:N seosel andmebaasis, too näide broneerimissüsteemist"

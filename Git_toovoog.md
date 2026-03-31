@@ -10,29 +10,29 @@
 
 ### Põhimõisted
 
-- **Repo (repository)** — kaust kus sinu projekti failid on. GitHubis on igal õpilasel oma repo.
-- **Branch** — eraldi "haru" kus sa töötad. Iga päev lood uue branchi (paev1, paev2...). See hoiab sinu päevase töö eraldi kuni oled valmis selle main'i lisama.
-- **Commit** — ühe muudatuse salvestamine. Nagu "Save" aga koos kirjeldusega mida tegid.
-- **Push** — commitide saatmine oma arvutist GitHubi. Enne push'i on töö ainult sinu arvutis.
-- **Pull Request (PR)** — palve oma branchi muudatused main'i lisada. Õpetaja näeb PR-is kõiki sinu päeva commite.
-- **Merge** — PR kinnitamine, sinu branchi muudatused lähevad main'i.
-- **Main** — peamine branch. Siin on sinu lõplik, kinnitatud töö.
+- **Hoidla (repo/repository)** — kaust kus sinu projekti failid on. GitHubis on igal õpilasel oma hoidla.
+- **Haru (branch)** — eraldi tööjoon kus sa töötad. Iga päev lood uue haru (paev1, paev2...). See hoiab sinu päevase töö eraldi kuni oled valmis selle main'i lisama.
+- **Salvestus (commit)** — ühe muudatuse salvestamine. Nagu "Save" aga koos kirjeldusega mida tegid.
+- **Üleslükkamine (push)** — commitide saatmine oma arvutist GitHubi. Enne push'i on töö ainult sinu arvutis.
+- **Tõmbepalve (Pull Request / PR)** — palve oma haru muudatused main'i lisada. Õpetaja näeb PR-is kõiki sinu päeva commite.
+- **Liitmine (merge)** — PR kinnitamine, sinu haru muudatused lähevad main'i.
+- **Main** — peamine haru (branch). Siin on sinu lõplik, kinnitatud töö.
 
 ---
 
 ## Igapäevane rutiin
 
-**See on OLULINE — ära jäta vahele!**
+**See on OLULINE — ära jäta vahele! Kui kõik commitid on ühel päeval (nt reede õhtul), on maksimaalne tulemus "Täienda" olenemata kvaliteedist.**
 
 | Millal | Mida teed |
 |---|---|
-| **Hommikul** | main → pull → loo uus branch (paevX) |
+| **Hommikul** | main → pull → loo uus haru (branch) paevX |
 | **Töö ajal** | Commiti IGA taski järel + push |
 | **Päeva lõpus** | Push → PR (paevX → main) → merge → refleksioon Discussions'isse |
 
 ---
 
-## 1. Päeva alustamine — uus branch
+## 1. Päeva alustamine — uus haru (branch)
 
 ### Terminalis
 
@@ -44,7 +44,7 @@ git checkout -b paev1
 
 ### GitHub Desktop / VSCode GUI-s
 
-1. Vasakul ülanurgas: vali **main** branch
+1. Vasakul ülanurgas: vali **main** haru (branch)
 2. Vajuta **Fetch origin** (tõmbab uusimad failid)
 3. Branch → **New branch** → nimi: `paev1`
 
@@ -128,7 +128,7 @@ git push origin paev1
 
 1. PR lehel vajuta **"Merge pull request"**
 2. Vajuta **"Confirm merge"**
-3. Valmis — päeva töö on nüüd main branchis
+3. Valmis — päeva töö on nüüd main harus
 
 ---
 
@@ -144,11 +144,11 @@ git checkout -b paev2
 
 ### GitHub Desktop GUI-s
 
-1. Vali **main** branch
+1. Vali **main** haru (branch)
 2. Vajuta **Fetch origin** → **Pull origin**
 3. Branch → **New branch** → `paev2`
 
-**NB:** Uue päeva branchi saab luua AINULT kui eelmise päeva PR on merge'itud main'i. Kui pole — tee kõigepealt merge.
+**NB:** Uue päeva haru saab luua AINULT kui eelmise päeva PR on merge'itud main'i. Kui pole — tee kõigepealt merge.
 
 ---
 
@@ -156,7 +156,7 @@ git checkout -b paev2
 
 | Millal | Mida teed | Terminal | GUI |
 |---|---|---|---|
-| Hommikul | Loo päeva branch | `git checkout main && git pull && git checkout -b paevX` | Main → Fetch → New branch |
+| Hommikul | Loo päeva haru (branch) | `git checkout main && git pull && git checkout -b paevX` | Main → Fetch → New branch |
 | Iga taski järel | Commiti ja push'i | `git add . && git commit -m "..." && git push origin paevX` | Stage → Commit → Push |
 | Päeva lõpus | PR + merge | Push → GitHubis PR | Push → Create PR → Merge |
 | Päeva lõpus | Refleksioon | — | Discussions → New → Reflektsioonid |
@@ -177,7 +177,7 @@ git push origin paevX
 
 # Kui oled vales branchis
 git stash
-git checkout oige-branch
+git checkout oige-haru
 git stash pop
 
 # Kui midagi läks totaalselt katki

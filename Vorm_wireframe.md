@@ -6,7 +6,7 @@ Wireframe on broneerimiskeskuse kasutajaliidese plaan — kus on navigatsioon, n
 Sa ei ehita veebilehte — aga kavandad milline see välja näeks.
 
 ## Kuidas teha
-- **Figma** (tasuta) — kui tahad detailsemat
+- **Figma** (tasuta) — kui tahad detailsemat (ekspordi PNG-na)
 - **diagrams.net** — kiire ja lihtne
 - **Paber + foto** — samuti OK, pildista ja lisa reposse
 
@@ -44,7 +44,7 @@ Sa ei ehita veebilehte — aga kavandad milline see välja näeks.
 └─────────────────────────────────────────┘
 ```
 
-Salvesta `docs/wireframe.png` (või mitu pilti eri vaadete jaoks).
+Salvesta `docs/` kausta PNG, SVG või foto formaadis. Failinimi: `wireframe_[vaade].png` (nt `wireframe_avaleht.png`, `wireframe_broneerimine.png`).
 
 ## Allikad
 - [Figma](https://www.figma.com/) — tasuta konto

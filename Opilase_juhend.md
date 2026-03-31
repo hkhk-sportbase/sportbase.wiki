@@ -2,7 +2,7 @@
 
 ## Mis see projekt on?
 
-HKHK tahab ehitada spordibaasi broneerimiskeskuse. Sina:
+HKHK tahab ehitada spordibaasi broneerimiskeskust. Sina:
 1. **Ehitad päriselt:** Linux server + MySQL andmebaas + backup süsteem
 2. **Kavandad dokumendina:** kogu süsteemidisain — arhitektuur, võrk, riistvara, UI, SLA — nagu päris pakkumine tellijale
 
@@ -24,7 +24,7 @@ Iga taski struktuur:
 
 ### Päeva lõpus
 
-- Push oma branch ja tee PR (paevX -> main)
+- Push oma haru (branch) ja tee PR (paevX -> main)
 - Kirjuta refleksioon Discussions'isse
 
 ### Vormid wikis
@@ -49,10 +49,7 @@ Detailsed kriteeriumid: [Rubriigid](Rubriigid)
 
 ## AI kasutamine
 
-Loe [AI kasutamise juhend](AI_juhend). Lühidalt:
-- AI aitab: SQL süntaks, Linux käsud, mõistete selgitus
-- AI EI AITA: "Mõtle" küsimused, HKHK andmed, riistvara hinnad
-- Alati kontrolli tulemust ise
+Loe [AI kasutamise juhend](AI_juhend) — seal on täpsed reeglid ja näited.
 
 ---
 

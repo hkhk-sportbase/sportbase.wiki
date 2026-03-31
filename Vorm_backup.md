@@ -14,7 +14,7 @@ Kaks osa: (A) praktiline backup skript mille sa päriselt teed, (B) backup strat
 DATUM=$(date +%Y%m%d_%H%M%S)
 mysqldump -u [kasutaja] -p[parool] sportbase > /home/backup/sportbase_$DATUM.sql
 # Kustuta vanemad kui 7 päeva
-find /home/backup -name "*.sql" -mtime +7 -delete
+find /home/backup -name "*.sql" -mtime +6 -delete
 ```
 
 ### Cron seadistus

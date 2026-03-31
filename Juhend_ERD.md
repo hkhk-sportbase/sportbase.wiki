@@ -2,78 +2,78 @@
 
 ## Mis see on
 
-Andmemudel on sinu andmebaasi joonis. Nagu maja joonis naritab kus on seinad, uksed ja aknad — andmemudel naritab mis tabelid sul on, mis andmed neis on ja kuidas nad omavahel seotud on.
+Andmemudel on sinu andmebaasi joonis. Nagu maja joonis näitab kus on seinad, uksed ja aknad — andmemudel näitab mis tabelid sul on, mis andmed neis on ja kuidas nad omavahel seotud on.
 
-ERD (Entity-Relationship Diagram) on selle joonise vorming. Sa joonistad selle Mermaid sunatksiga otse GitHubis.
+ERD (Entity-Relationship Diagram) on selle joonise vorming. Sa joonistad selle Mermaid süntaksiga otse GitHubis.
 
 ## Miks see oluline on
 
 Kui hakkad andmebaasi ehitama ilma mudelita, siis:
 - unustad tabeleid
 - teed valesid seoseid
-- pead hiljem koik umber tegema
+- pead hiljem kõik ümber tegema
 
-5 minutit joonistamist saastab 2 tundi parandamist.
+5 minutit joonistamist säästab 2 tundi parandamist.
 
-## Pohimoisted
+## Põhimõisted
 
 ### Tabel (entity)
 
-Tabel hoiab uhte tuupi andmeid. Naiteks "spordialad" tabel hoiab koiki spordialasid.
+Tabel hoiab ühte tüüpi andmeid. Näiteks "spordialad" tabel hoiab kõiki spordialasid.
 
 Igal tabelil on:
 - Nimi (nt "spordialad")
-- Valjad ehk veerud (nt "id", "nimi", "kirjeldus")
-- Primaarvoti (PK) — unikaalne number mis eristab iga rida (tavaliselt "id")
+- Väljad ehk veerud (nt "id", "nimi", "kirjeldus")
+- Primaarvõti (PK) — unikaalne number mis eristab iga rida (tavaliselt "id")
 
 ### Seos (relationship)
 
-Seos naritab kuidas tabelid on omavahel yhendatud.
+Seos näitab kuidas tabelid on omavahel ühendatud.
 
-Uks-mitmele (1:N): Uks spordiala voib omada mitut treeningut, aga iga treening kuulub uhele spordialale. Naiteks korvpallil on 3 treeningut nadalas — koik viitavad samale spordialale.
+Üks-mitmele (1:N): Üks spordiala võib omada mitut treeningut, aga iga treening kuulub ühele spordialale. Näiteks korvpallil on 3 treeningut nädalas — kõik viitavad samale spordialale.
 
-Mitu-mitmele (M:N): Uks opilane voib kaia mitmel treeningul ja uhel treeningul voib olla mitu opilast. Seda seost ei saa otse teha — vaja on vahetabelit (nt "broneeringud").
+Mitu-mitmele (M:N): Üks õpilane võib käia mitmel treeningul ja ühel treeningul võib olla mitu õpilast. Seda seost ei saa otse teha — vaja on vahetabelit (nt "broneeringud").
 
-### Vootisvoti (FK — Foreign Key)
+### Võõtisvõti (FK — Foreign Key)
 
-Vootisvoti on valja mis viitab teise tabeli primaarvotmele. See loob seose tabelite vahel.
+Võõtisvõti on väli mis viitab teise tabeli primaarvõtmele. See loob seose tabelite vahel.
 
-Naiteks tabelis "treeningud" on valja "spordiala_id" mis viitab tabelile "spordialad" — see tahendab et iga treening on seotud uhe spordialaga.
+Näiteks tabelis "treeningud" on väli "spordiala_id" mis viitab tabelile "spordialad" — see tähendab et iga treening on seotud ühe spordialaga.
 
 ## Kuidas ERD joonistada
 
 ### Samm 1: Nimeta tabelid
 
-Vota oma spordibaasi analyys (task 1) ja motele: mis tuupi andmeid on?
+Võta oma spordibaasi analüüs (task 1) ja mõtle: mis tüüpi andmeid on?
 
 - Spordialad (korvpall, ujumine, jooga...)
-- Ruumid (suur saal, jousaal, ujula...)
+- Ruumid (suur saal, jõusaal, ujula...)
 - Treenerid (kes juhendavad)
 - Treeningud (millal, kus, mis spordiala)
-- Kasutajad (opilased, treenerid, adminid)
+- Kasutajad (õpilased, treenerid, adminid)
 - Broneeringud (kes on millisele treeningule registreerunud)
 
-### Samm 2: Lisa valjad igale tabelile
+### Samm 2: Lisa väljad igale tabelile
 
-Iga tabeli kohta motele: mis andmeid selle asja kohta hoitakse?
+Iga tabeli kohta mõtle: mis andmeid selle asja kohta hoitakse?
 
-Naiteks "spordialad":
+Näiteks "spordialad":
 - id (number, unikaalne)
 - nimi (tekst, nt "Korvpall")
 - kirjeldus (pikk tekst)
 
-### Samm 3: Maaratlae seosed
+### Samm 3: Määratle seosed
 
-Kysi endalt:
-- "Kas uhel spordialal voib olla mitu treeningut?" Jah -> 1:N
-- "Kas uks opilane voib kaia mitmel treeningul?" Jah -> M:N (vahetabel)
-- "Kas uks treening toimub mitmes ruumis korraga?" Ei -> 1:N (ruum -> treening)
+Küsi endalt:
+- "Kas ühel spordialal võib olla mitu treeningut?" Jah -> 1:N
+- "Kas üks õpilane võib käia mitmel treeningul?" Jah -> M:N (vahetabel)
+- "Kas üks treening toimub mitmes ruumis korraga?" Ei -> 1:N (ruum -> treening)
 
-### Samm 4: Joonista Mermaid sunatksiga
+### Samm 4: Joonista Mermaid süntaksiga
 
 Loo fail docs/erd.md ja kirjuta sinna Mermaid kood. GitHub renderib selle automaatselt jooniseks.
 
-## Mermaid sunatksi juhend
+## Mermaid süntaksi juhend
 
 Mermaid ERD kirjutatakse nii:
 
@@ -92,13 +92,13 @@ TABEL1 ||--o{ TABEL2 : "selgitus"
 ```
 
 Seoste sümbolid:
-- `||` = tapselt uks (1)
-- `o{` = null voi mitu (0..N)
-- `|{` = uks voi mitu (1..N)
+- `||` = täpselt üks (1)
+- `o{` = null või mitu (0..N)
+- `|{` = üks või mitu (1..N)
 
-Ehk `||--o{` tahendab "uks mitmele" (1:N).
+Ehk `||--o{` tähendab "üks mitmele" (1:N).
 
-## Naide — SportBase ERD
+## Näide — SportBase ERD
 
 ```mermaid
 erDiagram
@@ -148,30 +148,30 @@ erDiagram
         varchar staatus
     }
 
-    spordialad ||--o{ treeningud : "yhel spordialal mitu treeningut"
-    ruumid ||--o{ treeningud : "yhes ruumis mitu treeningut"
-    treenerid ||--o{ treeningud : "yhel treeneril mitu treeningut"
-    treeningud ||--o{ broneeringud : "yhele treeningule mitu broneeringut"
-    kasutajad ||--o{ broneeringud : "yks kasutaja mitu broneeringut"
+    spordialad ||--o{ treeningud : "ühel spordialal mitu treeningut"
+    ruumid ||--o{ treeningud : "ühes ruumis mitu treeningut"
+    treenerid ||--o{ treeningud : "ühel treeneril mitu treeningut"
+    treeningud ||--o{ broneeringud : "ühele treeningule mitu broneeringut"
+    kasutajad ||--o{ broneeringud : "üks kasutaja mitu broneeringut"
 ```
 
 ## Levinud vead
 
-1. Puudub primaarvoti (PK) — iga tabelis PEAB olema id valja
-2. Puudub vootisvoti (FK) — kui tabelid ei viita uksteisele, nad ei ole seotud
-3. M:N seos ilma vahetabelita — sa EI SAA otse yhendada opilast ja treeningut, vaja on vahetabelit (broneeringud)
-4. Vale andmetuup — kuupaev peaks olema DATE mitte VARCHAR, number peaks olema INT mitte VARCHAR
+1. Puudub primaarvõti (PK) — iga tabelis PEAB olema id väli
+2. Puudub võõtisvõti (FK) — kui tabelid ei viita üksteisele, nad ei ole seotud
+3. M:N seos ilma vahetabelita — sa EI SAA otse ühendada õpilast ja treeningut, vaja on vahetabelit (broneeringud)
+4. Vale andmetüüp — kuupäev peaks olema DATE mitte VARCHAR, number peaks olema INT mitte VARCHAR
 
-## Kontroll-kusimused
+## Kontroll-küsimused
 
-Enne kui edasi lahed:
+Enne kui edasi lähed:
 - Kas igal tabelil on PK?
 - Kas iga FK viitab olemasolevale tabelile?
-- Kas koik Task 1 andmed mahuvad sinu tabelitesse?
+- Kas kõik Task 1 andmed mahuvad sinu tabelitesse?
 - Kas Mermaid renderib GitHubis? (pusha ja vaata)
 
 ## Allikad
 
 - Mermaid ER diagram docs: https://mermaid.js.org/syntax/entityRelationshipDiagram.html
 - W3Schools SQL: https://www.w3schools.com/sql/
-- AI prompt: "Selgita mis vahe on 1:N ja M:N seosel andmebaasis, too naide broneerimissusteemist"
+- AI prompt: "Selgita mis vahe on 1:N ja M:N seosel andmebaasis, too näide broneerimissüsteemist"
