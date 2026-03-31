@@ -26,6 +26,8 @@ Iga kasutajalugu peab olema TESTRITAV — hiljem saad kontrollida kas süsteem s
 
 ---
 
+> Need on NÄITED mõtlemise suunamiseks. SINU kasutajalood peavad tulema SINU analüüsist — milliseid rolle ja tegevusi SA tuvastasid?
+
 ## Näide — Maria lahendus
 
 ### Treener
@@ -51,6 +53,14 @@ Iga kasutajalugu peab olema TESTRITAV — hiljem saad kontrollida kas süsteem s
 - Konkreetne — mitte "tahan et süsteem oleks hea"
 - Üks tegevus — mitte mitu asja korraga
 - Kasutaja vaatenurk — mitte tehniline kirjeldus
+
+## Enne esitamist — kontrolli ennast
+
+- Kas SINU kasutajalood põhinevad SINU Task 1 analüüsil? (rollid, spordialad, ruumid)
+- Kas iga lugu on testitav — saad öelda "jah, see töötab" või "ei, see ei tööta"?
+- Kas lood katavad KÕIKI rolle mida sa analüüsis tuvastasid?
+- Kas mõni lugu on keerulisem teostada? Milline ja miks?
+- Proovi: loe lugu ette kaasõpilasele — kas ta saab aru mida süsteem tegema peab?
 
 ## Allikad
 

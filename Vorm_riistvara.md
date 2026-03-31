@@ -58,6 +58,8 @@ Käsud mille abil leiad:
 
 ---
 
+> Ära kopeeri seda näidet! Otsi ISE hinnad hind.ee, hetzner.com/cloud või Dell konfiguratsioonist. Sinu riistvara peab vastama SINU koormuse arvutustele.
+
 ## Näide — Maria lahendus
 
 ### A. Oma VM specs
@@ -114,3 +116,10 @@ Kooli jaoks soovitaksin **oma serverit** — andmed jäävad majja, algkulu tasu
 - [Dell PowerEdge](https://www.dell.com/et-ee/) — serverite hinnad
 - [hind.ee](https://hind.ee/) — Eesti hinnavõrdlus
 - AI prompt: "Mis riistvara on vaja veebipõhise broneerimissüsteemi jaoks mis teenindab 400 kasutajat?"
+
+## Enne esitamist — kontrolli ennast
+
+- Kas sa PÄRISELT otsisid hinnad internetist? (lisa allikad)
+- Kas sinu riistvara specs vastab koormuse arvutustele (Task 2)?
+- Kas sa arvutasid pilvelahenduse kuumaksumuse × 12 kuud × 3 aastat vs oma serveri hinda?
+- Põhjenda: miks soovitad HKHK-le just SEDA varianti? Kirjuta 3-4 lauset

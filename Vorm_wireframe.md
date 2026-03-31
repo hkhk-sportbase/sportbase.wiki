@@ -46,6 +46,13 @@ Sa ei ehita veebilehte — aga kavandad milline see välja näeks.
 
 Salvesta `docs/` kausta PNG, SVG või foto formaadis. Failinimi: `wireframe_[vaade].png` (nt `wireframe_avaleht.png`, `wireframe_broneerimine.png`).
 
+## Enne esitamist — kontrolli ennast
+
+- Kas wireframe katab KÕIK kasutajalood (Task 3)?
+- Kas iga vaade näitab selgelt mida kasutaja seal teha saab?
+- Kas navigatsioon on loogiline — kasutaja leiab kõik üles?
+- Miks just SELLINE paigutus? Kirjuta 1-2 lauset põhjendust
+
 ## Allikad
 - [Figma](https://www.figma.com/) — tasuta konto
 - [diagrams.net — Mockup shapes](https://app.diagrams.net/)

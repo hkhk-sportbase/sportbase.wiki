@@ -31,6 +31,8 @@
 *(kuhu pöörduda probleemide korral)*
 ```
 
+> Dokumentatsioon peab kirjeldama SINU süsteemi. Ära kopeeri näite teksti — kirjuta oma süsteemi kohta.
+
 ### Näide — Maria kasutajajuhend (lühendatud)
 
 # HKHK SportBase — Kasutajajuhend
@@ -128,6 +130,13 @@ The system consists of a web server (Apache), database server (MySQL), and backu
 6 tables: sports, rooms, trainers, sessions, users, bookings. See `docs/erd.png` for the entity-relationship diagram.
 
 ---
+
+## Enne esitamist — kontrolli ennast
+
+- Kas kasutajajuhend on arusaadav kellelegi kes SINU süsteemi EI tunne?
+- Kas tehniline kirjeldus viitab SINU ERD-le ja arhitektuurile?
+- Kas ingliskeelne README on grammatiliselt korrektne? (kasuta AI-d kontrolliks)
+- Proovi: lase kellelgi teisel (kaasõpilane, sõber) kasutajajuhendit lugeda — kas ta saab aru?
 
 ## Allikad
 - [Technical Writing Guide](https://developers.google.com/tech-writing) — Google'i tehniline kirjutamise juhend

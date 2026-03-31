@@ -50,6 +50,8 @@ Miks sa valisid just selle lahenduse? Mis alternatiive kaalusid?
 
 ---
 
+> IP-aadressid ja alamvõrgud on siin NÄITEKS. Vali OMA aadressivahemik ja põhjenda miks. Kasuta Subnet Calculator-it: https://www.subnet-calculator.com/
+
 ## Näide — Maria lahendus
 
 ### 1. Võrgutopoloogia
@@ -117,6 +119,14 @@ Miks sa valisid just selle lahenduse? Mis alternatiive kaalusid?
 Valisin ühe /24 alamvõrgu, sest HKHK spordibaasis pole rohkem kui 100 samaaegset kasutajat. Serverid saavad staatilise IP (.10, .20, .30), et DNS ja tulemüürireeglid ei muutuks. MySQL port (3306) on väljastpoolt kinni, sest andmebaasile pääseb ligi ainult veebiserver sisevõrgust.
 
 ---
+
+## Enne esitamist — kontrolli ennast
+
+- Kas sa VALISID oma IP-aadressid ise? (mitte kopeerisid näitest)
+- Kas alamvõrk on piisavalt suur sinu seadmete jaoks?
+- Kas tulemüürireeglid vastavad SINU arhitektuurile? (milliseid porte SINU süsteem kasutab?)
+- Kas DNS nimed on HKHK-le sobivad?
+- Põhjenda: miks SA valisid just selle alamvõrgu? Kirjuta 2-3 lauset
 
 ## Allikad
 

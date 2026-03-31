@@ -26,6 +26,8 @@ ERD (Entity-Relationship Diagram) on sinu andmebaasi arhitektuurijoonis. Näitab
 
 ## Näide — Mermaid ERD
 
+> See on näide mõtlemisprotsessist, mitte kopeeritav lahendus. SINU tabelid peavad tulema SINU analüüsist.
+
 ```mermaid
 erDiagram
     spordialad {
@@ -80,6 +82,13 @@ erDiagram
     treeningud ||--o{ broneeringud : "ühele treeningule mitu broneeringut"
     kasutajad ||--o{ broneeringud : "üks kasutaja mitu broneeringut"
 ```
+
+## Enne esitamist — kontrolli ennast
+
+- Kas SINU tabelid tulevad SINU Task 1 analüüsist? (mitte siit näitest)
+- Kas iga kasutajalugu on andmebaasiga teostatav? (võrdle Task 3 kasutajalugudega)
+- Kas sul on tabel mida näites POLE aga sinu süsteem vajab?
+- Põhjenda: miks just NEED tabelid? Kirjuta 2-3 lauset oma taski faili
 
 ## Allikad
 - [Mermaid ER diagram docs](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)

@@ -54,6 +54,8 @@ mysql -u root -p -e "DROP DATABASE sportbase_test;"
 
 ---
 
+> Backup strateegia peab vastama SINU süsteemi riskidele (SLA task). Kellaaeg, sagedus ja hoiukoht sõltuvad SINU kasutajatest.
+
 ## Näide — Maria lahendus
 
 | Parameeter | Väärtus | Põhjendus |
@@ -69,6 +71,13 @@ mysql -u root -p -e "DROP DATABASE sportbase_test;"
 | Kuidas testitakse | Kord kuus: taasta backup → kontrolli andmed → kustuta test-db | |
 
 ---
+
+## Enne esitamist — kontrolli ennast
+
+- Kas backup kellaaeg on valitud SINU serveri kasutuse põhjal? Miks just see aeg?
+- Kas retention period on piisav vigade avastamiseks?
+- Kas taastamise test on PÄRISELT tehtud? (mitte ainult kirjeldatud)
+- Kas backup strateegia katab SLA riskid (Task 2)?
 
 ## Allikad
 - [mysqldump dokumentatsioon](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html)

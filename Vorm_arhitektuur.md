@@ -33,6 +33,8 @@ Kirjelda kuidas andmed liiguvad läbi süsteemi:
 
 ---
 
+> See näide on inspiratsiooniks — SINU arhitektuur peab vastama SINU analüüsile, ERD-le ja kasutajalugudele. Ära kopeeri, vaid mõtle: milliseid komponente SINU süsteem vajab?
+
 ## Näide — Maria lahendus
 
 ### 1. Süsteemi ülevaade
@@ -94,3 +96,10 @@ HKHK spordibaasi broneerimiskeskus on veebipõhine süsteem, kus õpilased ja t�
 - [diagrams.net](https://app.diagrams.net/) — arhitektuuriskeemide joonistamine
 - [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) — ikoonid skeemidele (inspiratsioon)
 - AI prompt: "Nimeta veebipõhise broneerimissüsteemi peamised komponendid ja nende rollid"
+
+## Enne esitamist — kontrolli ennast
+
+- Kas SINU komponentide nimekiri vastab SINU ERD-le ja riistvara kavandile?
+- Kas andmevoog kirjeldab kuidas SINU kasutajalood tegelikult töötavad?
+- Millised riskid on spetsiifilised SINU süsteemile? (mitte üldised IT-riskid)
+- Kas arhitektuuriskeem ja võrgudiagramm on omavahel kooskõlas?

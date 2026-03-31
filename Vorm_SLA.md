@@ -84,6 +84,13 @@ Kuidas sa tead kas süsteem töötab?
 | 99.9% | 8.76h | 43.8 min | 10 min |
 | 99.99% | 52.6 min | 4.38 min | 1 min |
 
+## Enne esitamist — kontrolli ennast
+
+- Kas SLA % on realistlik HKHK kooli jaoks? (99% vs 99.9% — miks?)
+- Kas riskid on spetsiifilised SINU süsteemile? (mitte üldised IT-riskid)
+- Kas RTO/RPO vastavad backup plaanile?
+- Kas koormuse arvutused toetavad riistvara valikut?
+
 ## Allikad
 
 - [Uptime Calculator](https://uptime.is/) — SLA % → downtime arvutamine

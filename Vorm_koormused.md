@@ -38,6 +38,8 @@ Siin arvutad kui palju süsteem peab kandma — kasutajad, päringud, andmemaht.
 
 ---
 
+> Arvutused peavad põhinema SINU analüüsil — kasutajate arv, spordialade arv, ruumide arv. Ära kopeeri numbreid näitest.
+
 ## Näide — Maria lahendus
 
 ### 1. Kasutajate arv
@@ -84,6 +86,13 @@ Kokku tipptunnil: ~8 päringut sekundis. MySQL saab sellega hõlpsalt hakkama.
 Kooli broneerimiskeskus on väikese koormusega süsteem. Isegi odav VPS (5€/kuu) saab hakkama.
 
 ---
+
+## Enne esitamist — kontrolli ennast
+
+- Kas kasutajate arv tuleb SINU analüüsist (Task 1)?
+- Kas tipptunni hinnang on realistlik HKHK jaoks? Põhjenda
+- Kas andmemaht vastab SINU tabelite struktuurile (ERD)?
+- Kas serveri nõuded vastavad koormuse arvutustele?
 
 ## Allikad
 

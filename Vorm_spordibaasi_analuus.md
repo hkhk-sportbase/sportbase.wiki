@@ -31,6 +31,8 @@
 
 ---
 
+> See on ühe kooli näide — SINU andmed peavad tulema HKHK-st! Küsi Kasparilt, vaata HKHK veebilehte, või küsi Discussions → Abi.
+
 ## Näide — Maria lahendus
 
 ### Spordialad
@@ -68,3 +70,11 @@
 - HKHK koduleht — spordibaasi info
 - Küsi Kasparilt — tegelikud spordialad, ruumid, treenerid
 - Teiste koolide spordibaasid — inspiratsiooniks
+
+## Enne esitamist — kontrolli ennast
+
+- Kas andmed on HKHK-st, mitte väljamõeldud?
+- Kas sa küsisid kelleltki (Kaspar, HKHK koduleht, kaasõpilane)?
+- Kas ruumide mahutavused on realistlikud?
+- Kas treenerite/juhendajate nimed on päris?
+- Miks just NEED spordialad? Kirjuta 1-2 lauset põhjendust
