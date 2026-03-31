@@ -55,6 +55,51 @@ Loe [AI kasutamise juhend](AI_juhend) — seal on täpsed reeglid ja näited.
 
 ## Kui jääd kinni
 
-1. Wiki vormid ja näited
-2. [Allikad](Allikad) — konkreetsed lingid
-3. Discussions → "Abi" — kirjuta mida proovisid
+1. Vaata wiki vormid ja näited — [Vormid](Home)
+2. Vaata [Allikad](Allikad) — konkreetsed lingid
+3. Proovi AI-d — vt [AI juhend](AI_juhend)
+4. Küsi abi — loo oma repos uus **issue** labeliga `abi` (vt allpool)
+
+### Kuidas abi küsida
+
+1. Ava oma repo → **Issues** tab
+2. **New issue**
+3. Pealkiri: lühidalt mis probleem (nt "MySQL ei käivitu")
+4. Kirjuta:
+   - Mida proovisid
+   - Mis veateade tuli
+   - Mis sammu juures kinni jäid
+5. Lisa label: **`abi`**
+6. **Submit** — koordinaator saab automaatselt teavituse ja vastab
+
+**NB:** "Ma ei saa hakkama" ei ole hea abipalve. Kirjuta konkreetselt mida tegid ja kus viga tekkis.
+
+---
+
+## Discussions
+
+Sinu repos on **Discussions** tab kahe kategooriaga:
+
+### Reflektsioonid
+Iga päeva lõpus kirjuta lühike kokkuvõte:
+1. Ava repo → **Discussions** → **New discussion** → kategooria: **Reflektsioonid**
+2. Pealkiri: `Päev X refleksioon`
+3. Kirjuta:
+   - Mis said tehtud?
+   - Mis oli raske?
+   - Mis küsimused tekkisid?
+   - Mida homme teistmoodi teeksid?
+
+### Tagasiside
+Siia kirjutavad **õpetajad** tagasisidet sinu töö kohta. Vaata seda pärast hindamist. Kui said "Täienda" — loe mis parandada ja tee ära.
+
+---
+
+## Kuidas sa tead kus sa oled?
+
+Sinu **Issues** tab on sinu dashboard:
+- **Avatud issue'd** = taskid mis on pooleli
+- **Suletud issue'd** = taskid mis on tehtud
+- Kui sulged issue → järgmine task avaneb automaatselt
+
+Iga issue'l on **label** mis näitab mis ainega seotud (nt `andmebaasid`, `linux`).
