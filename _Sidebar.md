@@ -21,6 +21,7 @@
 - [Dokumentatsioon EE+EN](Vorm_dok_ee)
 
 **Juhendid**
+- [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain)
 - [ERD juhend](Juhend_ERD)
 - [Linux juhend](Juhend_linux)
 
