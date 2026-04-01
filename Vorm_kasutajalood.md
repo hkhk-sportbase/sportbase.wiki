@@ -23,22 +23,18 @@ Iga kasutajalugu peab olema TESTRITAV — hiljem saad kontrollida kas süsteem s
 
 > Need on NÄITED mõtlemise suunamiseks. SINU kasutajalood peavad tulema SINU analüüsist — milliseid rolle ja tegevusi SA tuvastasid?
 
-## Näide — Maria lahendus
+## Näide — Lillede poe kasutajalood
 
-### Treener
-1. Mina kui treener tahan näha oma nädala treeningute nimekirja, et planeerida vajalikud vahendid.
-2. Mina kui treener tahan näha kes on treeningule registreerunud, et teada osalejate arvu enne treeningu algust.
-3. Mina kui treener tahan märkida osalejate kohalolekut, et pidada arvestust käimiste üle.
+> ⚠️ See näide on **lillede poe** kohta — mitte spordibaasi kohta. Spordibaasi kasutajalood pead ise kirjutama!
 
-### Õpilane
-4. Mina kui õpilane tahan näha kõigi spordialade ajakava ühes kohas, et valida endale sobiv treening.
-5. Mina kui õpilane tahan registreeruda treeningule, et koht oleks kindlustatud.
-6. Mina kui õpilane tahan tühistada broneeringu, et vabastada koht teistele kui ei saa tulla.
+### Klient
+1. Mina kui klient tahan näha kõiki saadaval olevaid lilli koos hindadega, et valida endale sobiv bukett.
+
+### Müüja
+2. Mina kui müüja tahan lisada uusi lilli kataloogi, et kliendid näeksid värskeid tooteid.
 
 ### Admin
-7. Mina kui admin tahan lisada uusi spordialasid, et pakkumine vastaks nõudlusele.
-8. Mina kui admin tahan näha statistikat (populaarseimad alad, täituvus), et planeerida ruumide kasutust.
-9. Mina kui admin tahan muuta treeningu aega, et lahendada ruumide konflikte.
+3. Mina kui admin tahan näha kõiki tellimusi ja nende staatust, et jälgida kas kõik on õigeaegselt kätte toimetatud.
 
 ---
 
