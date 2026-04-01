@@ -55,8 +55,8 @@ flowchart TD
     A["👤 Õpilane ütleb:\n'Tahan broneerida treeningut'"] --> B["📝 Kasutajalugu:\nMina kui õpilane tahan\nbroneerida treeningut,\net koht oleks kindlustatud"]
     B --> C["🤔 Mida süsteem\npeab teadma?"]
     C --> D["📊 Andmed:\n- mis õpilane?\n- mis treening?\n- mis kuupäev?\n- mis kellaaeg?"]
-    D --> E["🗃️ ERD tabel:\nbroneeringud\n─────────────\nid (PK)\nopilane_id (FK)\ntreening_id (FK)\nkuupaev\nstaatus"]
-    E --> F["💾 SQL:\nINSERT INTO broneeringud\nVALUES (...)"]
+    D --> E["🗃️ ERD tabel:\n??? — sinu ülesanne!"]
+    E --> F["💾 SQL:\n??? — sinu ülesanne!"]
 ```
 
 Iga kasutajalugu → andmed mida vajad → tabel andmebaasis. See on süsteemidisaini tuum.
