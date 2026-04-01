@@ -1,15 +1,15 @@
 # Süsteemiarhitektuuri vorm
 
-Siin kavandad kuidas HKHK broneerimiskeskus tervikuna töötaks. See on "pakkumine tellijale" — mida on vaja, et kogu kool saaks süsteemi kasutada.
+Siin kavandad kuidas HKHK broneerimiskeskus tervikuna töötaks. See on "pakkumine tellijale".
 
 ---
 
-## Tühi vorm
+## Tühi vorm — täida ise
 
 ### 1. Süsteemi ülevaade
-- Mis süsteem on ja mida teeb: *(kirjelda 2-3 lausega)*
-- Kes kasutavad: *(rollid ja arv)*
-- Mis on peamine eesmärk: *(1 lause)*
+- Mis süsteem on ja mida teeb: *(2-3 lauset)*
+- Kes kasutavad: *(rollid ja ligikaudne arv)*
+- Peamine eesmärk: *(1 lause)*
 
 ### 2. Komponendid
 
@@ -17,15 +17,13 @@ Siin kavandad kuidas HKHK broneerimiskeskus tervikuna töötaks. See on "pakkumi
 |---|---|---|---|
 | | | | |
 | | | | |
-| | | | |
 
 ### 3. Arhitektuuriskeem
-*(Joonista diagrams.net-is — näita kuidas komponendid omavahel suhtlevad. Salvesta `docs/arhitektuur.png`)*
+*(Joonista tööriistaga — näita kuidas komponendid omavahel suhtlevad. Salvesta `docs/arhitektuur.png`)*
 
 ### 4. Andmevoog
-Kirjelda kuidas andmed liiguvad läbi süsteemi:
-- Kasutaja teeb broneeringu → ...
-- Treener vaatab osalejaid → ...
+Kirjelda kuidas andmed liiguvad — vali üks kasutajalugu ja jälgi samm-sammult:
+- Kasutaja teeb midagi → mis juhtub serveris? → mis andmebaasis? → mis kuvatakse?
 
 ### 5. Riskid ja nõrkused
 - Mis võib katki minna?
@@ -33,73 +31,43 @@ Kirjelda kuidas andmed liiguvad läbi süsteemi:
 
 ---
 
-> See näide on inspiratsiooniks — SINU arhitektuur peab vastama SINU analüüsile, ERD-le ja kasutajalugudele. Ära kopeeri, vaid mõtle: milliseid komponente SINU süsteem vajab?
+## Näide — Lillede poe arhitektuur
 
-## Näide — Maria lahendus
+> ⚠️ See näide on **lillede poe** kohta. Spordibaasi arhitektuur pead ise läbi mõtlema!
 
-### 1. Süsteemi ülevaade
-HKHK spordibaasi broneerimiskeskus on veebipõhine süsteem, kus õpilased ja töötajad saavad broneerida treeningruume ja registreeruda spordialadele. Süsteemi kasutab ~400 õpilast, 6 treenerit ja 2 admini. Peamine eesmärk: kogu spordibaasi haldus ühes kohas, ilma paberite ja e-kirjadeta.
+### Komponendid
 
-### 2. Komponendid
+| Komponent | Mida teeb | Tehnoloogia |
+|---|---|---|
+| Veebiserver | Kuvab poe lehekülgi | Nginx, Linux |
+| Andmebaas | Hoiab lilled, kliendid, tellimused | MySQL |
+| Varundus | Öine koopia andmebaasist | cron + mysqldump |
 
-| Komponent | Mis see on | Mida teeb | Tehnoloogia |
-|---|---|---|---|
-| Veebiserver | Teenindab kasutajate päringuid | Kuvab veebilehti, suunab päringuid andmebaasi | Apache/Nginx, Linux |
-| Andmebaasiserver | Hoiab kõiki andmeid | Spordialad, treeningud, broneeringud, kasutajad | MySQL, Linux |
-| Varuserver | Hoiab andmete koopiaid | Automaatne backup iga öö, taastamine vajadusel | MySQL dump, cron |
-| Veebirakendus | Kasutajaliides brauseris | Broneerimisleht, ajakava, admin paneel | HTML/CSS/PHP (või muu) |
-| Monitooring | Jälgib süsteemi tervist | Teavitab kui server maas, kettaruum täis jne | Uptime monitoring |
-
-### 3. Arhitektuuriskeem
+### Andmevoog — klient tellib lilli
 
 ```
-[Kasutaja brauser]
-        |
-        | HTTPS (port 443)
-        v
-[Tulemüür / Load balancer]
-        |
-        v
-[Veebiserver (Apache)]  ──────  [Andmebaasiserver (MySQL)]
-        |                               |
-        v                               v
-[Failisüsteem]                  [Varuserver (backup)]
+Klient valib lilli brauseris
+    → veebiserver küsib andmebaasist saadaval lilled
+    → klient kinnitab tellimuse
+    → veebiserver salvestab tellimuse andmebaasi
+    → klient saab kinnituse
 ```
 
-*(Päris joonis diagrams.net-is, see on lihtsustatud tekst)*
-
-### 4. Andmevoog
-
-**Broneeringu tegemine:**
-1. Õpilane avab broneerimislehe brauseris
-2. Veebiserver kuvab vabad ajad (päring andmebaasist)
-3. Õpilane valib aja ja spordiala → klikib "Broneeri"
-4. Veebiserver saadab INSERT päringu andmebaasi
-5. Andmebaas kontrollib kas koht on vaba (max osalejad)
-6. Kui jah → salvestab, kuvab kinnituse
-7. Kui ei → kuvab veateate "Treening on täis"
-
-**Treener vaatab osalejaid:**
-1. Treener logib sisse
-2. Veebiserver kuvab tema treeningute nimekirja (SELECT + WHERE treener_id)
-3. Treener valib treeningu → näeb osalejate nimekirja (JOIN)
-
-### 5. Riskid ja nõrkused
-- **Single point of failure:** kui andmebaasiserver kukub, ei tööta mitte midagi → lahendus: varuserver + automaatne backup
-- **Samaaegne broneerimine:** kaks õpilast broneerivad viimast kohta samal ajal → lahendus: andmebaasi TRANSACTION
-- **Turvalisus:** SQL injection kui sisendeid ei valideerita → lahendus: prepared statements
+### Riskid
+- Kui andmebaas kukub → kogu pood maas → lahendus: igaöine backup
 
 ---
 
 ## Allikad
 
-- [diagrams.net](https://app.diagrams.net/) — arhitektuuriskeemide joonistamine
-- [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) — ikoonid skeemidele (inspiratsioon)
-- AI prompt: "Nimeta veebipõhise broneerimissüsteemi peamised komponendid ja nende rollid"
+- [Juhend_systeemidisain](Juhend_systeemidisain) — süsteemi "suure pildi" selgitus
+- [diagrams.net](https://app.diagrams.net/) — skeemide joonistamine
+- [Lucidchart](https://www.lucidchart.com/) — teine võimalus
+- [Miro](https://miro.com/) — vabam tahvel
+- AI prompt: "Mis komponendid on vaja veebipõhisel broneerimissüsteemil? Selgita lihtsalt."
 
-## Enne esitamist — kontrolli ennast
+## Kontrolli ennast
 
-- Kas SINU komponentide nimekiri vastab SINU ERD-le ja riistvara kavandile?
-- Kas andmevoog kirjeldab kuidas SINU kasutajalood tegelikult töötavad?
-- Millised riskid on spetsiifilised SINU süsteemile? (mitte üldised IT-riskid)
+- Kas sinu komponendid vastavad sinu ERD-le ja riistvara kavandile?
+- Kas andmevoog kirjeldab kuidas sinu kasutajalood tegelikult töötavad?
 - Kas arhitektuuriskeem ja võrgudiagramm on omavahel kooskõlas?
