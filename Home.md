@@ -63,6 +63,7 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge �
 - [Dokumentatsiooni vormid EE + EN](Vorm_dok_ee) — + näide
 
 ### Juhendid
+- [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain) — uuring, kasutajad, arhitektuur algajale
 - [ERD juhend](Juhend_ERD) — mis on andmemudel, kuidas joonistada
 - [Linux juhend](Juhend_linux) — serveri paigaldamine ja seadistamine
 
