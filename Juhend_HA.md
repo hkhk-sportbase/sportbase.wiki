@@ -1,0 +1,118 @@
+# Kõrge kättesaadavus (High Availability)
+
+> ⭐ **Valikuline lisaülesanne** — kui Päev 3 põhitaskid on valmis ja aega on. Automaatne A linux + võrgud ainetes.
+
+---
+
+## Mis probleem on?
+
+Sul on üks server. Mis juhtub kui see kukub?
+
+```mermaid
+flowchart LR
+    K["👤 Kasutaja"] --> S["🖥️ Server"]
+    S -->|"server kukub 💥"| X["❌ Süsteem maas\nkõik näevad viga"]
+```
+
+Kõik kasutajad saavad vea. Keegi ei saa broneerida. Treener ei näe osalejaid. See on **single point of failure** — üks punkt mis võib kogu süsteemi maha võtta.
+
+---
+
+## Lahendus: kaks serverit + automaatne ülevõtmine
+
+```mermaid
+flowchart LR
+    K["👤 Kasutaja"] --> VIP["🌐 VIP\n192.168.x.100\n(virtuaalne IP)"]
+    VIP --> M["🖥️ Master server\n(aktiivne)"]
+    VIP -.->|"kui master kukub"| S["🖥️ Slave server\n(ootab)"]
+    M <-->|"keepalived\njälgib"| S
+```
+
+**Kolm uut mõistet:**
+
+**Master server** — põhiserver, kus töö käib. Kasutajad ühenduvad siia.
+
+**Slave server** — varuserver, ootab. Kui master kukub, võtab slave üle — automaatselt, sekunditega.
+
+**VIP (Virtual IP)** — üks IP-aadress mida jagavad mõlemad serverid. Kasutaja ühendub alati VIP-ile — ei pea teadma kumb server parasjagu töötab.
+
+**Keepalived** — tarkvara mis jälgib serverite tervist. Kui master ei vasta → annab VIP slave-ile → slave hakkab tööle.
+
+---
+
+## Kuidas see päriselt töötab?
+
+```mermaid
+sequenceDiagram
+    participant K as Kasutaja
+    participant VIP as VIP 192.168.x.100
+    participant M as Master
+    participant S as Slave
+    participant KA as Keepalived
+
+    K->>VIP: ühendan broneerimissüsteemi
+    VIP->>M: päring läheb masterile
+    M->>K: vastus OK ✅
+
+    Note over M,KA: Master kukub 💥
+    KA->>KA: master ei vasta 3 sekundit
+    KA->>S: anna VIP slave-ile!
+    S->>VIP: võtan VIP üle
+
+    K->>VIP: teen uue päringu
+    VIP->>S: päring läheb nüüd slave-ile
+    S->>K: vastus OK ✅
+    Note over K: kasutaja ei märganud midagi
+```
+
+Kasutaja **ei märka** et server vahetus. VIP-aadress jääb samaks.
+
+---
+
+## Mida sa ehitad
+
+- [ ] **2 VM-i** VirtualBoxis — mõlemad Ubuntu Server
+- [ ] **MySQL replikatsioon** — slave kopeerib masterilt andmeid reaalajas
+- [ ] **Keepalived** — mõlemasse serverisse paigaldatud ja seadistatud
+- [ ] **VIP** — üks virtuaalne IP-aadress mis liigub masterilt slave-ile
+- [ ] **Test** — lülita master välja → slave võtab üle → lülita master tagasi
+
+---
+
+## Kust alustada
+
+**Mõisted ja taust:**
+- [High Availability — Wikipedia](https://en.wikipedia.org/wiki/High_availability) — mis see on, miks vaja
+- [Keepalived ametlik dokumentatsioon](https://keepalived.readthedocs.io/) — kuidas töötab
+- [MySQL Replication docs](https://dev.mysql.com/doc/refman/8.0/en/replication.html) — ametlik juhend
+
+**Praktilised juhendid (otsi neid):**
+- "keepalived ubuntu tutorial"
+- "mysql master slave replication ubuntu"
+- "high availability linux keepalived virtual ip"
+- "VRRP keepalived example"
+
+**Hea lähtepunkt:**
+- [DigitalOcean — How To Set Up Highly Available HAProxy with Keepalived](https://www.digitalocean.com/community/tutorials/how-to-set-up-highly-available-haproxy-keepalived-ubuntu) — põhimõte sama, HAProxy asemel sul MySQL
+- [DigitalOcean — MySQL Master-Slave Replication](https://www.digitalocean.com/community/tutorials/how-to-set-up-master-slave-replication-in-mysql)
+
+---
+
+## Mida dokumenteerid
+
+Kirjuta `paev3/task_HA.md`:
+- Mõlema serveri IP-d ja VIP
+- Keepalived konfig (mis fail, mis seaded)
+- MySQL replikatsiooni seadistus
+- **Test:** käsud millega lülitasid masteri välja + tõestus et slave võttis üle (screenshot või `ip addr` väljund)
+- Mis läks valesti ja kuidas lahendasid
+
+---
+
+## Miks see on päris IT töö?
+
+Iga ettevõtte tootmissüsteem töötab sellel põhimõttel. Pangad, haiglad, lennufirmad — kõik kasutavad HA-d. Kui sa oskad keepalived-i seadistada, saad rääkida tööintervjuul:
+
+> "Olen seadistanud high availability lahenduse keepalived-iga, kus slave server võtab automaatselt üle kui master kukub."
+
+See on rohkem väärt kui "tean mis on SLA 99.9%".

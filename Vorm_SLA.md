@@ -1,98 +1,66 @@
-# SLA ja kättesaadavuse vorm
+# Kättesaadavus ja töökindlus
 
-SLA (Service Level Agreement) määrab kui töökindel süsteem peab olema. Siin arvutad mis 99% kättesaadavus tähendab ja kuidas seda tagada.
+## Mis on SLA?
 
----
+SLA (Service Level Agreement) — leping mis ütleb kui kindlalt süsteem töötab.
 
-## Tühi vorm
-
-### 1. Kättesaadavuse eesmärk
-
-| Parameeter | Väärtus |
+| SLA % | Lubatud maasaoleku aeg aastas |
 |---|---|
-| Kättesaadavuse % | |
-| Lubatud downtime aastas | |
-| Lubatud downtime kuus | |
-| Lubatud downtime nädalas | |
+| 99% | ~87 tundi |
+| 99.9% | ~8.7 tundi |
+| 99.99% | ~52 minutit |
 
-### 2. Mis võib süsteemi maha võtta?
-
-| Oht | Tõenäosus (madal/keskmine/kõrge) | Mõju | Kuidas vältida | Kuidas taastada |
-|---|---|---|---|---|
-| | | | | |
-
-### 3. Taastamisplaan
-
-| Parameeter | Väärtus | Selgitus |
-|---|---|---|
-| RTO (Recovery Time Objective) | | Kui kiiresti peab süsteem taastuma |
-| RPO (Recovery Point Objective) | | Kui palju andmeid võib kaotsi minna |
-| Backup sagedus | | |
-| Backup asukoht | | |
-
-### 4. Monitooring
-Kuidas sa tead kas süsteem töötab?
+**Probleem:** kirjutada "meie SLA on 99.9%" on lihtne. Tagada seda on raske.
 
 ---
 
-## Näide — Maria lahendus
+## Kuidas päriselt tagada kõrge kättesaadavus?
 
-### 1. Kättesaadavuse eesmärk
+Dokument ei hoia süsteemi üleval. Tehniline lahendus hoiab.
 
-| Parameeter | Väärtus |
-|---|---|
-| Kättesaadavuse % | 99% |
-| Lubatud downtime aastas | 365 × 24 × 0.01 = **87.6 tundi** |
-| Lubatud downtime kuus | ~7.3 tundi |
-| Lubatud downtime nädalas | ~1.7 tundi |
-
-99% tähendab et süsteem võib olla maas kuni 1.7 tundi nädalas. Koolisüsteemi jaoks on see piisav — kriitilised on tööpäeva tunnid (8-17), nädalavahetusel on downtime aktsepteeritav.
-
-### 2. Mis võib süsteemi maha võtta?
-
-| Oht | Tõenäosus | Mõju | Kuidas vältida | Kuidas taastada |
-|---|---|---|---|---|
-| Serveri riistvara rike | Madal | Kõrge — kõik maas | Varuserver, regulaarne riistvara kontroll | Backup → varuserverisse, RTO: 2h |
-| Andmebaasi korruptsioon | Madal | Kõrge — andmed kadunud | Automaatne backup, TRANSACTION kasutamine | Viimane backup taastamine, RPO: 24h |
-| Võrgukatkestus | Keskmine | Kõrge — keegi ei pääse ligi | Varuühendus (4G modem) | Oodata, kuni ISP parandab |
-| Kettaruum täis | Keskmine | Keskmine — uued broneeringud ei salvesta | Monitooring, automaatne teavitus 80% juures | Vana logide kustutamine, ketta laiendamine |
-| Tarkvara uuenduse viga | Madal | Keskmine — mõni funktsioon katki | Testida enne production'it | Rollback eelmisele versioonile |
-
-### 3. Taastamisplaan
-
-| Parameeter | Väärtus | Selgitus |
-|---|---|---|
-| RTO | 2 tundi | Kui server kukub, peab 2h jooksul taastuma |
-| RPO | 24 tundi | Viimase 24h andmed võivad kaotsi minna (öine backup) |
-| Backup sagedus | Iga öö kell 02:00 | cron + mysqldump |
-| Backup asukoht | Varuserver (192.168.1.30) + pilv (valikuline) | Kohalik + kaugkoopia |
-
-### 4. Monitooring
-
-- **Uptime monitoring:** UptimeRobot (tasuta) — kontrollib iga 5 min kas veebileht vastab
-- **Kettaruum:** cron skript, mis saadab e-maili kui kettakasutus > 80%
-- **Andmebaas:** MySQL slow query log — näitab aeglaseid päringuid
+```mermaid
+flowchart TD
+    A["Tahan 99.9% kättesaadavust"] --> B{"Kuidas?"}
+    B --> C["❌ Kirjutan dokumenti\n'meie SLA on 99.9%'\n→ süsteem ikka kukub"]
+    B --> D["✅ Ehitan HA lahenduse\n2 serverit + keepalived\n→ slave võtab üle automaatselt"]
+```
 
 ---
 
-## Arvutamise abimees
+## ⭐ Valikuline lisaülesanne — ehita päriselt
 
-| SLA % | Downtime aastas | Downtime kuus | Downtime nädalas |
+Asemel et arvutada SLA protsenti — **ehita töötav HA lahendus**:
+
+- 2 serverit (master + slave)
+- Keepalived — automaatne ülevõtmine
+- VIP — kasutaja ei märka serverite vahetust
+- MySQL replikatsioon — andmed on mõlemas serveris
+
+**Tulemus:** sinu süsteem talub serveri rikke ilma et kasutajad midagi märkaksid.
+
+👉 Juhend: [Kõrge kättesaadavus (HA)](Juhend_HA)
+
+---
+
+## Põhiülesanne — dokumenteeri oma süsteemi riskid
+
+Kirjuta `paev3/task2_sla.md`:
+
+### Riskid
+
+| Risk | Tõenäosus | Mõju | Lahendus |
 |---|---|---|---|
-| 99% | 87.6h | 7.3h | 1.7h |
-| 99.5% | 43.8h | 3.65h | 50 min |
-| 99.9% | 8.76h | 43.8 min | 10 min |
-| 99.99% | 52.6 min | 4.38 min | 1 min |
+| *(nt server kukub)* | *(kõrge/keskmine/madal)* | *(kirjelda)* | *(mis teeksid?)* |
 
-## Enne esitamist — kontrolli ennast
+### Küsimused millele vasta
 
-- Kas SLA % on realistlik HKHK kooli jaoks? (99% vs 99.9% — miks?)
-- Kas riskid on spetsiifilised SINU süsteemile? (mitte üldised IT-riskid)
-- Kas RTO/RPO vastavad backup plaanile?
-- Kas koormuse arvutused toetavad riistvara valikut?
+- Mis on sinu süsteemi **single point of failure**?
+- Kui server kukub kell 14:00 — mis juhtub? Kes märkab? Kui kaua taastamine võtab?
+- Mis on **RTO** (Recovery Time Objective) — kui kiiresti pead süsteemi taastama?
+- Mis on **RPO** (Recovery Point Objective) — kui vana backup on aktsepteeritav?
 
 ## Allikad
 
-- [Uptime Calculator](https://uptime.is/) — SLA % → downtime arvutamine
-- [UptimeRobot](https://uptimerobot.com/) — tasuta monitooring
-- AI prompt: "Mis vahe on RTO ja RPO-l? Selgita koolisüsteemi näitel"
+- [Kõrge kättesaadavuse juhend](Juhend_HA) — kuidas ehitada päriselt
+- [uptime.is](https://uptime.is/) — SLA kalkulaator
+- [Sõnastik](Sonastik) — SLA, RTO, RPO, downtime selgitused

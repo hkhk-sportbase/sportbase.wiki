@@ -24,6 +24,7 @@
 - [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain)
 - [ERD juhend](Juhend_ERD)
 - [Linux juhend](Juhend_linux)
+- [⭐ Kõrge kättesaadavus (HA)](Juhend_HA)
 
 **Hindamine**
 - [Rubriigid](Rubriigid)
