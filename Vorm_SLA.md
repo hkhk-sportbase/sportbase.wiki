@@ -2,15 +2,20 @@
 
 ## Mis on SLA?
 
-SLA (Service Level Agreement) — leping mis ütleb kui kindlalt süsteem töötab.
+SLA (Service Level Agreement) — kokkulepe tellija ja IT-meeskonna vahel: **kui kindlalt süsteem töötab ja millal tohib hoolduseks maha võtta.**
 
-| SLA % | Lubatud maasaoleku aeg aastas |
-|---|---|
-| 99% | ~87 tundi |
-| 99.9% | ~8.7 tundi |
-| 99.99% | ~52 minutit |
+Meie projekti kontekstis tähendab see kahte asja:
 
-**Probleem:** kirjutada "meie SLA on 99.9%" on lihtne. Tagada seda on raske.
+```mermaid
+flowchart LR
+    A["🏫 HKHK spordibaas"] --> B{"Mis on vaja?"}
+    B --> C["✅ Süsteem töötab\nkogu aeg\n→ HA lahendus\n(2 serverit, keepalived)"]
+    B --> D["🔧 Hooldus on planeeritud\n→ üks server maas,\nteine töötab edasi\nkasutajad ei märka"]
+```
+
+**Ilma HA-ta:** hoolduseks pead kogu süsteemi maha võtma — kõik kasutajad näevad viga.
+
+**HA-ga:** võtad masteri maha → slave töötab edasi → teed hoolduse → master tagasi → keegi ei märka midagi.
 
 ---
 
