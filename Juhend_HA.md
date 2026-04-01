@@ -81,38 +81,53 @@ Sinu **arhitektuuriskeemil** ja **võrgudiagrammil** peavad olema:
 
 ---
 
-## Kust lugeda ja õppida
+## Allikad
 
-**Mõisted ja taust:**
-- [High Availability — Wikipedia](https://en.wikipedia.org/wiki/High_availability) — mis see on, miks vaja
-- [Keepalived ametlik dokumentatsioon](https://keepalived.readthedocs.io/) — kuidas töötab
-- [MySQL Replication docs](https://dev.mysql.com/doc/refman/8.0/en/replication.html) — ametlik juhend
+**Mis on HA ja VRRP:**
+- [High Availability — Wikipedia](https://en.wikipedia.org/wiki/High_availability)
+- [VRRP — Wikipedia](https://en.wikipedia.org/wiki/Virtual_Router_Redundancy_Protocol) — protokoll mida keepalived kasutab
 
-**Praktilised juhendid (otsi neid):**
-- "keepalived ubuntu tutorial"
-- "mysql master slave replication ubuntu"
-- "high availability linux keepalived virtual ip"
-- "VRRP keepalived example"
+**Keepalived konfiguratsioon:**
+- [Keepalived ametlik dokumentatsioon](https://keepalived.readthedocs.io/) — `keepalived.conf` parameetrid
+- [Keepalived konfig näited — GitHub](https://github.com/acassen/keepalived/tree/master/doc/samples) — ametlikud näited
+- [DigitalOcean — Keepalived with HAProxy](https://www.digitalocean.com/community/tutorials/how-to-set-up-highly-available-haproxy-keepalived-ubuntu) — põhimõte sama, hea selgitus
 
-**Hea lähtepunkt:**
-- [DigitalOcean — How To Set Up Highly Available HAProxy with Keepalived](https://www.digitalocean.com/community/tutorials/how-to-set-up-highly-available-haproxy-keepalived-ubuntu) — põhimõte sama, HAProxy asemel sul MySQL
+**MySQL replikatsioon:**
+- [MySQL Replication — ametlik dok](https://dev.mysql.com/doc/refman/8.0/en/replication.html)
 - [DigitalOcean — MySQL Master-Slave Replication](https://www.digitalocean.com/community/tutorials/how-to-set-up-master-slave-replication-in-mysql)
+
+**Otsi veel:**
+- "keepalived.conf example master backup"
+- "VRRP virtual ip ubuntu"
+- "mysql replication how it works"
 
 ---
 
-## Mida kavandad oma süsteemidisainis
+## Mida teed
+
+### 1. Kavandad süsteemidisainis
 
 Sinu arhitektuuriskeemil ja võrgudiagrammil peavad olema:
 
-- 2 serverit nimetega (master + slave) ja oma IP-d
+- 2 serverit (master + slave) oma IP-dega
 - VIP — virtuaalne IP mille kaudu kasutajad ühenduvad
 - Keepalived — märgitud kui komponent
 - MySQL replikatsioon — märgitud andmevoos
 
-Kirjuta `paev3/task1_arhitektuur_vork.md` juurde lühike selgitus:
-- Miks valisid HA lahenduse?
-- Mis juhtub kui master kukub — samm-sammult
-- Mis juhtub hoolduse ajal — kuidas saad masteri maha võtta ilma et kasutajad märkaksid?
+### 2. Kirjutad konfiguratsiooni
+
+Kirjuta keepalived konfig failid — nii nagu päris serveris oleksid. Kasuta allpool olevaid allikaid et saada aru mis parameetrid on vaja.
+
+`keepalived.conf` master serverile — mida see fail sisaldab?
+- `vrrp_instance` — mis see on?
+- `state MASTER` vs `state BACKUP`
+- `virtual_ipaddress` — kuhu VIP kirjutatakse?
+- `priority` — miks masteril kõrgem number?
+
+Kirjuta `paev3/task1_arhitektuur_vork.md` juurde:
+- Mõlema serveri konfig failid
+- Selgitus: mis juhtub kui master kukub?
+- Selgitus: kuidas saad hoolduseks masteri maha võtta ilma et kasutajad märkaksid?
 
 ---
 
