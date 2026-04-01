@@ -100,14 +100,19 @@ Sinu **arhitektuuriskeemil** ja **võrgudiagrammil** peavad olema:
 
 ---
 
-## Mida dokumenteerid
+## Mida kavandad oma süsteemidisainis
 
-Kirjuta `paev3/task_HA.md`:
-- Mõlema serveri IP-d ja VIP
-- Keepalived konfig (mis fail, mis seaded)
-- MySQL replikatsiooni seadistus
-- **Test:** käsud millega lülitasid masteri välja + tõestus et slave võttis üle (screenshot või `ip addr` väljund)
-- Mis läks valesti ja kuidas lahendasid
+Sinu arhitektuuriskeemil ja võrgudiagrammil peavad olema:
+
+- 2 serverit nimetega (master + slave) ja oma IP-d
+- VIP — virtuaalne IP mille kaudu kasutajad ühenduvad
+- Keepalived — märgitud kui komponent
+- MySQL replikatsioon — märgitud andmevoos
+
+Kirjuta `paev3/task1_arhitektuur_vork.md` juurde lühike selgitus:
+- Miks valisid HA lahenduse?
+- Mis juhtub kui master kukub — samm-sammult
+- Mis juhtub hoolduse ajal — kuidas saad masteri maha võtta ilma et kasutajad märkaksid?
 
 ---
 
