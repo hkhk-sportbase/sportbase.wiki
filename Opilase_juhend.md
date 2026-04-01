@@ -4,42 +4,70 @@
 
 HKHK tahab ehitada spordibaasi broneerimiskeskust. Sina:
 1. **Ehitad päriselt:** Linux server + MySQL andmebaas + backup süsteem
-2. **Kavandad dokumendina:** kogu süsteemidisain — arhitektuur, võrk, riistvara, UI, SLA — nagu päris pakkumine tellijale
+2. **Kavandad dokumendina:** arhitektuur, võrk, riistvara, UI, SLA — nagu päris pakkumine tellijale
 
 ---
 
 ## Kuidas töö käib
 
-### 4 päeva, 3 taski päeva kohta
+```mermaid
+flowchart TD
+    A["Repo luuakse\n(Classroom)"] --> B["Paev0 issue avaneb\n🔧 Git harjutus"]
+    B --> C["Sulged issue"]
+    C --> D["Päev 1 Task 1 avaneb automaatselt"]
+    D --> E["Teed → commitid → sulged"]
+    E --> F["Task 2 avaneb automaatselt"]
+    F --> G["Task 3 avaneb automaatselt"]
+    G --> H["Sulged Task 3"]
+    H --> I["💬 Päev lõpetatud!\nOotad koordinaatorit"]
+    I --> J["Järgmisel hommikul\nkoordinaator avab Päev 2"]
+    J --> K["Päev 2 → Päev 3 → Päev 4\nsama loogika"]
+```
 
-Iga hommik avanevad uue päeva taskid. Sul on 3 taski mis tuleb sel päeval ära teha ja commitida.
-
-Iga taski struktuur:
+Iga task sisaldab:
 
 | Osa | Mida teed |
 |---|---|
-| Loe | Otsid materjali wikist, allikatest, internetist |
-| Tee | Praktiline ülesanne või dokumendi täitmine |
-| Mõtle | Vastad küsimustele OMA projekti kohta |
+| **Miks see vajalik on** | Kontekst — miks see osa on oluline |
+| **Kust abi leiad** | Wikist, allikatest, internetist |
+| **Mida esitad** | Checklist — täpselt mis fail ja mis sisu |
+| **Mõtle** | Vastad küsimustele OMA projekti kohta |
 
-### Päeva lõpus
+---
 
-- Push oma haru (branch) ja tee PR (paevX -> main)
-- Kirjuta refleksioon Discussions'isse
+## Kui jääd kinni
 
-### Vormid wikis
+```mermaid
+flowchart TD
+    A["🤔 Jäin kinni"] --> B["Vaata wiki vormid ja näited"]
+    B --> C{"Leidsin vastuse?"}
+    C -- Jah --> D["✅ Jätkan"]
+    C -- Ei --> E["Vaata Allikad — konkreetsed lingid"]
+    E --> F{"Leidsin?"}
+    F -- Jah --> D
+    F -- Ei --> G["Proovi AI-d\nvt AI juhend"]
+    G --> H{"Leidsin?"}
+    H -- Jah --> D
+    H -- Ei --> I["Loo issue labeliga 'abi'\nKoordinaator saab teavituse"]
+```
 
-Iga dokumendi jaoks on wikis **tühi vorm** ja **näidislahendus**. Vorm ütleb ette mida dokument sisaldab.
+**Hea abipalve:**
+```
+Pealkiri: MySQL ei käivitu
+Mida proovisin: sudo systemctl start mysql
+Veateade: Job failed. See status: systemctl status mysql
+Samm: Juhend_linux, samm 4
+```
 
 ---
 
 ## Hindamine
 
-Iga aine: **A** / **Täienda** / **MA**
-
-- **A** = checklist täidetud, "Mõtle" vastatud, tulemus sisukas
-- **Täienda** = põhiasi olemas aga midagi puudu
-- **MA** = tulemus puudub või vale
+| Hinne | Mida tähendab |
+|---|---|
+| **A** | Checklist täidetud, "Mõtle" vastatud, tulemus sisukas |
+| **Täienda** | Põhiasi olemas aga midagi puudu |
+| **MA** | Tulemus puudub või vale |
 
 Parandamine: järgmine päev = 80%, ülejärgmine = 50%, 3+ päeva = 0%.
 
@@ -49,57 +77,24 @@ Detailsed kriteeriumid: [Rubriigid](Rubriigid)
 
 ## AI kasutamine
 
-Loe [AI kasutamise juhend](AI_juhend) — seal on täpsed reeglid ja näited.
-
----
-
-## Kui jääd kinni
-
-1. Vaata wiki vormid ja näited — [Vormid](Home)
-2. Vaata [Allikad](Allikad) — konkreetsed lingid
-3. Proovi AI-d — vt [AI juhend](AI_juhend)
-4. Küsi abi — loo oma repos uus **issue** labeliga `abi` (vt allpool)
-
-### Kuidas abi küsida
-
-1. Ava oma repo → **Issues** tab
-2. **New issue**
-3. Pealkiri: lühidalt mis probleem (nt "MySQL ei käivitu")
-4. Kirjuta:
-   - Mida proovisid
-   - Mis veateade tuli
-   - Mis sammu juures kinni jäid
-5. Lisa label: **`abi`**
-6. **Submit** — koordinaator saab automaatselt teavituse ja vastab
-
-**NB:** "Ma ei saa hakkama" ei ole hea abipalve. Kirjuta konkreetselt mida tegid ja kus viga tekkis.
+Loe [AI kasutamise juhend](AI_juhend) — täpsed reeglid ja näited.
 
 ---
 
 ## Discussions
 
-Sinu repos on **Discussions** tab kahe kategooriaga:
+**Reflektsioonid** — iga päeva lõpus:
+- Discussions → New discussion → **Reflektsioonid**
+- Pealkiri: `Päev X refleksioon`
+- Mis said tehtud? Mis oli raske? Mida homme teistmoodi?
 
-### Reflektsioonid
-Iga päeva lõpus kirjuta lühike kokkuvõte:
-1. Ava repo → **Discussions** → **New discussion** → kategooria: **Reflektsioonid**
-2. Pealkiri: `Päev X refleksioon`
-3. Kirjuta:
-   - Mis said tehtud?
-   - Mis oli raske?
-   - Mis küsimused tekkisid?
-   - Mida homme teistmoodi teeksid?
-
-### Tagasiside
-Siia kirjutavad **õpetajad** tagasisidet sinu töö kohta. Vaata seda pärast hindamist. Kui said "Täienda" — loe mis parandada ja tee ära.
+**Tagasiside** — siia kirjutavad õpetajad pärast hindamist. Kui said "Täienda" — loe mis parandada.
 
 ---
 
-## Kuidas sa tead kus sa oled?
+## Sinu dashboard
 
-Sinu **Issues** tab on sinu dashboard:
-- **Avatud issue'd** = taskid mis on pooleli
-- **Suletud issue'd** = taskid mis on tehtud
-- Kui sulged issue → järgmine task avaneb automaatselt
-
-Iga issue'l on **label** mis näitab mis ainega seotud (nt `andmebaasid`, `linux`).
+**Issues tab:**
+- 🟢 **Avatud** = taskid mis on pooleli
+- ✅ **Suletud** = taskid mis on tehtud
+- Iga issue'l on **label** mis näitab mis ainega seotud (`andmebaasid`, `linux`, ...)
