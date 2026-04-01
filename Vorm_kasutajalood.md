@@ -57,6 +57,9 @@ Iga kasutajalugu peab olema TESTRITAV — hiljem saad kontrollida kas süsteem s
 - Kas mõni lugu on keerulisem teostada? Milline ja miks?
 - Proovi: loe lugu ette kaasõpilasele — kas ta saab aru mida süsteem tegema peab?
 
-## Allikad
+## Allikad ja näited
 
-- [Mountain Goat Software — User Stories](https://www.mountaingoatsoftware.com/agile/user-stories)
+- [Kasutajalugu — Vikipeedia (eesti keeles)](https://et.wikipedia.org/wiki/Kasutajalugu) — definitsioon, formaat, näited
+- [TLU Digitaru — Kasutajalood](https://web.htk.tlu.ee/digitaru/testimine/chapter/tarkvara-arendusnouded/) — õppematerjal näidete ja harjutustega (eesti keeles)
+- [Hans Põldoja loenguslaididid — Kasutajalood](https://www.slideshare.net/hanspoldoja/kasutajalood-66992916) — TLU loeng eesti keeles
+- [Mountain Goat Software — User Stories](https://www.mountaingoatsoftware.com/agile/user-stories) — inglise keeles, klassikaline selgitus
