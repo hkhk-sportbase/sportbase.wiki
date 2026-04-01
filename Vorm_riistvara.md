@@ -1,27 +1,32 @@
 # Riistvara kavandi vorm
 
-Kaks osa: (A) dokumenteeri oma praeguse serveri/VM specs, (B) kavanda mis riistvara päris broneerimiskeskus vajaks.
+> Loe esmalt: [Juhend_HA](Juhend_HA) — kui palju servereid vaja on ja miks
+
+Kaks osa: (A) dokumenteeri oma praeguse VM specs, (B) kavanda mis riistvara päris broneerimiskeskus vajaks.
 
 ---
 
-## A. Oma serveri/VM specs — tühi vorm
+## A. Oma VM specs — tühi vorm
 
 | Parameeter | Väärtus |
 |---|---|
-| Masina tüüp (füüsiline / VM / konteiner) | |
+| Masina tüüp (VM / konteiner / füüsiline) | |
+| Hypervisor (VirtualBox / Proxmox / muu) | |
 | OS | |
-| CPU | |
+| CPU (tuumade arv) | |
 | RAM | |
 | Kettaruum (kokku / vaba) | |
-| Võrguliides | |
-| IP aadress | |
+| Võrguliidesed (mitu? mis tüüpi?) | |
+| IP aadressid | |
 
-Käsud mille abil leiad:
-- `uname -a` — OS info
-- `lscpu` — CPU
-- `free -h` — RAM
-- `df -h` — kettaruum
-- `ip addr` — võrguliides ja IP
+**Käsud andmete leidmiseks:**
+```
+uname -a        # OS
+lscpu           # CPU tuumad, sagedus
+free -h         # RAM
+df -h           # kettaruum
+ip addr         # võrguliidesed ja IP-d
+```
 
 ---
 
@@ -29,8 +34,9 @@ Käsud mille abil leiad:
 
 ### Serverid
 
-| Server | Otstarve | CPU | RAM | Ketas | Hind (hinnang) |
+| Server | Otstarve | CPU | RAM | Ketas | Hind |
 |---|---|---|---|---|---|
+| | | | | | |
 | | | | | | |
 
 ### Võrguseadmed
@@ -46,7 +52,7 @@ Käsud mille abil leiad:
 | | |
 | **Kokku** | |
 
-### Alternatiiv: pilv vs oma riistvara
+### Oma server vs pilv
 
 | | Oma server | Pilvetenus (VPS) |
 |---|---|---|
@@ -58,68 +64,59 @@ Käsud mille abil leiad:
 
 ---
 
-> Ära kopeeri seda näidet! Otsi ISE hinnad hind.ee, hetzner.com/cloud või Dell konfiguratsioonist. Sinu riistvara peab vastama SINU koormuse arvutustele.
+## Mida mõelda — vihjed
 
-## Näide — Maria lahendus
+### Kui palju servereid?
 
-### A. Oma VM specs
+Sul on HA lahendus (2 serverit — master + slave). Mõtle:
+- Master server — mis specs vaja?
+- Slave server — kas sama specs kui master?
+- Proxmox host — mis riistvara peab Proxmox ise olema?
 
-| Parameeter | Väärtus |
-|---|---|
-| Masina tüüp | VirtualBox VM |
-| OS | Ubuntu Server 24.04 LTS |
-| CPU | 2 tuuma (host: Intel i5-12400) |
-| RAM | 2 GB |
-| Kettaruum | 20 GB (vaba: 14 GB) |
-| Võrguliides | enp0s3 (NAT) + enp0s8 (Host-only) |
-| IP aadress | 192.168.56.101 |
+### Kui palju CPU / RAM / ketast?
 
-### B. Päris süsteemi riistvara kavand
+Mõtle oma koormuse peale:
+- Mitu kasutajat korraga? (vt Vorm_koormused)
+- MySQL andmebaas — kui palju RAM-i vajab?
+- Kas Proxmox jooksutab mitu VM-i korraga?
+- Kettaruum: andmebaas + backup + OS + kasvuruumi
 
-**Variant 1: Oma server**
+### Võrguliidesed — mitu?
 
-| Server | Otstarve | CPU | RAM | Ketas | Hind |
-|---|---|---|---|---|---|
-| Dell PowerEdge T150 | Veebi + andmebaasiserver | Xeon E-2314 (4C) | 16 GB | 2× 1TB SSD (RAID 1) | ~1200€ |
-| Vana desktop | Varuserver + backup | i5 (olemasolev) | 8 GB | 500 GB HDD | 0€ (olemasolev) |
+HA lahenduses on serveritel tavaliselt **mitu liidest:**
+- Üks kasutajaliikluse jaoks (VIP)
+- Üks keepalived heartbeat jaoks (serverid räägivad omavahel)
+- Proxmox haldusliides
 
-| Seade | Otstarve | Specs | Hind |
-|---|---|---|---|
-| TP-Link managed switch | Sisevõrk | 8-port Gigabit | ~50€ |
-| UPS | Toitekatkestuse kaitse | 600VA | ~80€ |
+### IP aadressid — kuidas valida?
 
-| Komponent | Hind |
-|---|---|
-| Põhiserver | 1200€ |
-| Varuserver | 0€ |
-| Switch | 50€ |
-| UPS | 80€ |
-| **Kokku** | **~1330€** |
+Privaatmõrgud mida tohib kasutada (RFC 1918):
+- `192.168.x.x` — kodus ja väikestes võrkudes
+- `10.x.x.x` — suuremad võrgud
+- `172.16.x.x` kuni `172.31.x.x` — harvem
 
-**Variant 2: Pilvetenus**
+Meie labori võrk: küsi koordinaatorilt mis vahemikku kasutame.
 
-| | Oma server | Pilvetenus (Hetzner VPS) |
-|---|---|---|
-| Algkulu | ~1330€ | 0€ |
-| Kuukulu | ~20€ (elekter) | ~10€ (CX21: 2 CPU, 4 GB RAM, 40 GB) |
-| Haldustöö | Kõik ise (riistvara + tarkvara) | Ainult tarkvara |
-| Plussid | Täielik kontroll, andmed majas | Odav alustada, hooldus minimaalne |
-| Miinused | Algus kallis, riistvara vananeb | Andmed pilves, kuumaksumus |
+### Proxmox?
 
-Kooli jaoks soovitaksin **oma serverit** — andmed jäävad majja, algkulu tasub ennast 10+ aastaga ära, ja IT-õpilased saavad serverit hooldada praktika raames.
+HKHK laboris on Proxmox — see on hypervisor mis jooksutab VM-e ja konteinereid. Sinu VM elab Proxmox'i peal.
+
+Mõtle: kui palju ressursse Proxmox eraldab sinu VM-ile vs teistele VM-idele?
 
 ---
 
-## Allikad
+## Allikad — otsi hinnad ise
 
-- [Hetzner Cloud](https://www.hetzner.com/cloud) — VPS hinnad
-- [Dell PowerEdge](https://www.dell.com/et-ee/) — serverite hinnad
 - [hind.ee](https://hind.ee/) — Eesti hinnavõrdlus
-- AI prompt: "Mis riistvara on vaja veebipõhise broneerimissüsteemi jaoks mis teenindab 400 kasutajat?"
+- [Hetzner Cloud](https://www.hetzner.com/cloud) — VPS hinnad
+- [Dell PowerEdge serverid](https://www.dell.com/et-ee/) — füüsiliste serverite hinnad
+- [Proxmox — mis see on](https://www.proxmox.com/en/proxmox-virtual-environment/overview) — ametlik leht
+- AI prompt: "Mis riistvara on vaja HA MySQL serverile mis teenindab 400 kasutajat? Mis CPU, RAM, ketas?"
 
-## Enne esitamist — kontrolli ennast
+## Kontrolli ennast
 
-- Kas sa PÄRISELT otsisid hinnad internetist? (lisa allikad)
-- Kas sinu riistvara specs vastab koormuse arvutustele (Task 2)?
-- Kas sa arvutasid pilvelahenduse kuumaksumuse × 12 kuud × 3 aastat vs oma serveri hinda?
-- Põhjenda: miks soovitad HKHK-le just SEDA varianti? Kirjuta 3-4 lauset
+- Kas otsisid hinnad päriselt internetist? (lisa allikad)
+- Kas serverite specs vastab koormuse arvutustele?
+- Kas arvestasid HA-ga — 2 serverit, mitte 1?
+- Kas pilvelahenduse hind on arvutatud 3 aasta peale?
+- Miks soovitad HKHK-le just seda varianti? (kirjuta 3-4 lauset)
