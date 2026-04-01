@@ -19,59 +19,66 @@ Kui hakkad andmebaasi ehitama ilma mudelita, siis:
 
 ### Tabel (entity)
 
-Tabel hoiab ühte tüüpi andmeid. Näiteks "spordialad" tabel hoiab kõiki spordialasid.
+Tabel hoiab ühte tüüpi andmeid. Näiteks lillede poe süsteemis on tabel "lilled" mis hoiab kõiki lilli.
 
 Igal tabelil on:
-- Nimi (nt "spordialad")
-- Väljad ehk veerud (nt "id", "nimi", "kirjeldus")
+- Nimi (nt "lilled")
+- Väljad ehk veerud (nt "id", "nimi", "hind")
 - Primaarvõti (PK) — unikaalne number mis eristab iga rida (tavaliselt "id")
 
 ### Seos (relationship)
 
 Seos näitab kuidas tabelid on omavahel ühendatud.
 
-Üks-mitmele (1:N): Üks spordiala võib omada mitut treeningut, aga iga treening kuulub ühele spordialale. Näiteks korvpallil on 3 treeningut nädalas — kõik viitavad samale spordialale.
+Üks-mitmele (1:N): Üks klient võib teha mitu tellimust, aga iga tellimus kuulub ühele kliendile. Näiteks Mariel on 3 tellimust — kõik viitavad samale kliendile.
 
-Mitu-mitmele (M:N): Üks õpilane võib käia mitmel treeningul ja ühel treeningul võib olla mitu õpilast. Seda seost ei saa otse teha — vaja on vahetabelit (nt "broneeringud").
+Mitu-mitmele (M:N): Üks klient võib tellida mitut sorti lilli ja ühte lille võivad tellida mitmed kliendid. Seda seost ei saa otse teha — vaja on vahetabelit (nt "tellimuse_read").
 
 ### Võõtisvõti (FK — Foreign Key)
 
 Võõtisvõti on väli mis viitab teise tabeli primaarvõtmele. See loob seose tabelite vahel.
 
-Näiteks tabelis "treeningud" on väli "spordiala_id" mis viitab tabelile "spordialad" — see tähendab et iga treening on seotud ühe spordialaga.
+Näiteks tabelis "tellimused" on väli "klient_id" mis viitab tabelile "kliendid" — see tähendab et iga tellimus on seotud ühe kliendiga.
 
 ## Kuidas ERD joonistada
 
 ### Samm 1: Nimeta tabelid
 
-Võta oma spordibaasi analüüs (task 1) ja mõtle: mis tüüpi andmeid on?
+Mõtle: mis tüüpi andmeid on vaja hoida? Lillede poes näiteks:
 
-- Spordialad (korvpall, ujumine, jooga...)
-- Ruumid (suur saal, jõusaal, ujula...)
-- Treenerid (kes juhendavad)
-- Treeningud (millal, kus, mis spordiala)
-- Kasutajad (õpilased, treenerid, adminid)
-- Broneeringud (kes on millisele treeningule registreerunud)
+- Lilled (mis lilli müüakse)
+- Kliendid (kes ostavad)
+- Tellimused (mis osteti, millal)
+
+**Sinu ülesanne:** tee sama analüüs spordibaasi kohta — mis tüüpi andmeid on vaja?
 
 ### Samm 2: Lisa väljad igale tabelile
 
 Iga tabeli kohta mõtle: mis andmeid selle asja kohta hoitakse?
 
-Näiteks "spordialad":
+Lillede poes, näiteks tabel "lilled":
 - id (number, unikaalne)
-- nimi (tekst, nt "Korvpall")
-- kirjeldus (pikk tekst)
+- nimi (tekst, nt "Roos")
+- hind (number)
+- laos_kogus (number)
+
+**Sinu ülesanne:** mis väljad on sinu spordibaasi tabelitel?
 
 ### Samm 3: Määratle seosed
 
-Küsi endalt:
-- "Kas ühel spordialal võib olla mitu treeningut?" Jah -> 1:N
-- "Kas üks õpilane võib käia mitmel treeningul?" Jah -> M:N (vahetabel)
-- "Kas üks treening toimub mitmes ruumis korraga?" Ei -> 1:N (ruum -> treening)
+Küsi endalt (lillede poe näitel):
+- "Kas ühel kliendil võib olla mitu tellimust?" Jah → 1:N
+- "Kas ühes tellimuses võib olla mitut sorti lilli?" Jah → M:N (vahetabel!)
+
+**Sinu ülesanne:** mis seosed on sinu spordibaasi tabelite vahel?
 
 ### Samm 4: Joonista Mermaid süntaksiga
 
 Loo fail docs/erd.md ja kirjuta sinna Mermaid kood. GitHub renderib selle automaatselt jooniseks.
+
+**Testimiseks enne GitHubi pushimist:**
+- [mermaid.live](https://mermaid.live/) — kirjuta kood, näed joonist kohe
+- [mermaidviewer.com](https://mermaidviewer.com) — teine võimalus vaatamiseks
 
 ## Mermaid süntaksi juhend
 
@@ -98,68 +105,62 @@ Seoste sümbolid:
 
 Ehk `||--o{` tähendab "üks mitmele" (1:N).
 
-## Näide — SportBase ERD
+## Näide — Lillede poe ERD
+
+> See näide on lillede poe kohta — **mitte** spordibaasi kohta. Spordibaasi ERD pead ise joonistama!
+
+Lillede poel on:
+- Lilled (roos, tulp, päevalill...)
+- Kliendid (kes ostavad)
+- Tellimused (kes mida ostis)
 
 ```mermaid
 erDiagram
-    spordialad {
+    lilled {
         int id PK
         varchar nimi
-        text kirjeldus
+        decimal hind
+        int laos_kogus
     }
 
-    ruumid {
+    kliendid {
         int id PK
         varchar nimi
-        int mahutavus
-        text varustus
-    }
-
-    treenerid {
-        int id PK
-        varchar nimi
+        varchar email
         varchar telefon
-        varchar email
     }
 
-    treeningud {
+    tellimused {
         int id PK
-        int spordiala_id FK
-        int ruum_id FK
-        int treener_id FK
-        time algus
-        time lopp
-        int max_osalejad
-        varchar nadalapaev
-    }
-
-    kasutajad {
-        int id PK
-        varchar nimi
-        varchar email
-        varchar roll
-    }
-
-    broneeringud {
-        int id PK
-        int treening_id FK
-        int kasutaja_id FK
-        datetime broneeringu_aeg
+        int klient_id FK
+        date kuupaev
         varchar staatus
     }
 
-    spordialad ||--o{ treeningud : "ühel spordialal mitu treeningut"
-    ruumid ||--o{ treeningud : "ühes ruumis mitu treeningut"
-    treenerid ||--o{ treeningud : "ühel treeneril mitu treeningut"
-    treeningud ||--o{ broneeringud : "ühele treeningule mitu broneeringut"
-    kasutajad ||--o{ broneeringud : "üks kasutaja mitu broneeringut"
+    tellimuse_read {
+        int id PK
+        int tellimus_id FK
+        int lill_id FK
+        int kogus
+    }
+
+    kliendid ||--o{ tellimused : "ühel kliendil mitu tellimust"
+    tellimused ||--o{ tellimuse_read : "ühes tellimuses mitu rida"
+    lilled ||--o{ tellimuse_read : "ühte lille mitmes tellimuses"
 ```
+
+**Mida siin tähele panna:**
+- Igal tabelil on `id PK`
+- `klient_id FK` viitab tabelile `kliendid`
+- Klient ↔ Lill on M:N seos → vahetabel `tellimuse_read`
+
+**Sinu ülesanne:** joonista sama loogikaga HKHK spordibaasi ERD. Mis tabelid sul on? Mis seosed?
 
 ## Levinud vead
 
 1. Puudub primaarvõti (PK) — iga tabelis PEAB olema id väli
 2. Puudub võõtisvõti (FK) — kui tabelid ei viita üksteisele, nad ei ole seotud
-3. M:N seos ilma vahetabelita — sa EI SAA otse ühendada õpilast ja treeningut, vaja on vahetabelit (broneeringud)
+3. M:N seos ilma vahetabelita — kui kaks asja on omavahel "mitu-mitmele" seoses, vaja on vahetabelit
 4. Vale andmetüüp — kuupäev peaks olema DATE mitte VARCHAR, number peaks olema INT mitte VARCHAR
 
 ## Kontroll-küsimused

@@ -48,16 +48,20 @@ Treener ei vaja sama ekraani mis õpilane. Admin vajab hoopis teistsugust vaadet
 
 ## 3. Kasutaja vajadusest → andmebaasini
 
-Vaata kuidas üks lihtne vajadus muutub andmebaasi tabeliks:
+Vaata kuidas üks lihtne vajadus muutub andmebaasi tabeliks.
+
+> **Näide on lillede poe kohta** — mitte spordibaasi kohta. Spordibaasi pead ise lahendama!
 
 ```mermaid
 flowchart TD
-    A["👤 Õpilane ütleb:\n'Tahan broneerida treeningut'"] --> B["📝 Kasutajalugu:\nMina kui õpilane tahan\nbroneerida treeningut,\net koht oleks kindlustatud"]
+    A["👤 Klient ütleb:\n'Tahan tellida lilli'"] --> B["📝 Kasutajalugu:\nMina kui klient tahan\ntellida lilli veebist,\net ei pea poodi kohale tulema"]
     B --> C["🤔 Mida süsteem\npeab teadma?"]
-    C --> D["📊 Andmed:\n- mis õpilane?\n- mis treening?\n- mis kuupäev?\n- mis kellaaeg?"]
-    D --> E["🗃️ ERD tabel:\n??? — sinu ülesanne!"]
-    E --> F["💾 SQL:\n??? — sinu ülesanne!"]
+    C --> D["📊 Andmed:\n- mis klient?\n- mis lill?\n- mitu tükki?\n- mis kuupäev?"]
+    D --> E["🗃️ ERD tabelid:\nkliendid, lilled,\ntellimused, tellimuse_read"]
+    E --> F["💾 SQL:\nINSERT INTO tellimused...\nINSERT INTO tellimuse_read..."]
 ```
+
+**Sinu ülesanne:** tee sama analüüs spordibaasi kohta. Mis kasutajalood sul on → mis andmeid vajad → mis tabelid?
 
 Iga kasutajalugu → andmed mida vajad → tabel andmebaasis. See on süsteemidisaini tuum.
 
