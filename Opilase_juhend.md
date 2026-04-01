@@ -84,14 +84,28 @@ Loe [AI kasutamise juhend](AI_juhend) — täpsed reeglid ja näited.
 
 ---
 
-## Discussions
+## Refleksioon
 
-**Reflektsioonid** — iga päeva lõpus:
-- Discussions → New discussion → **Reflektsioonid**
-- Pealkiri: `Päev X refleksioon`
-- Mis said tehtud? Mis oli raske? Mida homme teistmoodi?
+Iga taski lõpus, enne issue sulgemist — kirjuta **kommentaar** sellele issue'le:
 
-**Tagasiside** — siia kirjutavad õpetajad pärast hindamist. Kui said "Täienda" — loe mis parandada.
+1. 🔗 Link failile mida loid (nt `paev1/task1_spordibaasi_analyys.md`)
+2. 📝 Vastus kolmele küsimusele:
+   - Mis said tehtud?
+   - Mis oli raske?
+   - Mida homme teistmoodi?
+
+> [!NOTE]
+> Kommentaar on **privaatne** — nähtav ainult sulle ja õpetajale. Kui sulgad issue ilma kommentaarita, avatakse see automaatselt uuesti.
+
+**Tagasiside** — õpetajad saadavad tagasiside eraldi issue'na. Kui said "Täienda" — loe mis parandada.
+
+---
+
+## Pingirida
+
+Avalik pingirida on [sportbase → Discussions → Pingirida](https://github.com/hkhk-sportbase/sportbase/discussions). Uuendatakse iga tööpäev kell 15:00.
+
+Nimed on pseudonüümid — sa tead enda oma, teised ei tea. Enda pseudonüüm on kirjas sinu esimese issue kommentaaris.
 
 ---
 
