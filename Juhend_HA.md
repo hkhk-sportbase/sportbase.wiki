@@ -118,3 +118,51 @@ Iga ettevõtte tootmissüsteem töötab sellel põhimõttel. Pangad, haiglad, le
 > "Olen seadistanud high availability lahenduse keepalived-iga, kus slave server võtab automaatselt üle kui master kukub."
 
 See on rohkem väärt kui "tean mis on SLA 99.9%".
+
+---
+
+## ⭐ Tahad midagi raskemat proovida?
+
+Kui keepalived on seadistatud ja töötab — siin on järgmised sammud:
+
+### Load balancer
+
+Load balancer jagab kasutajate päringud mitme serveri vahel — mitte ainult ei vaheta servereid rikke korral, vaid **jaotab koormuse**:
+
+```mermaid
+flowchart LR
+    K1["👤 Kasutaja 1"] --> LB["⚖️ Load Balancer\nHAProxy / Nginx"]
+    K2["👤 Kasutaja 2"] --> LB
+    K3["👤 Kasutaja 3"] --> LB
+    LB --> S1["🖥️ Server 1"]
+    LB --> S2["🖥️ Server 2"]
+    LB --> S3["🖥️ Server 3"]
+```
+
+Kui üks server läheb hooldusesse — load balancer suunab kõik teistele. Kasutajad ei märka.
+
+**Otsi:** "HAProxy ubuntu tutorial", "Nginx load balancer ubuntu"
+
+---
+
+### Reverse proxy
+
+Reverse proxy on server mis seisab kasutajate ja sinu serverite vahel — peidab tegelikud serverid, haldab SSL, jagab päringuid:
+
+```mermaid
+flowchart LR
+    K["👤 Kasutaja\nhttps://sportbase.hkhk.ee"] --> RP["🔀 Reverse Proxy\nNginx"]
+    RP --> WEB["🖥️ Veebiserver"]
+    RP --> DB["🗄️ Andmebaas"]
+```
+
+**Otsi:** "Nginx reverse proxy tutorial", "what is reverse proxy explained"
+
+---
+
+### Kust lugeda
+
+- [HAProxy docs](https://www.haproxy.org/#docs) — load balancer
+- [Nginx as load balancer](https://nginx.org/en/docs/http/load_balancing.html) — ametlik dok
+- [DigitalOcean — HAProxy load balancing](https://www.digitalocean.com/community/tutorials/an-introduction-to-haproxy-and-load-balancing-concepts)
+- "load balancer vs reverse proxy" — otsi, hea teema mõistmiseks
