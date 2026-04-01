@@ -33,7 +33,8 @@ Kirjelda kuidas andmed liiguvad — vali üks kasutajalugu ja jälgi samm-sammul
 
 ## Näide — Lillede poe arhitektuur
 
-> ⚠️ See näide on **lillede poe** kohta. Spordibaasi arhitektuur pead ise läbi mõtlema!
+> [!WARNING]
+> See näide on **lillede poe** kohta. Spordibaasi arhitektuur pead ise läbi mõtlema!
 
 ### Komponendid
 

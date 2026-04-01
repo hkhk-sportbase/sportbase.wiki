@@ -1,59 +1,76 @@
 # Wireframe juhend
 
-## Mis see on
-Wireframe on broneerimiskeskuse kasutajaliidese plaan — kus on navigatsioon, nupud, tabelid, vormid. Mitte ilus disain, vaid struktuur.
+> Wireframe on kasutajaliidese plaan — kus on navigatsioon, nupud, tabelid, vormid. Mitte ilus disain, vaid struktuur.
 
 Sa ei ehita veebilehte — aga kavandad milline see välja näeks.
 
-## Kuidas teha
-- **Figma** (tasuta) — kui tahad detailsemat (ekspordi PNG-na)
-- **diagrams.net** — kiire ja lihtne
+---
+
+## Näide — Lillede poe avaleht
+
+> [!WARNING]
+> Lillede poe näide — et näidata MIDA wireframe sisaldab. Spordibaasi wireframe teed ise!
+
+Florist mõtles: kes tuleb avalehele? Klient kes tahab tellida. Mis ta kõigepealt näeb? Menüü, mida saab teha, mis on populaarne.
+
+```
+┌────────────────────────────────────────────┐
+│  🌸 Lillede Pood   [Kataloog] [Minu tellimu│
+│                    [Kontakt]  [Logi sisse] │
+├────────────────────────────────────────────┤
+│                                            │
+│  Telli lilled kiirelt ja lihtsalt          │
+│                                            │
+│  ┌──────────────┐  ┌──────────────┐       │
+│  │ 🌹 Pulmalilled│  │ 💐 Sünnipäev │       │
+│  │ Alates 49€   │  │ Alates 19€   │       │
+│  │ [Telli →]    │  │ [Telli →]    │       │
+│  └──────────────┘  └──────────────┘       │
+│                                            │
+│  Tarneaeg: 2–3 tööpäeva                   │
+│  📞 Küsimused: 5XX XXXX                   │
+│                                            │
+└────────────────────────────────────────────┘
+```
+
+*Florist põhjendas: avalehel peavad olema kõige populaarsemad tooted kohe nähtaval. Klient ei otsi menüüst, ta näeb ja klikib.*
+
+---
+
+## Sinu ülesanne — joonista ise
+
+**Tööriistad:**
+- [Figma](https://www.figma.com/) — tasuta, professionaalne
+- [diagrams.net — Mockup shapes](https://app.diagrams.net/) — lihtne
+- [Balsamiq](https://balsamiq.com/) — wireframe-spetsiaalne (tasuta 30 päeva)
+- [Miro](https://miro.com/) — vabam tahvel
 - **Paber + foto** — samuti OK, pildista ja lisa reposse
 
-## Minimaalsed vaated
+**Minimaalsed vaated:**
 
 | Vaade | Mida kuvab | Kes kasutab |
 |---|---|---|
 | Avaleht | Spordibaasi ülevaade, kiirlingid | Kõik |
-| Ajakava | Treeningute kalender/tabel, filtreerimine spordiala/ruumi järgi | Kõik |
-| Broneerimine | Spordiala valik → vaba aja valik → kinnitus | Õpilane |
-| Minu broneeringud | Kasutaja broneeringute nimekiri, tühistamine | Õpilane |
-| Treenerite vaade | Minu treeningud, osalejate nimekiri, kohaloleku märkimine | Treener |
-| Admin paneel | Spordialade/ruumide haldus, statistika | Admin |
+| Ajakava | Treeningute kalender/tabel | Kõik |
+| Broneerimine | Spordiala valik → vaba aeg → kinnitus | Õpilane |
+| Minu broneeringud | Kasutaja broneeringud, tühistamine | Õpilane |
+| Treenerite vaade | Minu treeningud, osalejad | Treener |
+| Admin paneel | Haldus, statistika | Admin |
 
-## Näide — Maria wireframe (tekst)
+Salvesta `docs/` kausta. Failinimi: `wireframe_avaleht.png`, `wireframe_broneerimine.png` jne.
 
-```
-┌─────────────────────────────────────────┐
-│  HKHK SportBase    [Ajakava] [Broneeri] │
-│                    [Minu] [Logi välja]  │
-├─────────────────────────────────────────┤
-│                                         │
-│  Tere, [Kasutajanimi]!                  │
-│                                         │
-│  ┌─────────────┐  ┌─────────────┐      │
-│  │ Järgmine     │  │ Minu        │      │
-│  │ treening:    │  │ broneeringud│      │
-│  │ Korvpall     │  │ 3 aktiivset │      │
-│  │ T 16:00      │  │ [Vaata →]   │      │
-│  └─────────────┘  └─────────────┘      │
-│                                         │
-│  Populaarsed spordialad:               │
-│  [Korvpall] [Ujumine] [Jõusaal]       │
-│                                         │
-└─────────────────────────────────────────┘
-```
+---
 
-Salvesta `docs/` kausta PNG, SVG või foto formaadis. Failinimi: `wireframe_[vaade].png` (nt `wireframe_avaleht.png`, `wireframe_broneerimine.png`).
+## Mõtle
 
-## Enne esitamist — kontrolli ennast
-
-- Kas wireframe katab KÕIK kasutajalood (Task 3)?
-- Kas iga vaade näitab selgelt mida kasutaja seal teha saab?
-- Kas navigatsioon on loogiline — kasutaja leiab kõik üles?
-- Miks just SELLINE paigutus? Kirjuta 1-2 lauset põhjendust
+- Mis on esimene asi mida kasutaja näeb? Kas see on kõige olulisem?
+- Kas KÕIK su kasutajalood (Task 1.3) on wireframeis kaetud?
+- Kas navigatsioon on loogiline — kas kasutaja leiab kõik üles ilma abiinfota?
+- Miks just SELLINE paigutus? Kirjuta 1-2 lauset.
 
 ## Allikad
-- [Figma](https://www.figma.com/) — tasuta konto
-- [diagrams.net — Mockup shapes](https://app.diagrams.net/)
+
+- [Figma — getting started](https://help.figma.com/hc/en-us/articles/360039823654)
+- [Miro — wireframe tutorial](https://miro.com/blog/wireframe-ux-design/)
 - AI prompt: "Mis elemendid peaks olema spordi broneerimissüsteemi avalehel? Nimeta, ära joonista"
+- AI prompt: "Mis vahe on wireframe'il ja prototüübil?"

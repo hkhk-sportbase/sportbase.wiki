@@ -21,11 +21,13 @@ Iga kasutajalugu peab olema TESTRITAV — hiljem saad kontrollida kas süsteem s
 
 ---
 
-> Need on NÄITED mõtlemise suunamiseks. SINU kasutajalood peavad tulema SINU analüüsist — milliseid rolle ja tegevusi SA tuvastasid?
+> [!IMPORTANT]
+> SINU kasutajalood peavad tulema SINU analüüsist — milliseid rolle ja tegevusi SA tuvastasid?
 
 ## Näide — Lillede poe kasutajalood
 
-> ⚠️ See näide on **lillede poe** kohta — mitte spordibaasi kohta. Spordibaasi kasutajalood pead ise kirjutama!
+> [!WARNING]
+> See näide on **lillede poe** kohta — mitte spordibaasi kohta. Spordibaasi kasutajalood pead ise kirjutama!
 
 ### Klient
 1. Mina kui klient tahan näha kõiki saadaval olevaid lilli koos hindadega, et valida endale sobiv bukett.

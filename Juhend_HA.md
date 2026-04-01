@@ -65,7 +65,8 @@ sequenceDiagram
 
 ## Näide — Lillede poe HA
 
-> ⚠️ Näide on lillede poe kohta. Spordibaasi kavandad ise!
+> [!WARNING]
+> Näide on lillede poe kohta. Spordibaasi kavandad ise!
 
 Lillede poel on 2 serverit:
 

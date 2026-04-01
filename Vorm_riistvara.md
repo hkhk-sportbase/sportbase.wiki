@@ -1,5 +1,6 @@
 # Riistvara kavandi vorm
 
+> [!NOTE]
 > Loe esmalt: [Juhend_HA](Juhend_HA) — kui palju servereid vaja on ja miks
 
 Kaks osa: (A) dokumenteeri oma praeguse VM specs, (B) kavanda mis riistvara päris broneerimiskeskus vajaks.

@@ -34,7 +34,8 @@ erDiagram
 
 ## Näide — Lillede poe ERD
 
-> ⚠️ See näide on **lillede poe** kohta — mitte spordibaasi kohta. Spordibaasi ERD pead ise joonistama!
+> [!WARNING]
+> See näide on **lillede poe** kohta — mitte spordibaasi kohta. Spordibaasi ERD pead ise joonistama!
 
 ```mermaid
 erDiagram

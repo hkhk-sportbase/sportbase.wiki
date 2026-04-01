@@ -1,5 +1,6 @@
 # Töökindluse vorm
 
+> [!NOTE]
 > Loe esmalt: [Kõrge kättesaadavuse juhend](Juhend_HA) — mis on HA, miks vaja, näide
 
 ---

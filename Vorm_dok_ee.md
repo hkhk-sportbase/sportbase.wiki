@@ -1,17 +1,56 @@
 # Dokumentatsiooni vormid
 
+> [!IMPORTANT]
+> Dokumentatsioon peab kirjeldama SINU süsteemi. Kirjuta oma süsteemi kohta — ära kopeeri näitest!
+
+---
+
+## Näide — Lillede poe kasutajajuhend (katkend)
+
+> [!WARNING]
+> Lillede poe näide — kuidas struktuur välja näeb. Spordibaasi kohta kirjutad ise!
+
+```markdown
+# Lillede Poe Broneerimissüsteem — Kasutajajuhend
+
+## 1. Mis see süsteem on
+Lillede Poe veebileht võimaldab tellida lilli interneti kaudu.
+Saad valida toote, lisada aadressi ja jälgida tellimuse staatust.
+
+## 2. Kuidas sisse logida
+1. Ava brauser → mine aadressile `lillede-pood.ee`
+2. Kliki "Logi sisse" (üleval paremal nurgas)
+3. Sisesta oma e-posti aadress ja parool
+4. Esimesel korral — registreeru: kliki "Loo konto"
+
+## 3. Tellimuse tegemine
+1. Kliki menüüs "Kataloog"
+2. Vali toode (nt "Punased roosid × 10")
+3. Sisesta tarneaadress ja soovitud kuupäev
+4. Kliki "Kinnita tellimus" → saad kinnituse e-postiga
+
+## 4. Korduma kippuvad küsimused
+**Mis siis kui toode on otsas?**
+Kui valitud kogus pole saadaval, näed punast teadet "Laost otsas".
+Vali teine toode või võta ühendust telefonil 5XX XXXX.
+```
+
+*Florist mõtles: kelle jaoks see juhend on? Klient kes esimest korda kasutab. Ta ei tea, mis on "andmebaas" — kirjuta lihtsas keeles, samm-sammult.*
+
+---
+
 ## Eesti keel — kasutajajuhend
 
 ### Tühi vorm
 
 ```markdown
-# [Süsteemi nimi] — Kasutajajuhend
+# [Sinu süsteemi nimi] — Kasutajajuhend
 
 ## 1. Mis see süsteem on
-*(1-2 lauset)*
+*(1-2 lauset lihtsas keeles — mitte tehniline!)*
 
 ## 2. Kuidas sisse logida
-*(sammhaaval, ekraanipiltidega)*
+*(sammhaaval, täpne — iga klõps loeb)*
 
 ## 3. Kasutamine
 
@@ -25,34 +64,11 @@
 *(kuidas ja millal saab)*
 
 ## 4. Korduma kippuvad küsimused
-*(3-5 küsimust vastustega)*
+*(3-5 küsimust vastustega — mis võib valesti minna?)*
 
 ## 5. Abi saamine
 *(kuhu pöörduda probleemide korral)*
 ```
-
-> Dokumentatsioon peab kirjeldama SINU süsteemi. Ära kopeeri näite teksti — kirjuta oma süsteemi kohta.
-
-### Näide — Maria kasutajajuhend (lühendatud)
-
-# HKHK SportBase — Kasutajajuhend
-
-## 1. Mis see süsteem on
-HKHK SportBase on broneerimiskeskus, kus saad registreeruda sporditreeningutele ja vaadata ajakava.
-
-## 2. Kuidas sisse logida
-1. Ava brauser → mine aadressile `sportbase.hkhk.local`
-2. Sisesta oma HKHK e-maili aadress
-3. Sisesta parool (esimesel korral: õpilasnumber)
-4. Vajuta "Logi sisse"
-
-## 3. Broneerimise tegemine
-1. Kliki menüüs "Ajakava"
-2. Vali spordiala (nt "Korvpall")
-3. Vali sobiv aeg → kliki "Broneeri"
-4. Ekraanile ilmub kinnitus: "Broneering tehtud!"
-
-Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 
 ---
 
@@ -61,10 +77,10 @@ Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 ### Tühi vorm
 
 ```markdown
-# [Süsteemi nimi] — Tehniline kirjeldus
+# [Sinu süsteemi nimi] — Tehniline kirjeldus
 
 ## 1. Süsteemi ülevaade
-*(mis süsteem, kellele, mis eesmärk)*
+*(mis süsteem, kellele, mis eesmärk — 2-3 lauset)*
 
 ## 2. Arhitektuur
 *(komponendid, kuidas suhtlevad — viita arhitektuuriskeemile)*
@@ -95,7 +111,7 @@ Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 # [System Name]
 
 ## Overview
-*(What the system does, who it's for)*
+*(What the system does, who it's for — 2-3 sentences)*
 
 ## Architecture
 *(Components, how they interact — link to diagram)*
@@ -116,29 +132,18 @@ Kui treening on täis, näed teadet "Kohad on täis" ja saad valida teise aja.
 *(What doesn't work yet)*
 ```
 
-### Näide — Maria README (lühendatud)
-
-# HKHK SportBase — Booking System
-
-## Overview
-SportBase is a booking system for HKHK sports facility. Students and staff can book training sessions, view schedules, and manage reservations. The system serves approximately 400 users.
-
-## Architecture
-The system consists of a web server (Apache), database server (MySQL), and backup server. See `docs/architecture.png` for the full diagram.
-
-## Database
-6 tables: sports, rooms, trainers, sessions, users, bookings. See `docs/erd.png` for the entity-relationship diagram.
-
 ---
 
-## Enne esitamist — kontrolli ennast
+## Mõtle
 
 - Kas kasutajajuhend on arusaadav kellelegi kes SINU süsteemi EI tunne?
 - Kas tehniline kirjeldus viitab SINU ERD-le ja arhitektuurile?
-- Kas ingliskeelne README on grammatiliselt korrektne? (kasuta AI-d kontrolliks)
-- Proovi: lase kellelgi teisel (kaasõpilane, sõber) kasutajajuhendit lugeda — kas ta saab aru?
+- Lase kaasõpilasel kasutajajuhendit lugeda — kas ta saab aru ilma küsimata?
+- Kas ingliskeelne README on grammatiliselt korrektne?
 
 ## Allikad
-- [Technical Writing Guide](https://developers.google.com/tech-writing) — Google'i tehniline kirjutamise juhend
+
+- [Google Technical Writing Guide](https://developers.google.com/tech-writing) — kuidas kirjutada tehnilist dokumentatsiooni
 - AI prompt EE: "Kontrolli minu teksti grammatikat ja stiili. Ära muuda sisu, ainult keelt."
 - AI prompt EN: "Check my English text for grammar. Keep the technical terms. Don't change the content."
+- AI prompt: "Mis peaks olema hea kasutajajuhendi struktuur? Nimeta põhiosad."

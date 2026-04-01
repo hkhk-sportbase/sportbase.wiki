@@ -1,6 +1,34 @@
 # Backup plaani vorm
 
-Kaks osa: (A) praktiline backup skript mille sa päriselt teed, (B) backup strateegia dokumendina süsteemidisaini jaoks.
+> [!NOTE]
+> Loe esmalt: [Sõnastik](https://github.com/hkhk-sportbase/sportbase/wiki/Sonastik) — mis on RTO, RPO, backup tüübid
+
+Kaks osa: (A) praktiline backup skript mille sa päriselt teed, (B) backup strateegia dokumendina.
+
+---
+
+## Näide — Lillede poe backup strateegia
+
+> [!WARNING]
+> Lillede poe näide — et näidata KUIDAS mõelda. Spordibaasi strateegia kavandad ise!
+
+**Küsimus:** Millal teha backup? Kui kaua säilitada? Kuidas testida?
+
+Florist mõtles: meie pood on lahti E–L kell 09–18. Öine aeg on vaba. Andmed on väikesed (~400 KB). Kaotada ei tohi tellimusi — kui tellimus kaob, klient ei saa oma pulmalilled kätte.
+
+| Parameeter | Väärtus | Põhjendus |
+|---|---|---|
+| Backup tüüp | Full (mysqldump) | Andmemaht väike, full on lihtsaim ja usaldusväärseim |
+| Sagedus | Iga öö | Päeva tellimused salvestatakse igal ööl |
+| Kellaaeg | 03:00 | Pood kinni, server vaba, kliendid ei ühenda |
+| Hoiukoht | Eraldi arvuti + pilv (Google Drive) | Kui peamine server põleb maha, on pilves koopia |
+| Säilitusaeg | 30 päeva | Viga võib avastada alles nädal hiljem |
+| RTO | 4 tundi | Käsitsi taastamine, florist pole IT-spets |
+| RPO | 24 tundi | Kaotame kuni ühe päeva tellimused — aktsepteeritav |
+| Kes vastutab | Admin (florist ise) | Väike firma, eraldi IT-admini pole |
+| Kuidas testitakse | Kord kvartalis: taasta backup → vaata kas tellimused on sees | Testimata backup = ei usalda backupi |
+
+*Florist küsis endalt: mis on halvim stsenaarium? Vastus: pulmalilled unustatud, pulm rikutud. Seega RPO = 1 päev on piir.*
 
 ---
 
@@ -10,41 +38,49 @@ Kaks osa: (A) praktiline backup skript mille sa päriselt teed, (B) backup strat
 
 ```bash
 #!/bin/bash
-# backup.sh — SportBase andmebaasi backup
+# backup.sh — [SINU süsteemi] andmebaasi backup
 DATUM=$(date +%Y%m%d_%H%M%S)
-mysqldump -u [kasutaja] -p[parool] sportbase > /home/backup/sportbase_$DATUM.sql
-# Kustuta vanemad kui 7 päeva
-find /home/backup -name "*.sql" -mtime +6 -delete
+mysqldump -u [kasutaja] -p[parool] [andmebaasi_nimi] > /home/backup/db_$DATUM.sql
+# Kustuta vanemad kui [X] päeva
+find /home/backup -name "*.sql" -mtime +[X] -delete
 ```
+
+Asenda `[kandmed]` oma süsteemi andmetega. Aeg ja sagedus peavad vastama sinu RPO-le.
 
 ### Cron seadistus
+
 ```
 # crontab -e
-0 2 * * * /home/backup/backup.sh
+[minut] [tund] * * * /home/backup/backup.sh
 ```
-See käivitab backup skripti iga öö kell 02:00.
+
+Kasuta [crontab.guru](https://crontab.guru/) et leida õige cron süntaks.
 
 ### Taastamise test
+
 ```bash
 # Loo test-andmebaas
-mysql -u root -p -e "CREATE DATABASE sportbase_test;"
+mysql -u root -p -e "CREATE DATABASE test_restore;"
 # Taasta backup
-mysql -u root -p sportbase_test < /home/backup/sportbase_[kuupäev].sql
-# Kontrolli
-mysql -u root -p sportbase_test -e "SELECT COUNT(*) FROM treeningud;"
-# Kustuta test-andmebaas
-mysql -u root -p -e "DROP DATABASE sportbase_test;"
+mysql -u root -p test_restore < /home/backup/db_[kuupäev].sql
+# Kontrolli — vali üks tabel ja loe read
+mysql -u root -p test_restore -e "SELECT COUNT(*) FROM [tabel];"
+# Kustuta test
+mysql -u root -p -e "DROP DATABASE test_restore;"
 ```
 
 ---
 
-## B. Backup strateegia dokumendina — tühi vorm
+## B. Sinu backup strateegia — täida ise
+
+> [!IMPORTANT]
+> Kellaaeg, sagedus ja hoiukoht sõltuvad SINU kasutajatest ja riskidest (SLA task).
 
 | Parameeter | Väärtus | Põhjendus |
 |---|---|---|
 | Backup tüüp | | (full / incremental / differential) |
 | Sagedus | | |
-| Kellaaeg | | |
+| Kellaaeg | | Miks just see aeg? |
 | Hoiukoht | | |
 | Säilitusaeg | | |
 | Taastamise aeg (RTO) | | |
@@ -54,32 +90,15 @@ mysql -u root -p -e "DROP DATABASE sportbase_test;"
 
 ---
 
-> Backup strateegia peab vastama SINU süsteemi riskidele (SLA task). Kellaaeg, sagedus ja hoiukoht sõltuvad SINU kasutajatest.
+## Mõtle
 
-## Näide — Maria lahendus
-
-| Parameeter | Väärtus | Põhjendus |
-|---|---|---|
-| Backup tüüp | Full (mysqldump) | Andmemaht väike (<50 MB), full on lihtsaim |
-| Sagedus | Iga öö | Tööpäeva andmed salvestatakse öösiti |
-| Kellaaeg | 02:00 | Kasutajaid pole, server vaba |
-| Hoiukoht | Varuserver (192.168.1.30) + USB ketas (nädalane) | Kohalik kiire taastamine + füüsiline koopia |
-| Säilitusaeg | 7 päeva serveris, 30 päeva USB-l | Piisav vigade avastamiseks |
-| RTO | 2 tundi | Varuserverisse ümberlülitus |
-| RPO | 24 tundi | Viimase öö backup |
-| Kes vastutab | IT-admin (+ IT-õpilane praktikandina) | |
-| Kuidas testitakse | Kord kuus: taasta backup → kontrolli andmed → kustuta test-db | |
-
----
-
-## Enne esitamist — kontrolli ennast
-
-- Kas backup kellaaeg on valitud SINU serveri kasutuse põhjal? Miks just see aeg?
-- Kas retention period on piisav vigade avastamiseks?
-- Kas taastamise test on PÄRISELT tehtud? (mitte ainult kirjeldatud)
-- Kas backup strateegia katab SLA riskid (Task 2)?
+- Millal on server KÕIGE vähem kasutuses? → backup peaks käima siis
+- Mis on halvim stsenaarium kui andmed kaovad? → see määrab sinu RPO
+- Kas sa oled backup PÄRISELT taastanud ja kontrollinud? (kirjeldus ilma testimiseta ei loe)
 
 ## Allikad
+
 - [mysqldump dokumentatsioon](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html)
 - [crontab.guru](https://crontab.guru/) — cron süntaksi kontrollija
-- AI prompt: "Selgita mis vahe on full, incremental ja differential backupil"
+- [Sõnastik](https://github.com/hkhk-sportbase/sportbase/wiki/Sonastik) — RTO, RPO, backup tüübid
+- AI prompt: "Selgita mis vahe on full, incremental ja differential backupil. Millal kumba kasutada?"

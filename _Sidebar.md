@@ -3,32 +3,33 @@
 ---
 
 **Töövoog**
-- [Git töövoog](Git_toovoog)
 - [Õpilase juhend](Opilase_juhend)
+- [Git töövoog](Git_toovoog)
 - [AI juhend](AI_juhend)
 
-**Vormid ja näited**
+**Juhendid**
+- [Süsteemidisain](Juhend_systeemidisain)
+- [ERD — andmemudel](Juhend_ERD)
+- [Linux server](Juhend_linux)
+- [Kõrge kättesaadavus](Juhend_HA)
+- [Serveri koormus](Juhend_koormused)
+
+**Vormid**
 - [Spordibaasi analüüs](Vorm_spordibaasi_analuus)
 - [Kasutajalood](Vorm_kasutajalood)
-- [ERD juhend](Vorm_ERD)
+- [ERD](Vorm_ERD)
+- [Wireframe](Vorm_wireframe)
 - [Arhitektuur](Vorm_arhitektuur)
 - [Võrgukonfig](Vorm_vorgukonfig)
+- [Riistvara](Vorm_riistvara)
 - [SLA](Vorm_SLA)
 - [Koormused](Vorm_koormused)
-- [Riistvara](Vorm_riistvara)
-- [Wireframe](Vorm_wireframe)
 - [Backup](Vorm_backup)
-- [Dokumentatsioon EE+EN](Vorm_dok_ee)
-
-**Juhendid**
-- [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain)
-- [ERD juhend](Juhend_ERD)
-- [Linux juhend](Juhend_linux)
-- [⭐ Kõrge kättesaadavus (HA)](Juhend_HA)
+- [Dokumentatsioon](Vorm_dok_ee)
 
 **Hindamine**
 - [Rubriigid](Rubriigid)
 
 **Allikad**
-- [Allikad ja materjalid](Allikad)
 - [Sõnastik](Sonastik)
+- [Kõik allikad](Allikad)

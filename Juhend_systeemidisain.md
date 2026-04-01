@@ -129,6 +129,5 @@ Loe lisaks — kõik eesti keeles:
 
 - [Mis on kasutajalugu? — Vikipeedia](https://et.wikipedia.org/wiki/Kasutajalugu) — lühike selgitus näidetega
 - [Kasutajalood — TLU Digitaru](https://web.htk.tlu.ee/digitaru/testimine/chapter/tarkvara-arendusnouded/) — õppematerjal harjutustega
-- [Klient-server arhitektuur — delachieve.com](https://et.delachieve.com/klient-server-arhitektuur-funktsioonide-koostoimed/) — mis on klient, server, andmebaas
 - [3-kihiline arhitektuur — BCS Itera](https://www.itera.ee/2015/01/mis-3-kihiline-majandustarkvara-arhitektuur-ja-miks-seda-vaja/) — praktiline selgitus tuttavate näidetega
 - [IT arhitektuur — agiil.github.io](https://agiil.github.io/IT/Arhi) — põhjalikum lugemine

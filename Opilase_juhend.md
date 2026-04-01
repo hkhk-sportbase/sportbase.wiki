@@ -71,6 +71,9 @@ Samm: Juhend_linux, samm 4
 
 Parandamine: järgmine päev = 80%, ülejärgmine = 50%, 3+ päeva = 0%.
 
+> [!TIP]
+> **Oma lahendus = tugevam tulemus.** Wikis olevad vormid on näidised — neid EI pea kasutama. Tee oma formaadis, oma diagrammiga, oma struktuuriga. Põhjenda oma valikuid. See on see, mida päris tööl oodatakse.
+
 Detailsed kriteeriumid: [Rubriigid](Rubriigid)
 
 ---

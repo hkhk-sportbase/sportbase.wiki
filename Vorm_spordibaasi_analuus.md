@@ -1,6 +1,54 @@
 # Spordibaasi analüüsi vorm
 
-## Tühi vorm — täida oma projekti jaoks
+> [!NOTE]
+> Loe esmalt: [Juhend_systeemidisain](https://github.com/hkhk-sportbase/sportbase/wiki/Juhend_systeemidisain) — kuidas süsteemi analüüsida
+
+Enne andmebaasi tegemist pead teadma: **mis on selles süsteemis, mida peab haldama?**
+
+---
+
+## Näide — Lillede poe süsteemi analüüs
+
+> [!WARNING]
+> See on LILLEDE POE näide — et näidata kuidas mõelda. Spordibaasi andmed pead ise koguma!
+
+Lillede poes broneeritakse lilleseadeid (nt pulmasüsteem, matusepärg). Süsteem peab teadma: mis lilli on saadaval, kes tellimuse tegi, mis kuupäevaks valmis peab olema.
+
+### Spordialad → Lillede poel: tooteliigid
+
+| # | Tooteliik | Kirjeldus | Ruum | Kordade arv nädalas | Max kogus | Vastutaja |
+|---|---|---|---|---|---|---|
+| 1 | Pulmalilled | Romantiline kujundus | Töötuba | tellimuspõhine | 5 tellimust/päev | Florist A |
+| 2 | Matusepärjad | Ametlik stiil | Lao ruum | tellimuspõhine | 10/päev | Florist B |
+| 3 | Sünnipäevakimbud | Värviline, kiire tootmine | Töötuba | 20/päev | piiramata | Florist A |
+
+*Kuidas florist mõtles: ta läks töötuppa ja küsis: mis tellimusi tuleb? Mis sagedusega? Kes teeb?*
+
+### Ruumid → Lillede poel: tööruumid
+
+| # | Ruum | Mahutavus | Varustus | Märkused |
+|---|---|---|---|---|
+| 1 | Töötuba | 3 florist korraga | lõikelauad, vesi, tööriistad | peamine töökoht |
+| 2 | Külmhoidla | 500 kimpu | külmutusriiulid, temp kontroll | lilled vajavad 4°C |
+| 3 | Kassaruum | 2 klienti korraga | kassaaparaat, istmed | kliendid ei pääse lattu |
+
+*Kuidas florist mõtles: ta vaatas füüsiliselt üle — mis ruumid meil on? Mis nendes tehakse?*
+
+### Kasutajad → Lillede poel: rollid
+
+| Roll | Mida teeb süsteemis | Mitu sellist kasutajat umbes |
+|---|---|---|
+| Klient | Teeb tellimuse, vaatab staatust | kuni 50/päev |
+| Florist | Võtab tellimused töösse, märgib valmis | 3 |
+| Admin | Haldab toodete nimekirja, hindasid, aruandeid | 1 |
+
+*Kuidas florist mõtles: kes kasutab süsteemi? Kes on "tarbija", kes "töötegija", kes "haldur"?*
+
+---
+
+## Sinu ülesanne — täida ise
+
+> Küsi Kasparilt, vaata HKHK veebilehte, küsi kaasõpilaselt kes käib trennis.
 
 ### Spordialad
 
@@ -9,9 +57,10 @@
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
-| ... | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
 
-*Vähemalt 5 spordiala.*
+*Vähemalt 5 spordiala. Allikas: HKHK veebileht / Kaspar / oma kogemus*
 
 ### Ruumid
 
@@ -19,7 +68,7 @@
 |---|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
-| ... | | | | |
+| 3 | | | | |
 
 ### Kasutajad
 
@@ -29,52 +78,18 @@
 | Õpilane | | |
 | Admin | | |
 
----
-
-> See on ühe kooli näide — SINU andmed peavad tulema HKHK-st! Küsi Kasparilt, vaata HKHK veebilehte, või küsi Discussions → Abi.
-
-## Näide — Maria lahendus
-
-### Spordialad
-
-| # | Spordiala | Kirjeldus | Ruum | Kordade arv nädalas | Max osalejaid | Treener |
-|---|---|---|---|---|---|---|
-| 1 | Korvpall | Meeskondlik pallimäng, võistlus- ja harrastustase | Suur saal | 3 (E, K, R) | 20 | Priit Kallas |
-| 2 | Jõusaal | Individuaalne jõutreening, masinad ja vabad raskused | Jõusaal | 5 (E-R) | 15 | Maris Tamm |
-| 3 | Ujumine | Basseinis treening, algajad ja edasijõudnud grupid | Ujula | 4 (E, T, N, R) | 12 | Kati Rebane |
-| 4 | Jõutrenn naistemäng | Jõuharjutused naisgrupp | Väike saal | 2 (T, N) | 18 | Maris Tamm |
-| 5 | Võrkpall | Meeskondlik pallimäng, vabaaja tase | Suur saal | 2 (T, N) | 16 | Priit Kallas |
-| 6 | Jooga | Venitused ja lõdvestus | Väike saal | 3 (E, K, R) | 20 | Anna Lepp |
-
-### Ruumid
-
-| # | Ruum | Mahutavus | Varustus | Märkused |
-|---|---|---|---|---|
-| 1 | Suur saal | 40 | Korvpallikorvid, võrkpalluvõrk, helisüsteem | Jagatav kaheks (vahekardin) |
-| 2 | Väike saal | 25 | Matid, peeglid, helisüsteem | Sobib joogaks, tantsiks, jõutrenniks |
-| 3 | Jõusaal | 15 | Kangid, hantlid, masinad, jooksurajad | Ventilatsioon vajalik |
-| 4 | Ujula | 12 | 4 rada, ajamõõtmine | Dušid ja riietusruumid kõrval |
-
-### Kasutajad
-
-| Roll | Mida teeb süsteemis | Mitu sellist kasutajat umbes |
-|---|---|---|
-| Treener | Vaatab oma treeningute ajakava, näeb osalejate nimekirja, märgib kohaloleku | 6 |
-| Õpilane | Broneerib treeningule koha, näeb ajakava, tühistab broneeringu | 400 |
-| Admin | Lisab spordialasid, haldab ruume, määrab treenereid, vaatab statistikat | 2 |
+**Põhjenda (2-3 lauset):** Miks just NEED spordialad? Kust said andmed?
 
 ---
+
+## Mõtle
+
+- Kust saad päris andmed? (mitte väljamõelda)
+- Kas kõik spordialad vajavad broneerimist? Mis siis kui treening on avatud — ei broneeri?
+- Kas mõni treener juhendab mitut spordiala? Kuidas see ERD-s kajastub?
 
 ## Allikad
 
 - HKHK koduleht — spordibaasi info
 - Küsi Kasparilt — tegelikud spordialad, ruumid, treenerid
-- Teiste koolide spordibaasid — inspiratsiooniks
-
-## Enne esitamist — kontrolli ennast
-
-- Kas andmed on HKHK-st, mitte väljamõeldud?
-- Kas sa küsisid kelleltki (Kaspar, HKHK koduleht, kaasõpilane)?
-- Kas ruumide mahutavused on realistlikud?
-- Kas treenerite/juhendajate nimed on päris?
-- Miks just NEED spordialad? Kirjuta 1-2 lauset põhjendust
+- AI prompt: "Mis küsimusi peaks küsima enne broneerimissüsteemi andmebaaside kavandamist?"

@@ -1,10 +1,68 @@
 # Koormuse arvutuste vorm
 
-Siin arvutad kui palju süsteem peab kandma — kasutajad, päringud, andmemaht.
+> [!NOTE]
+> Loe esmalt: [Juhend_koormused](https://github.com/hkhk-sportbase/sportbase/wiki/Juhend_koormused) — kuidas arvutada samm-sammult, mõisted, näide
+
+Siin arvutad kui palju süsteem peab kandma. See ütleb millist serverit vaja on.
 
 ---
 
-## Tühi vorm
+## Näide — Lillede poe koormuse arvutus
+
+> [!WARNING]
+> Lillede poe näide — et näidata KUIDAS arvutada. Spordibaasi arvutad ise!
+
+**Küsimus:** Mitu kasutajat korraga? Millal on tipptund?
+
+Lillede poel on 50 püsiklienti + 3 florist + 1 admin = **54 kasutajat**.
+
+Tipptund: **14. veebruar (sõbrapäev)** — 80% klientidest tahab tellimuse kinnitada sama päeva hommikul.
+Samaaegne kasutajate arv tipptunnil: 54 × 30% ≈ **~16 kasutajat korraga**.
+
+### 1. Kasutajate arv
+
+| Parameeter | Väärtus | Kuidas arvutasin |
+|---|---|---|
+| Registreeritud kasutajaid kokku | ~54 | 50 klienti + 3 florist + 1 admin |
+| Maksimaalselt samaaegseid kasutajaid | ~16 | 30% klientidest tipptunnil = sõbrapäev hommik |
+| Tüüpiline samaaegne kasutajate arv | ~5 | Tavapäeval harv kasutus |
+| Tipptund | 14. veebruar 09:00-10:00 | Kõik kinnitavad sõbrapäeva tellimuseid |
+
+### 2. Andmemaht
+
+*Florist arvas iga tabeli jaoks: mitu rida aastas? Kui suur üks rida?*
+
+| Tabel | Ridade arv (aasta) | Ühe rea suurus (hinnang) | Tabel kokku |
+|---|---|---|---|
+| tooted | 30 | ~200 B | 6 KB |
+| kliendid | 200 | ~300 B | 60 KB |
+| tellimused | 2000 | ~150 B | 300 KB |
+| **Kokku** | | | **~366 KB** |
+
+*Järeldus: andmemaht on väga väike. Isegi odav VPS mahutab.*
+
+### 3. Päringute koormus
+
+| Tegevus | Päringuid sekundis (tipptunnil) | Miks just nii palju? |
+|---|---|---|
+| Kataloogi vaatamine | ~3/s | Kõik kliendid sirvivad samaaegselt |
+| Tellimuse esitamine | ~1/s | Üks klient minutis |
+| Admin aruanne | ~0.1/s | Harv tegevus |
+
+### 4. Serveri nõuded
+
+| Parameeter | Minimaalne | Soovituslik | Põhjendus |
+|---|---|---|---|
+| CPU | 1 tuum | 2 tuuma | Väike koormus, aga OS vajab samuti |
+| RAM | 512 MB | 1 GB | MySQL puhver + PHP + OS |
+| Kettaruum | 5 GB | 10 GB | Andmed väikesed, aga logid kasvavad |
+
+---
+
+## Sinu ülesanne — täida ise
+
+> [!IMPORTANT]
+> Sinu numbrid peavad tulema SINU spordibaasi analüüsist (Task 1.1). Põhjenda iga arvu!
 
 ### 1. Kasutajate arv
 
@@ -20,12 +78,16 @@ Siin arvutad kui palju süsteem peab kandma — kasutajad, päringud, andmemaht.
 | Tabel | Ridade arv (aasta) | Ühe rea suurus (hinnang) | Tabel kokku |
 |---|---|---|---|
 | | | | |
+| | | | |
 | **Kokku** | | | |
+
+*Abiks: INT = 4 B, VARCHAR(100) = kuni 100 B, DATE = 3 B*
 
 ### 3. Päringute koormus
 
 | Tegevus | Päringuid sekundis (tipptunnil) | Päringu keerukus |
 |---|---|---|
+| | | |
 | | | |
 
 ### 4. Serveri nõuded
@@ -38,64 +100,15 @@ Siin arvutad kui palju süsteem peab kandma — kasutajad, päringud, andmemaht.
 
 ---
 
-> Arvutused peavad põhinema SINU analüüsil — kasutajate arv, spordialade arv, ruumide arv. Ära kopeeri numbreid näitest.
+## Mõtle
 
-## Näide — Maria lahendus
-
-### 1. Kasutajate arv
-
-| Parameeter | Väärtus | Kuidas arvutasin |
-|---|---|---|
-| Registreeritud kasutajaid kokku | ~410 | 400 õpilast + 6 treenerit + 2 admini + 2 varu |
-| Maksimaalselt samaaegseid kasutajaid | ~80 | 20% kasutajatest broneerimisel korraga (vahetunni ajal) |
-| Tüüpiline samaaegne kasutajate arv | ~15 | Väljaspool tipptundi |
-| Tipptund | E kell 10:00-10:15 | Vahetund, nädala algus — broneeritakse nädala treeninguid |
-
-### 2. Andmemaht
-
-| Tabel | Ridade arv (aasta) | Ühe rea suurus | Tabel kokku |
-|---|---|---|---|
-| spordialad | 10 | ~500 B | 5 KB |
-| ruumid | 5 | ~300 B | 1.5 KB |
-| treeningud | 10 × 3 × 52 = 1560 | ~200 B | 312 KB |
-| kasutajad | 410 | ~500 B | 205 KB |
-| broneeringud | 1560 × 12 = 18720 | ~100 B | 1.87 MB |
-| **Kokku** | | | **~2.5 MB** |
-
-Andmemaht on väike — isegi 10 aastat andmeid mahub <50 MB.
-
-### 3. Päringute koormus
-
-| Tegevus | Päringuid sekundis (tipptunnil) | Päringu keerukus |
-|---|---|---|
-| Ajakava vaatamine | ~5/s | SELECT + JOIN (lihtne) |
-| Broneerimine | ~2/s | INSERT + SELECT (kontrolli vaba koht) |
-| Statistika | ~0.5/s | GROUP BY + JOIN (raskem) |
-| Admin haldus | ~0.1/s | CRUD operatsioonid |
-
-Kokku tipptunnil: ~8 päringut sekundis. MySQL saab sellega hõlpsalt hakkama.
-
-### 4. Serveri nõuded
-
-| Parameeter | Minimaalne | Soovituslik | Põhjendus |
-|---|---|---|---|
-| CPU | 1 tuum | 2 tuuma | MySQL + veebiserver koos |
-| RAM | 1 GB | 2 GB | MySQL puhvrid + OS |
-| Kettaruum | 10 GB | 20 GB | OS + andmebaas + logid + backupid |
-
-Kooli broneerimiskeskus on väikese koormusega süsteem. Isegi odav VPS (5€/kuu) saab hakkama.
-
----
-
-## Enne esitamist — kontrolli ennast
-
-- Kas kasutajate arv tuleb SINU analüüsist (Task 1)?
-- Kas tipptunni hinnang on realistlik HKHK jaoks? Põhjenda
-- Kas andmemaht vastab SINU tabelite struktuurile (ERD)?
-- Kas serveri nõuded vastavad koormuse arvutustele?
+- Millal on HKHK spordibaasi tipptund? (vahetund? esmaspäev hommik? enne jõule?)
+- Kas andmemaht vastab sinu ERD tabelitele — kas kõik tabelid on arvestatud?
+- Kas server specs vastavad arvutustele — mis juhtub kui serveri RAM on väiksem kui vajad?
 
 ## Allikad
 
-- [MySQL Performance Tuning](https://dev.mysql.com/doc/refman/8.0/en/optimization.html) — kui tahad süveneda
-- Kalkulaator: rea suurus = veergude andmetüüpide summa (INT = 4 B, VARCHAR(100) = kuni 100 B, DATE = 3 B)
-- AI prompt: "Kui palju MySQL päringuid sekundis suudab keskmine server teenindada?"
+- [Sõnastik](https://github.com/hkhk-sportbase/sportbase/wiki/Sonastik) — tipptund, samaaegne kasutaja, päring
+- Kalkulaator: rea suurus = veergude andmetüüpide summa
+- AI prompt: "Selgita lihtsalt mis on andmebaasi päring ja kui palju päringuid MySQL suudab sekundis teha"
+- AI prompt: "Mis on server RAM-i puhver MySQL-is ja miks see oluline on?"
