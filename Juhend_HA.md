@@ -1,6 +1,6 @@
 # Kõrge kättesaadavus (High Availability)
 
-> ⭐ **Valikuline lisaülesanne** — kui Päev 3 põhitaskid on valmis ja aega on. Automaatne A linux + võrgud ainetes.
+> Selles projektis sa **ei ehita** HA lahendust päriselt — aga **kavandad selle oma süsteemidisainis**. Päris IT projektis koostatakse HA kavand enne ehitamist. See ongi sinu ülesanne.
 
 ---
 
@@ -69,17 +69,19 @@ Kasutaja **ei märka** et server vahetus. VIP-aadress jääb samaks.
 
 ---
 
-## Mida sa ehitad
+## Mida sa kavandad (süsteemidisainis)
 
-- [ ] **2 VM-i** VirtualBoxis — mõlemad Ubuntu Server
-- [ ] **MySQL replikatsioon** — slave kopeerib masterilt andmeid reaalajas
-- [ ] **Keepalived** — mõlemasse serverisse paigaldatud ja seadistatud
-- [ ] **VIP** — üks virtuaalne IP-aadress mis liigub masterilt slave-ile
-- [ ] **Test** — lülita master välja → slave võtab üle → lülita master tagasi
+Sinu **arhitektuuriskeemil** ja **võrgudiagrammil** peavad olema:
+
+- [ ] **2 serverit** — master ja slave, mõlemal oma IP
+- [ ] **VIP** — virtuaalne IP mille kaudu kasutajad ühenduvad
+- [ ] **Keepalived** — märgitud kui komponent mis jälgib serverite tervist
+- [ ] **MySQL replikatsioon** — märgitud andmevoos
+- [ ] **Selgitus** — kirjuta miks see lahendus valitud on ja mis juhtub kui master kukub
 
 ---
 
-## Kust alustada
+## Kust lugeda ja õppida
 
 **Mõisted ja taust:**
 - [High Availability — Wikipedia](https://en.wikipedia.org/wiki/High_availability) — mis see on, miks vaja
