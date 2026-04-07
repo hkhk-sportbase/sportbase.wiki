@@ -28,7 +28,7 @@
 |---|---|
 | **Hommikul** | main → pull → loo uus haru (branch) paevX |
 | **Töö ajal** | Commiti IGA taski järel + push |
-| **Päeva lõpus** | Push → PR (paevX → main) → merge → refleksioon Discussions'isse |
+| **Päeva lõpus** | Push → PR (paevX → main) → merge |
 
 ---
 
@@ -121,8 +121,7 @@ git push origin paev1
 1. Mine oma repo lehele GitHubis
 2. Näed kollast riba: **"paev1 had recent pushes"** → vajuta **"Compare & pull request"**
 3. Pealkiri: `Päev 1 — Analüüs ja planeerimine`
-4. Kirjeldus: kopeeri oma refleksiooni kokkuvõte siia
-5. Vajuta **"Create pull request"**
+4. Vajuta **"Create pull request"**
 
 ### PR merge'imine
 
@@ -159,9 +158,8 @@ git checkout -b paev2
 | Hommikul | Loo päeva haru (branch) | `git checkout main && git pull && git checkout -b paevX` | Main → Fetch → New branch |
 | Iga taski järel | Commiti ja push'i | `git add . && git commit -m "..." && git push origin paevX` | Stage → Commit → Push |
 | Päeva lõpus | PR + merge | Push → GitHubis PR | Push → Create PR → Merge |
-| Päeva lõpus | Refleksioon | — | Discussions → New → Reflektsioonid |
 
-Miinimum commitid päeva kohta: 5 (3 taski + vaheetapid + refleksioon).
+Miinimum commitid päeva kohta: 5 (3 taski + vaheetapid).
 
 ---
 

@@ -31,7 +31,7 @@ See projekt on nagu päris IT-firma töö. Nelja päeva jooksul sa:
 | **Kolmapäev** | Süsteemidisain | Kavandad arhitektuuri, võrgu, SLA, backup |
 | **Neljapäev** | Dok, testimine, esitlus | Dokumentatsioon EE+EN, testid kõik läbi, esitled |
 
-Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge → refleksioon Discussions'isse.
+Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge.
 
 ## Kust alustada?
 

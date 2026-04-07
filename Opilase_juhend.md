@@ -28,10 +28,10 @@ Iga task sisaldab:
 
 | Osa | Mida teed |
 |---|---|
-| **Miks see vajalik on** | Kontekst — miks see osa on oluline |
+| **Miks** | Kontekst — miks see osa on oluline |
 | **Kust abi leiad** | Wikist, allikatest, internetist |
 | **Mida esitad** | Checklist — täpselt mis fail ja mis sisu |
-| **Mõtle** | Vastad küsimustele OMA projekti kohta |
+| **Mõtle** | Vastad küsimustele oma projekti kohta |
 
 ---
 
@@ -88,11 +88,8 @@ Loe [AI kasutamise juhend](AI_juhend) — täpsed reeglid ja näited.
 
 Iga taski lõpus, enne issue sulgemist — kirjuta **kommentaar** sellele issue'le:
 
-1. 🔗 Link failile mida loid (nt `paev1/task1_spordibaasi_analyys.md`)
-2. 📝 Vastus kolmele küsimusele:
-   - Mis said tehtud?
-   - Mis oli raske?
-   - Mida homme teistmoodi?
+1. 🔗 Link failile mida lõid
+2. 📝 Mis tegid, mis oli raske
 
 > [!NOTE]
 > Kommentaar on **privaatne** — nähtav ainult sulle ja õpetajale. Kui sulgad issue ilma kommentaarita, avatakse see automaatselt uuesti.

@@ -17,7 +17,7 @@ AI on tööriist, mitte lahendus. Siin on konkreetsed reeglid millal ja kuidas.
 
 | Olukord | Miks | Mida teed selle asemel |
 |---|---|---|
-| "Seleta ära" küsimused | Need on SINU projekti kohta — AI ei tea miks SA valisid just need tabelid | Kirjuta ise, oma sõnadega |
+| "Mõtle" küsimused | Need on SINU projekti kohta — AI ei tea miks SA valisid just need tabelid | Kirjuta ise, oma sõnadega |
 | HKHK spordibaasi andmed | AI ei tea HKHK tegelikke spordialasid ja ruume | Küsi Kasparilt või vaata kooli kodulehte |
 | Riistvara hinnad | AI andmed on aegunud | Vaata hind.ee, amazon.de, Dell/HP konfigurator |
 | Sinu serveri seisund | AI ei näe sinu serverit | Käivita käsk ise ja loe tulemust |
@@ -61,4 +61,4 @@ Nimeta komponendid, ära kirjuta mulle dokumenti valmis.
 
 Kui õpetaja küsib "miks sa selle valisid?" ja sa ei oska vastata — siis sa ei ole seda õppinud, olenemata sellest kas AI kirjutas koodi sinu eest.
 
-"Seleta ära" sektsioonid taskides on just selleks — sa pead oma valikuid põhjendama.
+"Mõtle" sektsioonid taskides on just selleks — sa pead oma valikuid põhjendama.
