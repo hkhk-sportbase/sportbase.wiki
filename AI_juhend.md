@@ -1,143 +1,83 @@
 # AI kasutamise juhend
 
-AI on tööriist, mitte lahendus. Siin on konkreetsed reeglid millal ja kuidas.
+AI (ChatGPT, Claude, Copilot) on **lubatud**. Aga mitte kopimasin.
 
 ---
 
-## ⭐ Kõige olulisem reegel
+## 3 reeglit
 
-> **Loe hoolega, mida AI sulle vastab.**
-> **Kontrolli, kas see on tõsi** (testi serveris, võrdle ametliku allikaga, proovi ise).
-> **Seleta enda sõnadega** — kui sa ei oska selgitada, sa ei ole õppinud.
+1. **Loe** hoolega, mida AI vastab
+2. **Kontrolli** — kas see on tõsi? (testi serveris, võrdle ametliku allikaga)
+3. **Seleta** enda sõnadega — kui ei oska, pole õppinud
 
-Kui sa lihtsalt kopeerid AI vastuse → sa ei õpi midagi, ja õpetaja küsimusele "miks nii?" sa ei oska vastata.
-
----
-
-## Kus AI AITAB
-
-| Olukord | Näidisprompt | Mida kontrollid |
-|---|---|---|
-| SQL süntaks | "Mis on MySQL süntaks CREATE TABLE käsule koos FOREIGN KEY-ga?" | Proovi käsk serveris — kas töötab? |
-| Linux käsk | "Kuidas seadistada cron job mis käivitub iga päev kell 2 öösel?" | Käivita `crontab -l` — kas on sees? |
-| Mõiste selgitus | "Selgita mis on primaarvõti ja võõrvõti andmebaasis" | Võrdle oma ERD-ga — kas sul on iga tabelis PK? |
-| Dokumendi struktuur | "Mis peaks sisalduma süsteemiarhitektuuri dokumendis?" | Võrdle wiki vormiga — kas kattub? |
-
-## Kus AI EI AITA
-
-| Olukord | Miks | Mida teed selle asemel |
-|---|---|---|
-| "Mõtle" küsimused | Need on SINU projekti kohta — AI ei tea miks SA valisid just need tabelid | Kirjuta ise, oma sõnadega |
-| HKHK spordibaasi andmed | AI ei tea HKHK tegelikke spordialasid ja ruume | Küsi Kasparilt või vaata kooli kodulehte |
-| Riistvara hinnad | AI andmed on aegunud | Vaata Dell, HPE, Supermicro ametlikke konfiguraatoreid |
-| Sinu serveri seisund | AI ei näe sinu serverit | Käivita käsk ise ja loe tulemust |
+Kui õpetaja küsib "miks sa nii tegid?" ja sa ei oska vastata → sa ei ole seda õppinud.
 
 ---
 
-## AI kasutamine ei ole keelatud — aga pead sellest teatama
+## Kus AI aitab ✅
 
-AI (ChatGPT, Claude, Copilot vms) on **lubatud abivahend**. Aga:
+- SQL, Linux käsu süntaks
+- Mõistete selgitamine ("mis on foreign key?")
+- Keelekontroll (EE/EN grammatika)
+- Vigade otsimine koodis
 
-> **Kui kasutad AI abi millegi tegemiseks — mainid seda oma töös.**
+## Kus AI ei aita ❌
 
-**Miks?**
-- See näitab, et oskad allikaid kasutada — AI on samasugune allikas nagu raamat või veebileht
-- See näitab, et mõtled kriitiliselt — sa ei kopeerinud, vaid kontrollisid ja valisid
-- See näitab, et mõistad oma vastutust — **lõplik otsus ja lõpptöö on sinu oma**
-- See on aus — professionaalses töös mainitakse alati allikaid
-
-**Mida tähendab "mainida":**
-- Kirjutad **mis tööriista** kasutasid (ChatGPT, Claude, Copilot)
-- Kirjutad **mille jaoks** (nt "SQL päringu süntaksi kontrolliks")
-- Kirjutad **mida kontrollisid/muutsid** (nt "kontrollisin päringu töötamist andmebaasis")
+- **"Mõtle" küsimused** — need on SINU projekti kohta
+- **Põhjendused** — miks SA selle valisid
+- **HKHK andmed** — AI ei tea meie spordialasid
+- **Hinnad** — AI andmed on aegunud
 
 ---
 
-## Kuidas mainida AI kasutamist — näited
+## Kui kasutad AI abi → maini seda
 
-### Näide 1 — Commit sõnumis
+> Kui kasutad AI abi — kirjuta kus, milleks, mida kontrollisid.
 
+Näitab: oskad allikaid kasutada, mõtled kriitiliselt, vastutad ise.
+
+### Näited
+
+**Commit sõnumis:**
 ```
-paev2-task2: queries.sql lisatud, 5 päringut (AI abi JOIN-i süntaksi kontrolliks)
-```
-
-### Näide 2 — Dokumendi lõpus (tehnilise kirjelduse, README vm)
-
-Lisa dokumendi lõppu lühike märkus:
-
-```markdown
-## AI kasutamine
-
-Selle dokumendi koostamisel kasutasin ChatGPT-d inglise keele grammatika
-kontrolliks README-s. Kõik tehnilised otsused ja süsteemi kirjeldus on 
-minu oma. AI soovitusi kontrollisin võrreldes MySQL dokumentatsiooniga.
+paev2-task2: 5 SQL päringut (AI abi JOIN-i süntaksi kontrolliks)
 ```
 
-### Näide 3 — Taski kommentaaris (issue'l)
-
-Kui sulged issue'd, lisa ka:
-
-```markdown
-Mis tegin: lõin ERD-i Mermaidiga, 4 tabelit, PK/FK seadistatud.
-
-AI abi: küsisin Claudelt "Millised tabelid on minimaalselt vajalikud 
-broneerimissüsteemile?" — sain vihjed, aga konkreetsed tabelid ja 
-nende väljad kavandasin oma analüüsi põhjal ise.
+**Issue kommentaaris:**
+```
+Mis tegin: ERD 4 tabeliga, Mermaid.
+AI abi: Claude vihjas struktuurile, tabelid ja seosed kavandasin ise.
 ```
 
-### Näide 4 — Koodifailis kommentaarina
-
+**Koodi kommentaarina:**
 ```bash
-#!/bin/bash
-# backup.sh — SportBase andmebaasi backup
-# AI abi: ChatGPT aitas find käsu süntaksiga (-mtime parameeter)
-# Testisin käsku tühjas kataloogis enne cron'i lisamist
+# AI abi: ChatGPT aitas find -mtime parameetriga
+# Testisin tühjas kataloogis enne cron'i
+```
+
+**Dokumendi lõpus:**
+```
+## AI kasutamine
+ChatGPT — README inglise keele grammatika kontrolliks.
+Tehnilised otsused minu omad.
 ```
 
 ---
 
-## ⚠️ Reegel — mida AI EI TOHI teha sinu eest
+## Hea prompt — kolm taset
 
-Kui AI teeb **kogu** töö sinu eest, sa ei õpi midagi. Seega AI **ei tohi** kirjutada:
-
-- **"Mõtle" vastused** — need on sinu projekti kohta, AI ei tea
-- **Miks sa oma otsuse tegid** — ainult sina tead, miks valisid just need tabelid
-- **Põhjendused** ("põhjenda, miks valisid selle riistvara")
-- **Refleksioon** ("mis oli raske, mida õppisin")
-
-Kui õpetaja küsib "miks sa selle valisid?" ja sa ei oska vastata — siis sa ei ole seda õppinud, olenemata sellest kas AI kirjutas koodi sinu eest.
-
----
-
-## Kuidas AI-d kasutada — samm-sammult
-
-1. **Proovi ise kõigepealt** — isegi kui ei tea, proovi. Vigadest õpid.
-2. **Küsi konkreetselt** — mitte "tee mulle andmebaas" vaid "mis andmetüüp sobib telefoninumbri hoidmiseks MySQL-is?"
-3. **Loe hoolega vastust** — ära kopeeri pimesi
-4. **Kontrolli ALATI tulemust** — käivita serveris, vaata kas töötab
-5. **Seleta enda sõnadega** — kui sa ei oska selgitada, sa ei ole õppinud
-6. **Maini oma töös, mida AI tegi** — ausalt ja lühidalt
-
----
-
-## Prompti näited tasemel
-
-### Algaja tase — küsi selgitust
+**Algaja** — küsi selgitust:
 ```
-Mis vahe on CHAR ja VARCHAR andmetüüpidel MySQL-is? 
-Millal kasutada kumba?
+Mis vahe on CHAR ja VARCHAR? Millal kumba?
 ```
 
-### Keskmine tase — küsi abi konkreetse probleemiga
+**Keskmine** — küsi konkreetset probleemi:
 ```
-Mul on tabel "treeningud" ja tabel "osalejad". 
-Tahan teha päringut mis näitab iga treeningu kohta 
-osalejate arvu. Kuidas JOIN ja GROUP BY kasutada?
+Kuidas teen JOIN + GROUP BY, et näha iga treeningu osalejate arvu?
 ```
 
-### Kõrgem tase — küsi disainiabi
+**Kõrgem** — küsi vihjeid, mitte valmis lahendust:
 ```
-Kavanadan broneerimiskeskuse süsteemiarhitektuuri. 
-Mis komponendid peavad olema et süsteem töötaks turvaliselt? 
-Nimeta komponendid, ära kirjuta mulle dokumenti valmis.
+Mis komponendid on broneerimissüsteemil?
+Nimeta, ära kirjuta dokumenti valmis.
 ```

@@ -1,88 +1,44 @@
-# Juhend: Linuxi serveri paigaldamine ja seadistamine
+# Linux ja BSD
 
-## Mis see on
-
-Server on arvuti mis töötab 24/7 ja teenindab teisi arvuteid. Sa paigaldad Linuxi kooli Proxmoxi virtuaalmasinasse (VM), lood kasutaja ja seadistad põhiturvalisuse.
-
-## Põhimõisted
-
-**Virtuaalmasin (VM)** — arvuti arvuti sees. Kooli Proxmox jooksutab kõikide õpilaste VM-e ühes füüsilises serveris.
-
-**SSH (Secure Shell)** — viis kuidas saad serveriga ühendust võtta terminali kaudu. Käsud käivituvad serveris, mitte sinu arvutis.
-
-**SSH võtmepaar** — avalik + privaatne võti. Avalik läheb serverisse, privaatne jääb sinu arvutisse. Turvalisem kui parool.
-
-**Root kasutaja** — serveri "jumala" kasutaja, saab kõike teha. Igapäevaseks tööks EI KASUTA — üks vale käsk võib kogu serveri rikkuda.
-
-**Tulemüür** — otsustab mis ühendused pääsevad serverisse. Lubad ainult vajalikud pordid, kõik muu kinni.
-
-**Fail2ban** — programm mis blokeerib IP-d, millest tuleb palju ebaõnnestunud sisselogimiskatseid.
+> [!TIP]
+> **Kust alustada — kui tundub keeruline:**
+> 1. Vali **üks** OS (kui ei tea, vali Ubuntu — sellest on kõige rohkem juhendeid)
+> 2. Mine **järjekorras** läbi: Proxmoxi ligipääs → OSi paigaldus → võrguseaded → turvalisus
+> 3. Korraga **üks samm** — tee valmis, siis järgmine
+> 4. Jäid kinni? → küsi kaaslaselt või loo `abi` label'iga issue
 
 ---
 
-## Mida pead tegema
+## Põhijuhendid — läbi järjekorras
 
-Sinu ülesanne on leida kuidas seda teha — kasuta allikaid allpool:
-
-- [ ] **Kooli Proxmoxi** sisse logida (oma kasutajanimi ja parool)
-- [ ] **Linux** paigaldada omale sinule eraldatud tühja VM-i — valid AlmaLinux, Debian või Ubuntu. **Ilma graafilise liideseta!**
-- [ ] **Staatiline IP** seadistada oma NAT-võrgus (10.0.X.0/24)
-- [ ] **Eraldi kasutaja** luua (mitte root igapäevaseks tööks)
-- [ ] **SSH võtmepaariga** sisselogimine oma õppelabori klientmasinast
-- [ ] **Parooliga SSH** keelata (`PasswordAuthentication no`)
-- [ ] **Root SSH** keelata (`PermitRootLogin no`)
-- [ ] **Tulemüür** seadistada — lubatud pordid: SSH (22), MySQL (3306), HTTPS (443)
-- [ ] **Fail2ban** paigaldada — peale teist ebaõnnestunud SSH katset blokeerib IP
+1. [Kooli Proxmoxi ligipääs](https://docs.google.com/document/d/1RwVsNdoz6f0l8DNLB_5yqDDgnFO35JfY/edit?usp=sharing)
+2. Linuxi serveri paigaldus — vali **üks**:
+   - [AlmaLinux](https://docs.google.com/document/d/17_Ilz9KAMoqU7VPJXAerU7YkOy5T8zxS5Y-bqdM-1UQ/edit?usp=sharing)
+   - [Debian](https://docs.google.com/document/d/1t3dqkUdo2Av2lsR4F0UoFaPJhnhfpLmUl26JYcrqqI8/edit?usp=sharing)
+   - [Ubuntu](https://docs.google.com/document/d/1VSzLpuNlpixw-Fz4u0ZnadSodZb1_y9i7m4xFrudIDI/edit?usp=sharing)
+3. [Linuxi võrguseaded](https://docs.google.com/document/d/1dBTEYgfGS1ofmxb14YhvFrpIxn4zFTkw1HxO1iHUPEM/edit?usp=sharing)
+4. [DigitalOcean — Recommended Security Measures](https://www.digitalocean.com/community/tutorials/recommended-security-measures-to-protect-your-servers)
 
 ---
 
-## Erinevused OS-ide vahel
+## Lisaallikad — kasuta kui põhijuhend ei piisa
 
-| Asi | AlmaLinux | Debian | Ubuntu |
-|---|---|---|---|
-| Pakihaldur | `dnf` | `apt` | `apt` |
-| Võrgukonfiguratsioon | NetworkManager (`nmtui`) | `/etc/network/interfaces` | `netplan` (YAML) |
-| Tulemüür | `firewalld` (`firewall-cmd`) | `ufw` | `ufw` |
-| SSH teenuse nimi | `sshd` | `ssh` | `ssh` |
+### SSH võtmed
 
-**Nõuanne:** vali üks, ära proovi kõiki. Juhend mille sa kirjutad peab sellele OS-ile vastama.
+- [DigitalOcean — How to Configure SSH Key-Based Authentication](https://www.digitalocean.com/community/tutorials/how-to-configure-ssh-key-based-authentication-on-a-linux-server)
+- [Red Hat — Using ssh-keygen and sharing for key-based authentication](https://www.redhat.com/en/blog/configure-ssh-keygen)
 
----
+### Tulemüür
 
-## Kust abi leida
+**UFW** (Debian, Ubuntu):
+- [DigitalOcean — How To Set Up a Firewall with UFW](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu)
+- [Ubuntu wiki — UFW](https://help.ubuntu.com/community/UFW)
 
-**Juhendid mille Rain andis (koolimaja kohtvõrgus):**
-- Kooli Proxmoxi ligipääs
-- Linuxi paigaldus (Alma, Debian, Ubuntu näidetel)
-- Linuxi võrguseaded
-- Linuxi serveri turvamine
+**firewalld** (AlmaLinux):
+- [AlmaLinux Wiki — Firewalld Beginner's Guide](https://wiki.almalinux.org/series/system/SystemSeriesA02)
+- [LinuxBabe — Firewalld on RHEL/Alma/Rocky](https://www.linuxbabe.com/centos/firewalld-rhel-rocky-linux-alma-linux)
 
-**Ametlikud allikad:**
-- [Ubuntu Server Guide](https://ubuntu.com/server/docs)
-- [Debian Administrator's Handbook](https://debian-handbook.info/)
-- [AlmaLinux Wiki](https://wiki.almalinux.org/)
-- [DigitalOcean — Initial Server Setup](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu)
+### Fail2ban
 
-**Mida otsida kui jääd kinni:**
-- "How to install [Alma/Debian/Ubuntu] Server minimal"
-- "How to set static IP [Alma/Debian/Ubuntu]"
-- "How to configure SSH keys Linux"
-- "How to disable root SSH login"
-- "How to configure ufw firewall" VÕI "firewalld allow port"
-- "How to install fail2ban [Alma/Debian/Ubuntu]"
-
-**AI kasutamine:**
-Küsi AI-lt konkreetset käsku — nt "Mis käsk keelab root SSH sisselogimise Ubuntu serveris?" Aga testi alati ise kas see töötab.
-
----
-
-## Kontrolli enne esitamist
-
-- Kas server käivitub?
-- Kas `ip a` näitab sinu valitud staatilist IP-d?
-- Kas saad SSH võtmega sisse (parooli ei küsita)?
-- Kas parooliga SSH sisselogimine on keelatud (`ssh parooliga` peab keelduma)?
-- Kas root SSH on keelatud?
-- Kas tulemüür näitab ainult pordid 22, 3306, 443?
-- Kas fail2ban on aktiivne (`systemctl status fail2ban`)?
-- Kas dokumenteerisid kõik sammud taski faili?
+- [DigitalOcean — How to Protect SSH with Fail2ban](https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-fail2ban-on-ubuntu-20-04)
+- [Linode — How to Use Fail2ban to Secure Your Server](https://www.linode.com/docs/guides/using-fail2ban-to-secure-your-server-a-tutorial/)
