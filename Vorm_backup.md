@@ -74,7 +74,7 @@ mysql -u root -p -e "DROP DATABASE test_restore;"
 ## B. Sinu backup strateegia — täida ise
 
 > [!IMPORTANT]
-> Kellaaeg, sagedus ja hoiukoht sõltuvad SINU kasutajatest ja riskidest (SLA task).
+> Kellaaeg, sagedus ja hoiukoht sõltuvad SINU kasutajatest ja riskidest. Mõtle läbi: millal on server kõige vähem koormatud? Mis on halvim stsenaarium, kui andmed kaovad?
 
 | Parameeter | Väärtus | Põhjendus |
 |---|---|---|

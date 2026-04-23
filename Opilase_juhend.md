@@ -4,7 +4,7 @@
 
 HKHK tahab ehitada spordibaasi broneerimiskeskust. Sina:
 1. **Ehitad päriselt:** Linux server + MySQL andmebaas + backup süsteem
-2. **Kavandad dokumendina:** arhitektuur, võrk, riistvara, UI, SLA — nagu päris pakkumine tellijale
+2. **Kavandad dokumendina:** arhitektuur, võrk, riistvara, UI — nagu päris pakkumine tellijale
 
 ---
 

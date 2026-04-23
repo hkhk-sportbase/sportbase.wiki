@@ -25,37 +25,40 @@ Kõik olulised terminid mis projekti jooksul ette tulevad. Eesti + inglise keele
 | Termin | English | Selgitus |
 |--------|---------|----------|
 | Server | Server | Arvuti mis töötab 24/7 ja teenindab teisi arvuteid |
-| Virtuaalmasin | Virtual Machine (VM) | "Arvuti arvuti sees" — eraldi operatsioonisüsteem sinu arvutis |
-| VirtualBox | VirtualBox | Programm mis loob ja haldab virtuaalmasinaid |
+| Virtuaalmasin | Virtual Machine (VM) | "Arvuti arvuti sees" — eraldi operatsioonisüsteem virtualiseerimiskeskkonnas |
+| Proxmox | Proxmox VE | Hypervisor mis haldab VM-e (kooli õppelaboris) |
 | SSH | Secure Shell | Turvaline viis serveriga ühenduse loomiseks terminali kaudu |
+| SSH võti | SSH key | Avalik + privaatne võti paroolita sisselogimiseks |
 | Root kasutaja | Root user | Serveri administraator — saab kõike teha (ohtlik igapäevaseks kasutamiseks) |
 | sudo | sudo | Käsk mis annab tavakasutajale ajutiselt admin-õigused |
 | Tulemüür | Firewall | Programm mis otsustab milline liiklus pääseb serverisse |
-| UFW | Uncomplicated Firewall | Ubuntu tulemüüri haldustööriist |
-| Port | Port | "Uks" serveris — iga teenus kasutab oma porti (SSH = 22, MySQL = 3306) |
+| UFW | Uncomplicated Firewall | Tulemüüri haldustööriist Debianis ja Ubuntus |
+| firewalld | firewalld | Tulemüüri haldustööriist AlmaLinuxis (RHEL/CentOS peres) |
+| Fail2ban | Fail2ban | Programm mis blokeerib IP-d, millest tuleb palju ebaõnnestunud sisselogimiskatseid |
+| Port | Port | "Uks" serveris — iga teenus kasutab oma porti (SSH = 22, MySQL = 3306, HTTPS = 443) |
 
 ## Võrgud ja arhitektuur
 
 | Termin | English | Selgitus |
 |--------|---------|----------|
 | IP-aadress | IP Address | Arvuti unikaalne aadress võrgus (nt 192.168.1.10) |
+| Staatiline IP | Static IP | IP-aadress, mis ei muutu — server vajab staatilist IP-d |
+| Dünaamiline IP | Dynamic IP | IP-aadress, mis võib muutuda — DHCP teenus määrab |
 | Alamvõrk | Subnet | Võrgu osa — rühmitab seadmeid (nt 192.168.1.0/24) |
+| Gateway | Gateway | Seade (ruuter), mille kaudu pääseb teistesse võrkudesse |
 | DHCP | Dynamic Host Configuration Protocol | Teenus mis jagab automaatselt IP-aadresse |
 | DNS | Domain Name System | Tõlgib domeeninimed (sportbase.hkhk.local) IP-aadressideks |
 | NAT | Network Address Translation | Võimaldab sisemine võrguaadress tõlkida väliseks (internet) |
 | Arhitektuuriskeem | Architecture diagram | Joonis mis näitab süsteemi komponente ja nende suhtlust |
 
-## Süsteemidisain ja haldus
+## Backup ja haldus
 
 | Termin | English | Selgitus |
 |--------|---------|----------|
-| SLA | Service Level Agreement | Kokkulepe mis määrab süsteemi käideldavuse taseme (nt 99%) |
-| Downtime | Downtime | Aeg mil süsteem ei tööta |
+| Backup | Backup / Varukoopia | Andmetest tehtud koopia juhuks kui originaal kaob |
 | RTO | Recovery Time Objective | Maksimaalne lubatud taastamisaeg pärast rikket |
 | RPO | Recovery Point Objective | Maksimaalne lubatud andmekadu (nt 24h = viimase öö backup) |
-| Backup | Backup / Varukoopia | Andmetest tehtud koopia juhuks kui originaal kaob |
 | Cron | Cron | Linux ajastaja mis käivitab skripte kindlal ajal (nt iga öö kell 02:00) |
-| Koormus | Load | Süsteemi kasutusintensiivsus (kasutajate arv, päringud sekundis) |
 
 ## Git ja GitHub
 
@@ -71,10 +74,14 @@ Kõik olulised terminid mis projekti jooksul ette tulevad. Eesti + inglise keele
 | Kloonimine (clone) | Clone | Hoidla kopeerimine GitHubist oma arvutisse |
 | GitHub Classroom | GitHub Classroom | Õpetaja tööriist mis loob igale õpilasele automaatselt oma hoidla (repo) |
 
-## Kasutajaliides (UI)
+## Kasutajaliides ja disain
 
 | Termin | English | Selgitus |
 |--------|---------|----------|
 | Wireframe | Wireframe | Kasutajaliidese struktuurne joonis (mitte ilus disain, vaid paigutus) |
 | Kasutajalugu | User Story | Lühike kirjeldus mida kasutaja tahab teha (nt "Mina kui treener tahan...") |
 | Vaade | View | Üks ekraanikuva/lehekülg rakenduses |
+| Värviring | Color wheel | Värvide paigutus ringis — aluseks värvide valimisel |
+| Värvipalett | Color palette | Kooskõlas olevad värvid, mida süsteemis kasutatakse |
+| Analoogsed värvid | Analogous colors | Värviringil kõrvuti olevad värvid (nt sinine + roheline) — rahulik mõju |
+| Komplementaarsed värvid | Complementary colors | Värviringil vastakuti olevad värvid (nt sinine + oranž) — kontrastne mõju |
