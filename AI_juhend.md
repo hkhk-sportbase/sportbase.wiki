@@ -10,7 +10,7 @@ AI on tööriist, mitte lahendus. Siin on konkreetsed reeglid millal ja kuidas.
 |---|---|---|
 | SQL süntaks | "Mis on MySQL süntaks CREATE TABLE käsule koos FOREIGN KEY-ga?" | Proovi käsk serveris — kas töötab? |
 | Linux käsk | "Kuidas seadistada cron job mis käivitub iga päev kell 2 öösel?" | Käivita `crontab -l` — kas on sees? |
-| Mõiste selgitus | "Selgita mis on SLA ja mida tähendab 99% uptime aastas" | Arvuta ise: 365 × 24 × 0.01 = ? tundi downtime |
+| Mõiste selgitus | "Selgita mis on primaarvõti ja võõrvõti andmebaasis" | Võrdle oma ERD-ga — kas sul on iga tabelis PK? |
 | Dokumendi struktuur | "Mis peaks sisalduma süsteemiarhitektuuri dokumendis?" | Võrdle wiki vormiga — kas kattub? |
 
 ## Kus AI EI AITA
@@ -19,7 +19,7 @@ AI on tööriist, mitte lahendus. Siin on konkreetsed reeglid millal ja kuidas.
 |---|---|---|
 | "Mõtle" küsimused | Need on SINU projekti kohta — AI ei tea miks SA valisid just need tabelid | Kirjuta ise, oma sõnadega |
 | HKHK spordibaasi andmed | AI ei tea HKHK tegelikke spordialasid ja ruume | Küsi Kasparilt või vaata kooli kodulehte |
-| Riistvara hinnad | AI andmed on aegunud | Vaata hind.ee, amazon.de, Dell/HP konfigurator |
+| Riistvara hinnad | AI andmed on aegunud | Vaata Dell, HPE, Supermicro ametlikke konfiguraatoreid |
 | Sinu serveri seisund | AI ei näe sinu serverit | Käivita käsk ise ja loe tulemust |
 
 ---
@@ -51,7 +51,7 @@ osalejate arvu. Kuidas JOIN ja GROUP BY kasutada?
 ### Kõrgem tase — küsi disainiabi
 ```
 Kavanadan broneerimiskeskuse süsteemiarhitektuuri. 
-Mis komponendid peavad olema et tagada 99% kättesaadavus? 
+Mis komponendid peavad olema et süsteem töötaks turvaliselt? 
 Nimeta komponendid, ära kirjuta mulle dokumenti valmis.
 ```
 

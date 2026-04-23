@@ -1,9 +1,9 @@
 # Riistvara kavandi vorm
 
 > [!NOTE]
-> Loe esmalt: [Juhend_HA](Juhend_HA) — kui palju servereid vaja on ja miks
+> Loe esmalt: [Juhend_systeemidisain](Juhend_systeemidisain) — mis komponendid süsteem vajab
 
-Kaks osa: (A) dokumenteeri oma praeguse VM specs, (B) kavanda mis riistvara päris broneerimiskeskus vajaks.
+Kaks osa: (A) dokumenteeri oma praeguse Proxmox VM specs, (B) kavanda Proxmox HA klastri pakkumine, mille ressurss on 20× sinu VM.
 
 ---
 
@@ -11,9 +11,9 @@ Kaks osa: (A) dokumenteeri oma praeguse VM specs, (B) kavanda mis riistvara pär
 
 | Parameeter | Väärtus |
 |---|---|
-| Masina tüüp (VM / konteiner / füüsiline) | |
-| Hypervisor (VirtualBox / Proxmox / muu) | |
-| OS | |
+| Masina tüüp | VM (kooli Proxmoxis) |
+| Hypervisor | Proxmox VE |
+| OS | AlmaLinux / Debian / Ubuntu |
 | CPU (tuumade arv) | |
 | RAM | |
 | Kettaruum (kokku / vaba) | |
@@ -21,7 +21,7 @@ Kaks osa: (A) dokumenteeri oma praeguse VM specs, (B) kavanda mis riistvara pär
 | IP aadressid | |
 
 **Käsud andmete leidmiseks:**
-```
+```bash
 uname -a        # OS
 lscpu           # CPU tuumad, sagedus
 free -h         # RAM
@@ -31,93 +31,83 @@ ip addr         # võrguliidesed ja IP-d
 
 ---
 
-## B. Päris süsteemi riistvara kavand — tühi vorm
+## B. Proxmox HA klastri pakkumine
 
-### Serverid
+Sinu ülesanne: kirjuta pakkumine Proxmox HA klastrile, kus üks server mahutab **20× sinu VM ressurssi**.
 
-| Server | Otstarve | CPU | RAM | Ketas | Hind |
-|---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
+### Ühe serveri miinimumnõuded
+
+| Parameeter | Väärtus | Kuidas arvutasid |
+|---|---|---|
+| CPU tuumad | sinu VM CPU × 20 | |
+| RAM | sinu VM RAM × 20 | |
+| Ketas | sinu VM ketas × 20 | |
+| Võrguliidesed | **vähemalt 4 × 10 Gbps** | CEPH vajab eraldi võrku |
+| Serveri kõrgus | **1U** | Ruumi kokkuhoid serverikapis |
+
+### Mitu serverit klastrisse?
+
+Vaata [Proxmox HA nõudeid](https://pve.proxmox.com/wiki/High_Availability) ja [CEPH klastri juhendit](https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster). Kirjuta oma põhjendus.
+
+| Parameeter | Väärtus |
+|---|---|
+| Serverite arv klastris | |
+| Miks just nii palju? | |
+
+### Serveri pakkumine (üks klastrisse)
+
+Vali **üks** tootja ja kasuta selle ametlikku konfiguraatorit:
+- [Dell PowerEdge](https://www.dell.com/en-us/shop/dell-poweredge-servers/sr/servers)
+- [HPE ProLiant](https://buy.hpe.com/us/en/compute/rack-servers/c/3328412)
+- [Supermicro](https://www.supermicro.com/en/products/rackmount)
+
+| Parameeter | Väärtus | Allikas (link konfiguraatorile) |
+|---|---|---|
+| Tootja ja mudel | | |
+| CPU | | |
+| RAM | | |
+| Ketas | | |
+| Võrguliidesed | | |
+| Ühe serveri hind | | |
 
 ### Võrguseadmed
 
-| Seade | Otstarve | Specs | Hind |
-|---|---|---|---|
-| | | | |
+Vähemalt **2 manageeritavat ettevõtlusklassi kommutaatorit**, **≥ 10 Gbps**, **≥ 20 porti**. Sobivad tootjad: Cisco, Ubiquiti, Mikrotik. **Ei sobi** TP-Link, D-Link, ega muu SOHO-klassi riistvara.
+
+| Seade | Mudel | Portide arv | Kiirus | Hind | Allikas |
+|---|---|---|---|---|---|
+| Kommutaator 1 | | | | | |
+| Kommutaator 2 | | | | | |
 
 ### Kogu maksumus
 
-| Komponent | Hind |
-|---|---|
-| | |
-| **Kokku** | |
-
-### Oma server vs pilv
-
-| | Oma server | Pilvetenus (VPS) |
+| Komponent | Kogus | Hind |
 |---|---|---|
-| Algkulu | | |
-| Kuukulu | | |
-| Haldustöö | | |
-| Plussid | | |
-| Miinused | | |
+| Server | | |
+| Kommutaator | 2 | |
+| **Kokku** | | |
 
 ---
 
-## Mida mõelda — vihjed
+## Mõtle
 
-### Kui palju servereid?
+- Miks on kõrgkäideldavus (HA) oluline broneerimissüsteemile?
+- Miks ei sobi SOHO-klassi võrguseadmed (TP-Link, D-Link) ettevõtlusklassi klastrile?
+- Mis juhtub, kui ühel serveril klastris läheb CPU rikki?
 
-Sul on HA lahendus (2 serverit — master + slave). Mõtle:
-- Master server — mis specs vaja?
-- Slave server — kas sama specs kui master?
-- Proxmox host — mis riistvara peab Proxmox ise olema?
+## Allikad
 
-### Kui palju CPU / RAM / ketast?
-
-Mõtle oma koormuse peale:
-- Mitu kasutajat korraga? (vt Vorm_koormused)
-- MySQL andmebaas — kui palju RAM-i vajab?
-- Kas Proxmox jooksutab mitu VM-i korraga?
-- Kettaruum: andmebaas + backup + OS + kasvuruumi
-
-### Võrguliidesed — mitu?
-
-HA lahenduses on serveritel tavaliselt **mitu liidest:**
-- Üks kasutajaliikluse jaoks (VIP)
-- Üks keepalived heartbeat jaoks (serverid räägivad omavahel)
-- Proxmox haldusliides
-
-### IP aadressid — kuidas valida?
-
-Privaatmõrgud mida tohib kasutada (RFC 1918):
-- `192.168.x.x` — kodus ja väikestes võrkudes
-- `10.x.x.x` — suuremad võrgud
-- `172.16.x.x` kuni `172.31.x.x` — harvem
-
-Meie labori võrk: küsi koordinaatorilt mis vahemikku kasutame.
-
-### Proxmox?
-
-HKHK laboris on Proxmox — see on hypervisor mis jooksutab VM-e ja konteinereid. Sinu VM elab Proxmox'i peal.
-
-Mõtle: kui palju ressursse Proxmox eraldab sinu VM-ile vs teistele VM-idele?
-
----
-
-## Allikad — otsi hinnad ise
-
-- [hind.ee](https://hind.ee/) — Eesti hinnavõrdlus
-- [Hetzner Cloud](https://www.hetzner.com/cloud) — VPS hinnad
-- [Dell PowerEdge serverid](https://www.dell.com/et-ee/) — füüsiliste serverite hinnad
-- [Proxmox — mis see on](https://www.proxmox.com/en/proxmox-virtual-environment/overview) — ametlik leht
-- AI prompt: "Mis riistvara on vaja HA MySQL serverile mis teenindab 400 kasutajat? Mis CPU, RAM, ketas?"
+- [Proxmox HA nõuded](https://pve.proxmox.com/wiki/High_Availability)
+- [Proxmox CEPH klaster](https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster)
+- [Dell PowerEdge konfiguraator](https://www.dell.com/en-us/shop/dell-poweredge-servers/sr/servers)
+- [HPE ProLiant konfiguraator](https://buy.hpe.com/us/en/compute/rack-servers/c/3328412)
+- [Supermicro serverid](https://www.supermicro.com/en/products/rackmount)
 
 ## Kontrolli ennast
 
-- Kas otsisid hinnad päriselt internetist? (lisa allikad)
-- Kas serverite specs vastab koormuse arvutustele?
-- Kas arvestasid HA-ga — 2 serverit, mitte 1?
-- Kas pilvelahenduse hind on arvutatud 3 aasta peale?
-- Miks soovitad HKHK-le just seda varianti? (kirjuta 3-4 lauset)
+- Kas sinu serveri specs = sinu VM × 20?
+- Kas serveritel on vähemalt 4× 10 Gbps liidest?
+- Kas serverid on 1U kõrgused?
+- Kas kommutaatorid on **manageeritavad** (mitte lihtne lülit)?
+- Kas kommutaatorid on **ettevõtlusklassi** (Cisco, Ubiquiti, Mikrotik)?
+- Kas hinnad tulevad ametlikelt kalkulaatoritelt (allikas märgitud)?

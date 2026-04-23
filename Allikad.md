@@ -16,6 +16,8 @@ Kõik lingid mida projekti jooksul vajad. Otsi SIIT, mitte Google'ist juhuslikul
 | Allikas | Mida sealt leiad |
 |---|---|
 | [Ubuntu Server Guide](https://ubuntu.com/server/docs) | Paigaldamine, kasutajad, turvalisus |
+| [Debian Administrator's Handbook](https://debian-handbook.info/) | Debiani ametlik juhend |
+| [AlmaLinux Docs](https://wiki.almalinux.org/) | AlmaLinux dokumentatsioon |
 | [DigitalOcean Community](https://www.digitalocean.com/community/tutorials) | Sammhaaval juhendid (Ubuntu, MySQL, Apache, tulemüür) |
 | [Linux Journey](https://linuxjourney.com/) | Algaja juhend Linuxile |
 
@@ -26,6 +28,7 @@ Kõik lingid mida projekti jooksul vajad. Otsi SIIT, mitte Google'ist juhuslikul
 | [MySQL 8.0 Reference Manual](https://dev.mysql.com/doc/refman/8.0/en/) | Ametlik dokumentatsioon |
 | [W3Schools SQL](https://www.w3schools.com/sql/) | SQL süntaks näidetega |
 | [SQLBolt](https://sqlbolt.com/) | Interaktiivne SQL harjutamine |
+| [Mermaid ER diagram docs](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) | ERD Mermaidiga |
 
 ## Võrgud
 
@@ -39,16 +42,17 @@ Kõik lingid mida projekti jooksul vajad. Otsi SIIT, mitte Google'ist juhuslikul
 | Allikas | Mida sealt leiad |
 |---|---|
 | [diagrams.net](https://app.diagrams.net/) | ERD, arhitektuuriskeem, võrgudiagramm |
-| [Uptime Calculator](https://uptime.is/) | SLA % → downtime arvutamine |
-| [UptimeRobot](https://uptimerobot.com/) | Monitooringu näide |
+| [Mermaid Live Editor](https://mermaid.live/) | Mermaid koodi testimine enne GitHubi pushimist |
 
 ## Riistvara ja hinnad
 
 | Allikas | Mida sealt leiad |
 |---|---|
-| [hind.ee](https://hind.ee/) | Eesti hinnavõrdlus |
-| [Hetzner Cloud](https://www.hetzner.com/cloud) | VPS hinnad (pilve alternatiiv) |
-| [Dell](https://www.dell.com/et-ee/) | Serverite hinnad |
+| [Dell PowerEdge](https://www.dell.com/en-us/shop/dell-poweredge-servers/sr/servers) | Serverite konfiguraator |
+| [HPE ProLiant](https://buy.hpe.com/us/en/compute/rack-servers/c/3328412) | HPE serverite konfiguraator |
+| [Supermicro](https://www.supermicro.com/en/products/rackmount) | Supermicro serverid |
+| [Proxmox HA](https://pve.proxmox.com/wiki/High_Availability) | Proxmox HA nõuded |
+| [Proxmox CEPH](https://pve.proxmox.com/wiki/Deploy_Hyper-Converged_Ceph_Cluster) | Proxmox CEPH klastri juhend |
 
 ## Wireframe ja disain
 
@@ -56,6 +60,8 @@ Kõik lingid mida projekti jooksul vajad. Otsi SIIT, mitte Google'ist juhuslikul
 |---|---|
 | [Figma](https://www.figma.com/) | Wireframe ja mockup joonistamine |
 | [diagrams.net Mockup](https://app.diagrams.net/) | Kiire wireframe |
+| [Adobe Color](https://color.adobe.com/create/color-wheel) | Värviringi tööriist — analoogsed, komplementaarsed |
+| [Coolors](https://coolors.co/) | Värvipalettide genereerimine |
 
 ## Dokumentatsioon
 

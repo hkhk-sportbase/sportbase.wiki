@@ -37,6 +37,33 @@ Florist mõtles: kes tuleb avalehele? Klient kes tahab tellida. Mis ta kõigepea
 
 ---
 
+## Värvipalett — wireframe'i osa
+
+Wireframe ei ole lihtsalt kastide paigutus — värvid kuuluvad sinna samuti. Professionaalne süsteem ei kasuta juhuslikke värve.
+
+### Kaks peamist reeglit värviringist
+
+**Analoogsed värvid** — värviringil kõrvuti. Nt sinine + roheline, või oranž + kollane. Annab rahuliku, harmoonilise tunde.
+
+**Komplementaarsed värvid** — värviringil vastakuti. Nt sinine + oranž, või roheline + punane. Annab kontrasti, tõmbab tähelepanu.
+
+### Kuidas kasutada wireframe'is
+
+Sul on vaja vähemalt **3 värvi**:
+- **Põhivärv** — enamik pindasid (taust, menüü)
+- **Rõhuvärv** — nupud, lingid, tähtsad tegevused ("Broneeri!")
+- **Neutraalne** — tekst, eraldusjooned (nt tumehall või must)
+
+Kirjuta 1–2 lausega: mis reeglit kasutasid (analoogsed või komplementaarsed) ja miks just need värvid sinu süsteemi mõjule sobivad.
+
+### Allikad värvide kohta
+
+- [Adobe Color — värviringi tööriist](https://color.adobe.com/create/color-wheel) — vali reegel, saad värvid
+- [Coolors](https://coolors.co/) — genereeri paletid
+- Paberi värviring — vaata Liisi tunnist
+
+---
+
 ## Sinu ülesanne — joonista ise
 
 **Tööriistad:**
@@ -66,11 +93,12 @@ Salvesta `docs/` kausta. Failinimi: `wireframe_avaleht.png`, `wireframe_broneeri
 - Mis on esimene asi mida kasutaja näeb? Kas see on kõige olulisem?
 - Kas KÕIK su kasutajalood (Task 1.3) on wireframeis kaetud?
 - Kas navigatsioon on loogiline — kas kasutaja leiab kõik üles ilma abiinfota?
-- Miks just SELLINE paigutus? Kirjuta 1-2 lauset.
+- Miks just SELLINE paigutus ja värvipalett? Kirjuta 1-2 lauset.
 
 ## Allikad
 
 - [Figma — getting started](https://help.figma.com/hc/en-us/articles/360039823654)
 - [Miro — wireframe tutorial](https://miro.com/blog/wireframe-ux-design/)
+- [Adobe Color](https://color.adobe.com/create/color-wheel) — värvide valimine reegliga
 - AI prompt: "Mis elemendid peaks olema spordi broneerimissüsteemi avalehel? Nimeta, ära joonista"
 - AI prompt: "Mis vahe on wireframe'il ja prototüübil?"
