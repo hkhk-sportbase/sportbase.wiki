@@ -80,7 +80,15 @@ Detailsed kriteeriumid: [Rubriigid](Rubriigid)
 
 ## AI kasutamine
 
-Loe [AI kasutamise juhend](AI_juhend) — täpsed reeglid ja näited.
+**AI (ChatGPT, Claude, Copilot) on lubatud abivahend** — aga:
+
+- Kasutad — **mainid** oma töös (commitis, dokumendis või kommentaaris)
+- **Kontrollid** alati tulemust — AI võib eksida
+- **Mõtled** ise — lõplik otsus ja põhjendus on sinu oma
+
+See näitab, et oskad allikaid kasutada, mõtled kriitiliselt ja vastutad oma töö eest.
+
+Täpsed reeglid + näited kuidas mainida: [AI kasutamise juhend](AI_juhend).
 
 ---
 
@@ -90,6 +98,7 @@ Iga taski lõpus, enne issue sulgemist — kirjuta **kommentaar** sellele issue'
 
 1. 🔗 Link failile mida lõid
 2. 📝 Mis tegid, mis oli raske
+3. 🤖 Kui kasutasid AI abi — mis ja milleks
 
 > [!NOTE]
 > Kommentaar on **privaatne** — nähtav ainult sulle ja õpetajale. Kui sulgad issue ilma kommentaarita, avatakse see automaatselt uuesti.
