@@ -26,9 +26,9 @@ See projekt on nagu päris IT-firma töö. Nelja päeva jooksul sa:
 | Päev | Teema | Mida teed |
 |---|---|---|
 | **Päev 0** (eelnädal) | Git harjutus | Kloonid hoidla (repo), harjutad harusid, commite, PR-e |
-| **Esmaspäev** | Analüüs ja planeerimine | Uurid HKHK spordibaasi, joonistad andmemudeli (ERD), kavandad wireframe'i |
-| **Teisipäev** | Server ja andmebaas | Paigaldad Ubuntu serveri, lood MySQL andmebaasi, dokumenteerid riistvara |
-| **Kolmapäev** | Süsteemidisain | Kavandad arhitektuuri, võrgu, SLA, backup |
+| **Esmaspäev** | Analüüs ja planeerimine | Uurid HKHK spordibaasi, joonistad andmemudeli (ERD), kavandad wireframe'i ja värvipaleti |
+| **Teisipäev** | Server ja andmebaas | Paigaldad Linux serveri, lood MySQL andmebaasi, kirjutad riistvara pakkumise |
+| **Kolmapäev** | Süsteemidisain | Kavandad süsteemiarhitektuuri ja võrgu, teed andmeanalüüsi, seadistad backupi |
 | **Neljapäev** | Dok, testimine, esitlus | Dokumentatsioon EE+EN, testid kõik läbi, esitled |
 
 Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge.
@@ -52,18 +52,16 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge.
 ### Vormid ja näited
 - [Spordibaasi analüüsi vorm](Vorm_spordibaasi_analuus) — + näide
 - [Kasutajalugude vorm](Vorm_kasutajalood) — + näide
-- [ERD juhend](Vorm_ERD) — + näide (Mermaid)
-- [Süsteemiarhitektuuri vorm](Vorm_arhitektuur) — + näide
+- [ERD juhend ja vorm](Vorm_ERD) — + näide (Mermaid)
+- [Süsteemiarhitektuuri vorm](Vorm_arhitektuur) — + näide (viis komponenti)
 - [Võrgukonfiguratsiooni vorm](Vorm_vorgukonfig) — + näide
-- [SLA ja kättesaadavuse vorm](Vorm_SLA) — + näide
-- [Koormuse arvutuste vorm](Vorm_koormused) — + näide
 - [Riistvara kavandi vorm](Vorm_riistvara) — + näide
 - [Wireframe juhend](Vorm_wireframe) — + näide
 - [Backup plaani vorm](Vorm_backup) — + näide
 - [Dokumentatsiooni vormid EE + EN](Vorm_dok_ee) — + näide
 
 ### Juhendid
-- [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain) — uuring, kasutajad, arhitektuur algajale
+- [Süsteemidisain — miks ja kuidas?](Juhend_systeemidisain) — uuring, kasutajad, viis komponenti, arhitektuur
 - [ERD juhend](Juhend_ERD) — mis on andmemudel, kuidas joonistada
 - [Linux juhend](Juhend_linux) — serveri paigaldamine ja seadistamine
 

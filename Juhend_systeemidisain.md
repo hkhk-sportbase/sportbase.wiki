@@ -2,6 +2,9 @@
 
 > Sa oled IT spetsialist. Sinu töö ei ole lihtsalt koodi kirjutada — sinu töö on **lahendada inimeste probleeme** tehnoloogiaga. See juhend selgitab kuidas professionaal sellele läheneb.
 
+> [!WARNING]
+> Kõik näited on **lillede poe** kohta — et näidata kuidas süsteemidisain käib. Spordibaasi pead ise lahendama!
+
 ---
 
 ## 1. Miks me ei alusta kohe koodiga?
@@ -28,29 +31,45 @@ Uuringuta ehitad valesti. Uuringuga ehitad õigesti — esimest korda.
 
 ---
 
-## 2. Kes kasutab meie süsteemi?
+## 2. Viis asja, mida igal süsteemil peab olema
 
-HKHK spordibaasi broneerimissüsteemil on **kolm erinevat kasutajat**. Igaühel on erinevad vajadused.
+Iga töötav süsteem vajab viit põhikomponenti. Kui üks puudu, ei tööta.
 
-```mermaid
-flowchart TD
-    S["🏫 SportBase\nbroneerimissüsteem"]
+| # | Komponent | Mida teeb | Lillede poe näide |
+|---|---|---|---|
+| 1 | **Koht, kus andmed elavad** | Hoiab kasutajate, toodete, tellimuste info | MySQL andmebaas |
+| 2 | **Viis, kuidas kasutaja süsteemiga räägib** | Ekraan/liides, mille kaudu inimene klõpsab ja sisestab | Veebiliides brauseris |
+| 3 | **Koht, kus see kõik jookseb** | Server — arvuti, mis hoiab tarkvara töös | Linux VM |
+| 4 | **Kes pääseb ligi, kes mitte** | Tulemüür + kasutajate rollid (admin / klient) | UFW + MySQL kasutajad |
+| 5 | **Mis juhtub kui midagi puruneb** | Backup — kui server sureb, andmed pole kadunud | mysqldump + cron |
 
-    S --> T["👨‍🏫 Treener\nvaatab oma treeninguid\nnäeb osalejaid\nmärgib kohalolekut"]
-    S --> O["🧑‍🎓 Õpilane\nvaatab ajakava\nbroneerib koha\ntühistab broneeringu"]
-    S --> A["👩‍💼 Admin\nhaldab spordialasid\nmuudab ajakavasid\nnäeb statistikat"]
-```
-
-**Miks see oluline on?**
-Treener ei vaja sama ekraani mis õpilane. Admin vajab hoopis teistsugust vaadet. Kui seda ei mõtle läbi enne ehitamist — teed ühe ekraani mis ei sobi kellelegi hästi.
+**Sinu ülesanne Päev 3 task 1-s:** joonista oma spordibaasi süsteemi kohta need viis asja kastidesse ja näita noolega, kes kellega räägib.
 
 ---
 
-## 3. Kasutaja vajadusest → andmebaasini
+## 3. Kes kasutab süsteemi?
+
+Lillede poel on **kolm erinevat kasutajat**. Igaühel on erinevad vajadused.
+
+```mermaid
+flowchart TD
+    S["🌸 Lillede pood"]
+
+    S --> T["🧑‍🌾 Florist\nlisab uusi lilli\nvaatab tellimusi\nmärgib tehtuks"]
+    S --> O["👤 Klient\nvaatab kataloogi\ntellib lilli\njälgib oma tellimust"]
+    S --> A["👩‍💼 Admin\nhaldab tooteid\nvaatab statistikat\nmuudab hindu"]
+```
+
+**Miks see oluline on?**
+Florist ei vaja sama ekraani mis klient. Admin vajab hoopis teistsugust vaadet. Kui seda ei mõtle läbi enne ehitamist — teed ühe ekraani mis ei sobi kellelegi hästi.
+
+**Sinu ülesanne:** tee sama analüüs spordibaasi kohta. Kes on sinu süsteemi kolm kasutajat? Mida igaüks teeb?
+
+---
+
+## 4. Kasutaja vajadusest → andmebaasini
 
 Vaata kuidas üks lihtne vajadus muutub andmebaasi tabeliks.
-
-> **Näide on lillede poe kohta** — mitte spordibaasi kohta. Spordibaasi pead ise lahendama!
 
 ```mermaid
 flowchart TD
@@ -67,40 +86,41 @@ Iga kasutajalugu → andmed mida vajad → tabel andmebaasis. See on süsteemidi
 
 ---
 
-## 4. Süsteemi suur pilt
+## 5. Süsteemi suur pilt — viis komponenti koos
 
-Kui kõik osad kokku panna, näeb HKHK spordibaasi süsteem välja nii:
+Kui sa paned viis komponenti (punkt 2) kokku, näeb lillede poe süsteem välja nii:
 
 ```mermaid
 flowchart LR
     subgraph Kasutaja["💻 Kasutaja seade"]
-        B["Brauser\n(Chrome, Firefox...)"]
+        B["Brauser"]
     end
 
-    subgraph Server["🖥️ Linux Server\n(sinu VM)"]
-        W["Veebiserver"]
-        A["Rakendus"]
+    FW["🛡️ Tulemüür\nport 22, 443, 3306"]
+
+    subgraph Server["🖥️ Linux server (VM)"]
+        W["Veebiliides"]
+        M["🗄️ MySQL andmebaas"]
     end
 
-    subgraph DB["🗄️ Andmebaas"]
-        M["MySQL\n(sinu tabelid)"]
-    end
+    BK["💾 Backup\nöine mysqldump"]
 
-    B -->|"HTTP päring\nnäita ajakava"| W
-    W --> A
-    A -->|"SELECT * FROM\ntreeningud"| M
-    M -->|"andmed tagasi"| A
-    A -->|"HTML leht"| B
+    B -->|"HTTPS port 443"| FW
+    FW --> W
+    W -->|"SQL päring"| M
+    M -.->|"igaöine varundus"| BK
 ```
 
-**Sinu roll selles projektis:**
-- Sa ehitad **serveri** (Päev 2 — Linux + MySQL)
-- Sa kavandad **andmebaasi** (Päev 1 — ERD + SQL)
-- Sa dokumenteerid **kogu süsteemi** (Päev 3–4 — arhitektuur, võrk, SLA)
+**Mida siin tähele panna:**
+- **5 komponenti** on näha: kasutaja (brauser), veebiliides, andmebaas, tulemüür, backup
+- **Iga nool** ütleb, mida see suhtlus teeb (HTTPS, SQL päring, varundus)
+- **Server hoiab** veebiliidest ja andmebaasi — see on füüsiline koht
+
+**Sinu ülesanne Päev 3 task 1-s:** joonista oma versioon sellest pildist — aga **spordibaasi kohta**. Ei pea olema ilus. Peab näitama, et sa oled mõelnud läbi, kuidas viis komponenti kokku käivad.
 
 ---
 
-## 5. Kuidas see kõik kokku käib?
+## 6. Kuidas see kõik kokku käib?
 
 ```mermaid
 flowchart TD
@@ -113,10 +133,10 @@ flowchart TD
     P2 --> |"server + andmebaas → arhitektuur"| P3
     P3 --> |"kõik kokku → kirjeldus"| P4
 
-    P1 --- A["✏️ Spordibaasi analüüs\nKasutajalood\nWireframe\nERD"]
-    P2 --- B["🖥️ Linux server\nMySQL andmebaas\nRiistvara kavand"]
-    P3 --- C["🌐 Arhitektuuriskeem\nVõrgudiagramm\nSLA + backup"]
-    P4 --- D["📄 Kasutajajuhend\nTehniline kirjeldus\nInglis README"]
+    P1 --- A["✏️ Spordibaasi analüüs\nKasutajalood\nWireframe + värvid\nERD"]
+    P2 --- B["🖥️ Linux server\nMySQL andmebaas\nRiistvara pakkumine"]
+    P3 --- C["🌐 Arhitektuuriskeem\nVõrgudiagramm\nAndmeanalüüs + backup"]
+    P4 --- D["📄 Kasutajajuhend\nTehniline kirjeldus\nInglise README"]
 ```
 
 Iga päev kasutab eelmise päeva tulemust. Seepärast on oluline teha Päev 1 korralikult — vale analüüs → vale andmebaas → vale arhitektuur.

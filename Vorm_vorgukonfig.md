@@ -3,7 +3,7 @@
 > [!NOTE]
 > Loe esmalt: [Sõnastik](https://github.com/hkhk-sportbase/sportbase/wiki/Sonastik) — IP, subnet, DHCP, DNS, tulemüür
 
-Sa kavandad dokumendina kuidas broneerimiskeskuse võrk töötaks. Sa ei seadista seda päriselt — see on plaan.
+Sa dokumenteerid oma serveri võrgukonfiguratsiooni + kavandad kuidas broneerimiskeskuse võrk üldiselt töötaks.
 
 ---
 
@@ -25,7 +25,7 @@ Lillede poel on 1 server, 3 töötajate arvutit, 1 kassaterminal. Kliendid ei p�
 [Tulemüür/Ruuter]  10.0.0.1
      |
 [Veebiserver]  10.0.0.10  ← ainult see on välisvõrgust nähtav
-[DB server]    10.0.0.20  ← ainult sisevõrgust
+[Andmebaas]    10.0.0.10  ← samal serveril, ainult sisevõrgust
      |
 [Töötajate arvutid] 10.0.0.100-102  ← DHCP
 [Kassaterminal]     10.0.0.103      ← DHCP
@@ -36,8 +36,7 @@ Lillede poel on 1 server, 3 töötajate arvutit, 1 kassaterminal. Kliendid ei p�
 | Seade/teenus | IP aadress | Märkused |
 |---|---|---|
 | Ruuter (gateway) | 10.0.0.1 | Ühtlasi tulemüür |
-| Veebiserver | 10.0.0.10 | Staatiline — ei muutu |
-| Andmebaasiserver | 10.0.0.20 | Staatiline — ainult sisevõrk |
+| Server (veeb + DB) | 10.0.0.10 | Staatiline — ei muutu |
 | Töötajad + kassa | 10.0.0.100–110 | DHCP — muutuvad, aga see on OK |
 
 *Miks 10.x.x.x? RFC 1918 — see on privaatmõrk, ei lähe internetti.*
@@ -47,7 +46,6 @@ Lillede poel on 1 server, 3 töötajate arvutit, 1 kassaterminal. Kliendid ei p�
 | Port | Protokoll | Lubatud/keelatud | Miks |
 |---|---|---|---|
 | 443 | TCP | Lubatud (sisse) | HTTPS veebileht — kliendid peavad pääsema |
-| 80 | TCP | Lubatud → redirect 443 | HTTP suunatakse HTTPS-i |
 | 22 | TCP | Lubatud (ainult admin IP) | SSH halduseks, mitte kõigile |
 | 3306 | TCP | Keelatud väljastpoolt | MySQL on ainult sisevõrgus |
 
@@ -57,63 +55,46 @@ Lillede poel on 1 server, 3 töötajate arvutit, 1 kassaterminal. Kliendid ei p�
 
 ## Sinu ülesanne — täida ise
 
-### 1. Võrgutopoloogia
-*(Joonista diagrams.net-is. Salvesta `docs/vorgudiagramm.png`)*
-
-### 2. IP-aadresside plaan
-
-| Seade/teenus | IP aadress | Subnet mask | Märkused |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-
-### 3. Alamvõrgud (subnets)
-
-| Alamvõrk | Aadressivahemik | Otstarve | Seadmete arv |
-|---|---|---|---|
-| | | | |
-
-### 4. DHCP konfiguratsioon
+### 1. Sinu serveri võrgukonfiguratsioon
 
 | Parameeter | Väärtus |
 |---|---|
-| DHCP server | |
-| IP vahemik | |
-| Lease time | |
-| Default gateway | |
+| IP aadress | |
+| Gateway | |
+| Võrgumask | |
 | DNS server | |
+| Kasutatud konfiguratsioonifail | *(nt /etc/netplan/...yaml, /etc/network/interfaces)* |
 
-### 5. DNS konfiguratsioon
+### 2. Avatud pordid sinu serveris
 
-| Nimi | Tüüp | Väärtus | Otstarve |
+Käsu `ss -plunt` väljund → vali sealt pordid ja dokumenteeri:
+
+| Port | Teenus | Avatud või suletud | Miks |
 |---|---|---|---|
-| | | | |
+| 22 | SSH | | |
+| 443 | HTTPS | | |
+| 3306 | MySQL | | |
+| 80 | HTTP | | |
 
-### 6. Tulemüüri reeglid
+### 3. Võrgutopoloogia
+*(Joonista diagrams.net-is või Mermaidiga. Salvesta `docs/vorgudiagramm.png`)*
 
-| # | Port | Protokoll | Lubatud/keelatud | Põhjus |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-
-### 7. Põhjendus
-Miks sa valisid just selle IP-aadressivahemiku? Mis alternatiive kaalusid?
+### 4. Põhjendus
+- Miks sa kasutad SELLIST IP-aadressi?
+- Mis vahe on staatilisel ja dünaamilisel IP-l?
+- Miks server vajab staatilist IP-d?
 
 ---
 
 ## Mõtle
 
-- Mitu serverit sul on? Kas iga server vajab staatilist IP-d? Miks?
-- Mis pordid sinu süsteem kasutab? (HTTP=80, HTTPS=443, MySQL=3306, SSH=22)
-- Mis ei tohi väljastpoolt kättesaadav olla?
-- Kas HA lahenduses on VIP samuti IP-plaanis märgitud?
+- Mis pordid sinu süsteem päriselt kasutab? (HTTPS=443, MySQL=3306, SSH=22)
+- Mis EI TOHI väljastpoolt kättesaadav olla?
+- Mis juhtub kui sa oma serveri IP-aadressi iga nädal vahetad?
 
 ## Allikad
 
 - [diagrams.net — Network Diagram templates](https://app.diagrams.net/) — vali "Network" template
 - [Subnet Calculator](https://www.subnet-calculator.com/) — alamvõrkude arvutamiseks
-- [Juhend_HA](https://github.com/hkhk-sportbase/sportbase/wiki/Juhend_HA) — VIP ja keepalived võrgus
 - AI prompt: "Selgita mis vahe on staatilisel ja dünaamilise IP aadressil ja millal kumba kasutada"
 - AI prompt: "Mis on tulemüüri reegel ja miks port 3306 peaks olema suletud väljastpoolt?"
