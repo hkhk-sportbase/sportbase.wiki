@@ -35,16 +35,18 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge.
 
 ## Kust alustada?
 
-1. Loe [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, tähtajad
-2. Loe [Git töövoog](Git_toovoog) — kuidas harusid (branch), commite ja PR-e teha
-3. Tee **Päev 0 test task** — harjuta git töövoogu enne projekti algust
-4. Esmaspäeva hommikul avanevad päev 1 taskid — alusta!
+1. Vaata [Videojuhendid](Videod) — 3 lühikest videot (~10 min kokku) projekti alustamiseks
+2. Loe [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, tähtajad
+3. Loe [Git töövoog](Git_toovoog) — kuidas harusid (branch), commite ja PR-e teha
+4. Tee **Päev 0 test task** — harjuta git töövoogu enne projekti algust
+5. Esmaspäeva hommikul avanevad päev 1 taskid — alusta!
 
 ---
 
 ## Wiki sisukord
 
 ### Töövoog
+- [Videojuhendid](Videod) — 3 videot projekti alustamiseks
 - [Git töövoog](Git_toovoog) — harud (branch), commitimine, PR-id, commit sõnumid
 - [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, parandamine
 - [AI kasutamise juhend](AI_juhend) — millal ja kuidas AI-d kasutada

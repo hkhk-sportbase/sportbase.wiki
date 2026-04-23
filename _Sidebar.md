@@ -3,6 +3,7 @@
 ---
 
 **Töövoog**
+- [Videojuhendid](Videod)
 - [Õpilase juhend](Opilase_juhend)
 - [Git töövoog](Git_toovoog)
 - [AI juhend](AI_juhend)
