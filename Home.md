@@ -50,6 +50,7 @@ Iga päev: 3 taski → commiti iga taski järel → päeva lõpus PR ja merge.
 - [Git töövoog](Git_toovoog) — harud (branch), commitimine, PR-id, commit sõnumid
 - [Õpilase juhend](Opilase_juhend) — kuidas töö käib, hindamine, parandamine
 - [AI kasutamise juhend](AI_juhend) — millal ja kuidas AI-d kasutada
+- [Esitlus — screen record + YouTube](Esitlus) — kuidas salvestada, üles laadida, link panna
 
 ### Vormid ja näited
 - [Spordibaasi analüüsi vorm](Vorm_spordibaasi_analuus) — + näide

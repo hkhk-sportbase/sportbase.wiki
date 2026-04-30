@@ -7,6 +7,7 @@
 - [Õpilase juhend](Opilase_juhend)
 - [Git töövoog](Git_toovoog)
 - [AI juhend](AI_juhend)
+- [Esitlus + YouTube](Esitlus)
 
 **Juhendid**
 - [Süsteemidisain](Juhend_systeemidisain)
